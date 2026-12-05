@@ -1,36 +1,28 @@
 name: Deploy to GitHub Pages
 
+# Called by main.yml (on pushes and pull requests to main).
+# Triggers like push / pull_request belong in main.yml, not here:
+# a workflow that main.yml calls with `uses:` needs `workflow_call`.
 on:
-  # Deploy every push to main (e.g. a merged pull request)
-  push:
-    branches: [main]
-  # Build-only check on pull requests into main, nothing is published
-  pull_request:
-    branches: [main]
+  workflow_call:
   # Allow a manual run from the Actions tab
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Only one deployment at a time; never cancel one that is running
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
-    name: Build
+    name: Build Docusaurus
     runs-on: ubuntu-latest
-    env:
-      # Same value the site reads from .env locally; no secrets needed
-      GIT_REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -41,9 +33,15 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      # The site reads all settings (BASE_URL, GIT_REPOSITORY_URL, BLOG_ENABLED, …)
+      # from .env; example.env holds the public values of this repository
+      - name: Create .env config file
+        run: cp example.env .env
+
       - name: Build site
         run: npm run build
 
+      # Pull requests only check that the site builds; nothing is uploaded
       - name: Upload site for GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
@@ -51,11 +49,15 @@ jobs:
           path: build
 
   deploy:
-    name: Deploy
+    name: Deploy to GitHub Pages
     # Publish only from main, never from pull requests
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    # Only one deployment at a time; never cancel one that is running
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -65,4 +67,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
