@@ -31,6 +31,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
     - [11. CI/CD with GitHub Actions](#11-cicd-with-github-actions)
     - [12. Docs versioning](#12-docs-versioning)
     - [Lessons learned](#lessons-learned)
+    - [Video](#video)
   - [Further References](#further-references)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
@@ -304,6 +305,16 @@ The docs are versioned with `npm run docusaurus docs:version 1.0`:
 - **Never commit to `main` directly.** Every push to `main` runs the deployment; changes belong on the feature branch and reach `main` through the pull request.
 - **Never let a deployment push build files to the branch with the source code.** `docusaurus deploy` with the deployment branch set to `main` overwrote the source. Deploying through GitHub Actions uploads the build directly and needs no build branch at all.
 - **Renaming a repository changes the GitHub Pages URL without a redirect.** `baseUrl` has to change with it, or the site loads without styles and its links break.
+
+---
+
+import VideoEmbed from '@site/src/components/VideoEmbed';
+
+### Video
+
+<VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Walkthrough of my submission" />
+
+---
 
 ## Further References
 

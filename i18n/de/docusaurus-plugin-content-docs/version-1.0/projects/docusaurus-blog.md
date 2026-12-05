@@ -32,6 +32,7 @@ und einer deutschen Übersetzung.
     - [11. CI/CD mit GitHub Actions](#11-cicd-mit-github-actions)
     - [12. Versionierung der Doku](#12-versionierung-der-doku)
     - [Erkenntnisse](#erkenntnisse)
+    - [Video](#video)
   - [Weiterführende Links](#weiterführende-links)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
@@ -305,6 +306,16 @@ Die Doku ist mit `npm run docusaurus docs:version 1.0` versioniert:
 - **Nie direkt auf `main` committen.** Jeder Push auf `main` startet das Deployment; Änderungen gehören auf den Feature-Branch und kommen per Pull Request nach `main`.
 - **Ein Deployment darf Build-Dateien nie in den Branch mit dem Quellcode pushen.** `docusaurus deploy` mit `main` als Deployment-Branch hat den Quellcode überschrieben. Das Deployment über GitHub Actions lädt den Build direkt hoch und braucht gar keinen Build-Branch.
 - **Beim Umbenennen eines Repositorys ändert sich die GitHub-Pages-URL ohne Weiterleitung.** `baseUrl` muss mitgeändert werden, sonst lädt die Seite ohne Styles und ihre Links sind kaputt.
+
+---
+
+import VideoEmbed from '@site/src/components/VideoEmbed';
+
+### Video
+
+<VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Präsentation der Abgabe" />
+
+---
 
 ## Weiterführende Links
 

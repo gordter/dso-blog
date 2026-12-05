@@ -172,5 +172,14 @@
   },
   "projects.subheading": {
     "message": "Praktische Projekte aus dem Kurs."
+  },
+  "video.comingSoon": {
+    "message": "Video folgt in Kürze."
+  },
+  "video.play": {
+    "message": "Video abspielen: {title}"
+  },
+  "video.consent": {
+    "message": "Beim Abspielen wird das Video von {provider} geladen; dabei können Cookies gesetzt und Daten verarbeitet werden."
   }
 }

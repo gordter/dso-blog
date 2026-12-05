@@ -49,3 +49,10 @@ h1, h2, h3, h4 {
   transform: translateY(-1px);
   box-shadow: 0 0 18px rgba(0, 212, 213, 0.4);
 }
+
+/* Horizontal rule: fades in from the sides, brightest in the middle */
+hr {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, #0000, var(--hr-glow), #0000);
+}
