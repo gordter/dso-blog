@@ -1,0 +1,59 @@
+/**
+ * Back to top button
+ * Rendered in src/theme/Root.tsx, fixed bottom right.
+ */
+
+.back-to-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: calc(var(--ifm-z-index-fixed) - 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  /* ring as inset shadow: smoother than a 1px border on a circle */
+  box-shadow: inset 0 0 0 1.5px currentColor, 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  background-color: var(--cyber-surface);
+  color: var(--ifm-color-primary);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s, background-color 0.2s ease;
+}
+
+.back-to-top--shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.back-to-top:hover {
+  background-color: color-mix(in srgb, var(--cyber-surface) 80%, var(--ifm-color-primary));
+}
+
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Docusaurus' own button on docs pages: replaced by the one above */
+.theme-back-to-top-button {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}

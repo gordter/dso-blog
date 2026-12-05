@@ -1,0 +1,26 @@
+{
+  "link.title.Docs": {
+    "message": "Doku"
+  },
+  "link.title.More": {
+    "message": "Mehr"
+  },
+  "link.item.label.Tutorial": {
+    "message": "Tutorial"
+  },
+  "link.item.label.Projects": {
+    "message": "Projekte"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub"
+  },
+  "link.item.label.Template": {
+    "message": "Vorlage"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog"
+  },
+  "copyright": {
+    "message": "<span class=\"footer__copyright-main\">Copyright © 2026 Gorden · Alle Rechte vorbehalten.</span><br /><span class=\"footer__copyright-extended\">(erweitert aus dem Developer-Akademie-Starter)</span><br /><span class=\"footer__copyright-powered\">erstellt mit <a href=\"https://docusaurus.io\" target=\"_blank\" rel=\"noopener noreferrer\">Docusaurus</a>.</span>"
+  }
+}

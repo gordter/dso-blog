@@ -1,0 +1,7 @@
+label: "Projects"
+link:
+  # type: "generated-index"
+  type: "doc"
+  id: projects/overview
+position: 2
+className: sidebar-icon sidebar-icon--folder

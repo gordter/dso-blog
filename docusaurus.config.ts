@@ -5,26 +5,38 @@ import {config as dotenvconfig}  from "dotenv";
 
 dotenvconfig();
 
-/* TODO: change to read configuration from environment */
-const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true')
+const blogEnabled = (process.env.BLOG_ENABLED ?? 'true') === 'true'; // on unless set to something else
+const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
+
+// Code block themes: keep the github / dracula token colors,
+// but use backgrounds that match the cyber look of the site.
+const cyberLightCodeTheme = {
+  ...prismThemes.github,
+  plain: {
+    ...prismThemes.github.plain,
+    backgroundColor: '#eef4f7',
+  },
+};
+
+const cyberDarkCodeTheme = {
+  ...prismThemes.dracula,
+  plain: {
+    ...prismThemes.dracula.plain,
+    color: '#d6e2ee',
+    backgroundColor: '#0b111b',
+  },
+};
 
 const config: Config = {
-  title: 'DSO Live Demo Docs',
-  tagline: 'Dinosaurs are cool',
-  favicon: 'img/favicon.ico',
+  title: 'Gorden\'s DSO Learning Journal / Blog',
+  tagline: 'tail -f devsecops-course.log',
+  favicon: 'img/favicon/favicon.ico',
 
-  // Set the production url of your site here
-  url: process.env.DEPLOYMENT_URL ?? "https://github.io",
-  // Set the /<baseUrl>/ pathname under which your site is served
-  // For GitHub pages deployment, it is often '/<projectName>/'
+  url: process.env.DEPLOYMENT_URL ?? "https://gordter.github.io",
   baseUrl: process.env.BASE_URL ?? "/dso-blog/",
 
-  // GitHub pages deployment config.
-  // If you aren't using GitHub pages, you don't need these.
-  organizationName: process.env.GITHUB_ORG, // Usually your GitHub org/user name.
-  projectName: process.env.GITHUB_PROJECT, // Usually your repo name.
-
-  deploymentBranch: process.env.DEPLOYMENT_BRANCH,
+  organizationName: process.env.GITHUB_ORG,
+  projectName: process.env.GITHUB_PROJECT,
 
   onBrokenLinks: 'throw',
   markdown: {
@@ -33,12 +45,16 @@ const config: Config = {
     },
   },
 
-  // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
-  // may want to replace "en" with "zh-Hans".
+  // German translation lives in i18n/de/
+  // Dev server per locale:  npm start -- --locale de
+  // `npm run build` builds every locale (German under /de/)
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'de'],
+    localeConfigs: {
+      en: {label: 'English', htmlLang: 'en-US'},
+      de: {label: 'Deutsch', htmlLang: 'de-DE'},
+    },
   },
 
   presets: [
@@ -47,10 +63,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/gordter/docusaurus',
+          editUrl: `${gitRepoUrl}/blob/main`,
         },
         blog: blogEnabled ? 
           {
@@ -59,11 +72,7 @@ const config: Config = {
               type: ['rss', 'atom'],
               xslt: true,
             },
-            // Please change this to your repo.
-            // Remove this to remove the "edit this page" links.
-            editUrl:
-              'https://github.com/gordter/docusaurus',
-            // Useful options to enforce blogging best practices
+            editUrl: `${gitRepoUrl}/blob/main`,
             onInlineTags: 'warn',
             onInlineAuthors: 'warn',
             onUntruncatedBlogPosts: 'warn',
@@ -77,13 +86,18 @@ const config: Config = {
   ],
 
   themeConfig: {
-    // Replace with your project's social card
-    image: 'img/docusaurus-social-card.jpg',
+    colorMode: {
+      defaultMode: 'dark',
+      respectPrefersColorScheme: false,
+    },
+    // tints the browser UI on mobile (address bar, overscroll area)
+    metadata: [{name: 'theme-color', content: '#070b12'}],
     navbar: {
-      title: 'My Site',
+      title: 'Home',
       logo: {
-        alt: 'My Site Logo',
-        src: 'img/logo.svg',
+        alt: 'DSO Logo',
+        src: 'img/logo.svg',          // shown in light mode
+        srcDark: 'img/logo-dark.svg', // shown in dark mode
       },
       items: [
         {
@@ -91,9 +105,18 @@ const config: Config = {
           sidebarId: 'tutorialSidebar',
           position: 'left',
           label: 'Docs',
+          className: 'navbar__item--main', // stays in the bar on mobile, not in the menu
         },
         {
-          href: 'https://github.com/gordter/docusaurus',
+          type: 'localeDropdown',
+          position: 'right',
+        },
+        {
+          type: 'docsVersionDropdown',
+          position: 'right',
+        },
+        {
+          href: gitRepoUrl,
           label: 'Github',
           position: 'right',
         },
@@ -106,25 +129,8 @@ const config: Config = {
           title: 'Docs',
           items: [
             {
-              label: 'Tutorial',
-              to: '/docs/guides/intro',
-            },
-          ],
-        },
-        {
-          title: 'Community',
-          items: [
-            {
-              label: 'Stack Overflow',
-              href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discordapp.com/invite/docusaurus',
-            },
-            {
-              label: 'Twitter',
-              href: 'https://twitter.com/docusaurus',
+              label: 'Projects',
+              to: '/docs/projects/overview',
             },
           ],
         },
@@ -133,19 +139,22 @@ const config: Config = {
           items: [
             {
               label: 'GitHub',
-              href: 'https://github.com/facebook/docusaurus',
-            }
+              href: gitRepoUrl,
+            },
+            {
+              label: 'Template',
+              href: 'https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template',
+            },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} Gorden. Built with Docusaurus.`,
+      copyright: `<span class="footer__copyright-main">Copyright © ${new Date().getFullYear()} Gorden · All rights reserved.</span><br /><span class="footer__copyright-extended">(extended from the developer-akademie-starter)</span><br /><span class="footer__copyright-powered">powered by <a href="https://docusaurus.io" target="_blank" rel="noopener noreferrer">Docusaurus</a>.</span>`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: cyberLightCodeTheme,
+      darkTheme: cyberDarkCodeTheme,
       additionalLanguages: ['powershell', 'hcl'],
       magicComments: [
-        // Remember to extend the default highlight class name as well!
         {
           className: 'theme-code-block-highlighted-line',
           line: 'highlight-next-line',
@@ -162,10 +171,10 @@ const config: Config = {
 
 
 if (blogEnabled) {
-  (config.themeConfig?.navbar as any).items.push({to: '/blog', label: 'Blog', position: 'left'});
+  (config.themeConfig?.navbar as any).items.push({to: '/blog', label: 'Blog', position: 'left', className: 'navbar__item--main'});
   (
     config.themeConfig?.footer as any
-  ).links[2].items.push({
+  ).links[0].items.push({
     to: '/blog',
     label: 'Blog',
   });

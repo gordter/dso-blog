@@ -1,0 +1,6 @@
+label: "Guides"
+link:
+  type: "doc"
+  id: "guides/intro"
+position: 2
+className: sidebar-icon sidebar-icon--compass

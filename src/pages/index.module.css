@@ -1,18 +1,145 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
+/* ---------- Hero header ---------- */
 .heroBanner {
-  padding: 4rem 0;
+  padding: 6rem 0 6rem;
   text-align: center;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  color: #e6f6f7;
+  border-bottom: 1px solid rgba(0, 212, 213, 0.25);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(0, 212, 213, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 100%, rgba(123, 92, 255, 0.25), transparent 70%),
+    linear-gradient(160deg, #04070c 0%, #0a1422 55%, #0d0b22 100%);
+}
+
+.heroBanner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(0, 212, 213, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 213, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+.heroBanner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.heroBanner :global(.hero__title) {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.titleOwner {
+  display: block;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.titleMain {
+  display: inline-block;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  text-wrap: balance;
+  background: linear-gradient(90deg, #ffffff 0%, #00d4d5 55%, #7b5cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(0, 212, 213, 0.35));
+}
+
+.heroBanner :global(.hero__subtitle) {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  color: #9fb3c4;
+  margin-bottom: 2.5rem;
+}
+
+/* shell prompt: user@host in teal, path in violet, separators dimmed */
+.prompt {
+  white-space: nowrap;
+}
+
+.promptUser {
+  color: #00d4d5;
+  font-weight: 600;
+}
+
+.promptDomain {
+  color: #00d4d5;
+  font-weight: 600;
+}
+
+.promptPath {
+  color: #9b85ff;
+  font-weight: 600;
+}
+
+.promptSep {
+  color: #e6f6f7;
+}
+
+/* the typed command stands out a little from the prompt */
+.command {
+  color: #e6f6f7;
+}
+
+.heroBanner :global(.hero__subtitle)::after {
+  content: '█';
+  color: #00d4d5;
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.heroBanner :global(.button--secondary) {
+  background: transparent;
+  color: #00d4d5;
+  border: 1px solid #00d4d5;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  padding: 0.8rem 2rem;
+}
+
+.heroBanner :global(.button--secondary):hover {
+  background: rgba(0, 212, 213, 0.12);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(0, 212, 213, 0.45), inset 0 0 12px rgba(0, 212, 213, 0.2);
 }
 
 @media screen and (max-width: 996px) {
   .heroBanner {
-    padding: 2rem;
+    padding: 4rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroBanner :global(.hero__subtitle)::after {
+    animation: none;
   }
 }
 
