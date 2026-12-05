@@ -75,9 +75,33 @@
   margin-bottom: 2.5rem;
 }
 
-.heroBanner :global(.hero__subtitle)::before {
-  content: '> ';
+/* shell prompt: user@host in teal, path in violet, separators dimmed */
+.prompt {
+  white-space: nowrap;
+}
+
+.promptUser {
   color: #00d4d5;
+  font-weight: 600;
+}
+
+.promptDomain {
+  color: #00d4d5;
+  font-weight: 600;
+}
+
+.promptPath {
+  color: #9b85ff;
+  font-weight: 600;
+}
+
+.promptSep {
+  color: #e6f6f7;
+}
+
+/* the typed command stands out a little from the prompt */
+.command {
+  color: #e6f6f7;
 }
 
 .heroBanner :global(.hero__subtitle)::after {

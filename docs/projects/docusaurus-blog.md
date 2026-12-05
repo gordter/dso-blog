@@ -2,6 +2,10 @@
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
+import Link from '@docusaurus/Link';
+
+<Link id="docusaurus-blog" />
+
 # Docusaurus Blog
 
 This site is my DevSecOps learning journal: a Docusaurus 3 project based on the
@@ -23,6 +27,9 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
     - [7. Dark mode](#7-dark-mode)
     - [8. German translation (i18n)](#8-german-translation-i18n)
     - [9. Site-wide extras](#9-site-wide-extras)
+    - [10. Knowledge base components](#10-knowledge-base-components)
+    - [11. CI/CD with GitHub Actions](#11-cicd-with-github-actions)
+    - [12. Docs versioning](#12-docs-versioning)
     - [Lessons learned](#lessons-learned)
   - [Further References](#further-references)
 
@@ -54,7 +61,7 @@ Checkout this repository to see the code/implementation
 
    `example.env` already contains the values for this repository, including
    `GIT_REPOSITORY_URL` (GitHub and "edit this page" links) and `BLOG_ENABLED=true` (shows the blog).
-   It holds no secrets; never commit your `.env`.
+   It holds no sensitive data; never commit your `.env`.
 
 3. Start the dev server:
 
@@ -84,7 +91,7 @@ These are the steps I followed to turn the template into my own site.
 4. Repository URL: a TypeScript variable reads it from the environment, with a default, in the same way as the existing `blogEnabled` variable:
 
    ```ts
-   const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
+   const blogEnabled = (process.env.BLOG_ENABLED ?? 'true') === 'true'; // on unless set to something else
    const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
    ```
 
@@ -98,7 +105,7 @@ These are the steps I followed to turn the template into my own site.
 
 **`example.env`**
 
-8. Added `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` and `BLOG_ENABLED=true`, and replaced the template's placeholder values (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) with the values of this repository. The CI workflow builds the site from this file (`cp example.env .env`), so these values decide what gets deployed. The file holds no secrets; `.env` itself is ignored by Git.
+8. Added `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` and `BLOG_ENABLED=true`, and replaced the template's placeholder values (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) with the values of this repository. The CI workflow builds the site from this file (`cp example.env .env`), so these values decide what gets deployed. The file holds no sensitive data; `.env` itself is ignored by Git.
 
 **`README.md`**
 
@@ -164,7 +171,7 @@ The global styles are split into small modules. `src/css/custom.css` only import
 
 ### 4. Homepage
 
-- **Hero** (`src/pages/index.tsx`, `index.module.css`): dark gradient with a fading grid and scanlines; the title is split into a small `~/GORDEN'S` label and a large gradient headline; the tagline looks like a terminal line (`> …_` with a blinking cursor); neon outline button "To my Projects".
+- **Hero** (`src/pages/index.tsx`, `index.module.css`): dark gradient with a fading grid and scanlines; the title is split into a small `DevSecOps` label and a large gradient headline; the tagline looks like a terminal line (`> …_` with a blinking cursor); neon outline button "To my Projects".
 - **Notes | Projects** (`src/components/HomepageFeatures`): two groups side by side. All cards have an icon, a status badge and a link to the notes.
   - **Notes** (Linux, Git, Containers, DevOps, Python) take two thirds of the width and show 2 × 2 cards; the rest slides in with arrow buttons.
   - **Projects** (Docusaurus Blog, V-Server) take one third and show both cards.
@@ -224,6 +231,7 @@ The global styles are split into small modules. `src/css/custom.css` only import
   - `docusaurus-plugin-content-docs/current/…`: translated docs (knowledge base and projects)
   - `docusaurus-plugin-content-blog/`, `docusaurus-plugin-content-pages/`: blog post and pages
 - Docs without a German file fall back to the English version (e.g. the Docusaurus guides).
+- A German doc is only used when its path matches the English file **exactly**, including the number prefix: `docs/knowledge-base/DevOps/01-devops-roadmap.mdx` → `i18n/de/docusaurus-plugin-content-docs/current/knowledge-base/DevOps/01-devops-roadmap.mdx`. After renaming or renumbering an English file, rename its German copy too.
 - `npm run build` builds both languages; German is served under `/dso-blog/de/`.
 
 ### 9. Site-wide extras
@@ -233,21 +241,68 @@ The global styles are split into small modules. `src/css/custom.css` only import
 - **Scroll progress bar**: a 3 px teal-to-violet bar at the top of the window. Browsers with scroll-driven animations draw it in pure CSS (`animation-timeline: scroll()`); for the others, a small script sets the same transform. The script also updates `aria-valuenow`, so screen readers get the progress value.
 - **Back-to-top button**: fixed at the bottom right, fades in after scrolling about 400 px, scrolls smoothly (instantly with reduced motion). It replaces Docusaurus' own button on docs pages, so there is never more than one.
 
+### 10. Knowledge base components
+
+Two small React components (`src/components/`) turn knowledge base notes into visual overviews. Their content stays in the `.mdx` file, so it is easy to edit and to translate.
+
+- **`TechCards`**: a numbered card grid. Each card's list is plain Markdown; text in `*(…)*` is shown as a muted explanation. Used in *Security → Cyber Security Technologies*.
+
+  ```mdx
+  <TechGrid>
+  <TechCard title="Network Security">
+
+  - Firewalls (Next-Gen, WAF)
+  - CASB *(Cloud Access Security Broker)*
+
+  </TechCard>
+  </TechGrid>
+  ```
+
+- **`RoadmapTree`**: a skill tree with connector lines, used in *DevOps → DevOps Roadmap*. Items are data with optional flags; every list sorts itself: `done` (✓, green) first, then `course` (part of my course), then `notes` (I have notes on it), then the rest. A group ranks like its best item.
+
+  ```js
+  {label: 'Containers', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}
+  ```
+
+### 11. CI/CD with GitHub Actions
+
+| File | Runs on | Does |
+|---|---|---|
+| `.github/workflows/main.yml` | push / pull request to `main` | entry point; calls `deploy.yaml` |
+| `.github/workflows/deploy.yaml` | called by `main.yml`, or manually | type check and build; on `main` also publishes to GitHub Pages |
+| `.github/workflows/create-pr.yaml` | push to any other branch | opens a pull request to `main` |
+| `.github/workflows/check-open-pr.yaml` | push to any other branch | fails if the branch has no open pull request |
+| `.github/dependabot.yml` | weekly, Monday 06:00 | update pull requests for npm packages, GitHub Actions and the Docker base image |
+
+What I changed in `deploy.yaml`:
+
+- Pull requests only **build** the site (as a check); nothing is uploaded. Only pushes to `main` publish.
+- The Pages permissions (`pages: write`, `id-token: write`) are given to the deploy job only, and one deployment runs at a time (`concurrency`).
+- It stays a **reusable workflow** (`on: workflow_call`): `main.yml` calls it, so it must not have its own `push` / `pull_request` triggers.
+- `cp example.env .env` before the build: all settings come from `example.env`, in CI as well as locally.
+
+Every file and step is explained in [GitHub Actions workflows](../knowledge-base/DevOps/02-github-actions-workflows.md).
+
+### 12. Docs versioning
+
+The docs are versioned with `npm run docusaurus docs:version 1.0`:
+
+- `versioned_docs/version-1.0/` and `versioned_sidebars/` hold a frozen copy of the docs; `versions.json` lists the versions.
+- `/docs/` shows the latest version (1.0); `/docs/next/` shows the work in progress in `docs/`.
+- A `docsVersionDropdown` in the navbar switches between them.
+- German: each version has its own labels and translations. `current.json` labels the work in progress ("In Arbeit"), `version-1.0.json` labels version 1.0 ("1.0"), and the translated docs of 1.0 live in `i18n/de/docusaurus-plugin-content-docs/version-1.0/`.
+
 ### Lessons learned
 
 - **"Page Not Found" on `/de/` in development** is expected: `npm start` serves only one locale. Use `npm run start:de`, or `npm run build && npm run serve`.
-- **Infima's `.col` has `width: 100%`.** When restyling the footer columns, reset `width` or they won't sit side by side.
 - **Translated docs have their own front matter.** Settings like `sidebar_class_name` must be added to the German copy too.
-- **A `background-attachment: fixed` background on `body` is unreliable** (especially on mobile); a fixed pseudo-element behind the page works everywhere.
 - **`translate()` needs literal strings** so that `npm run write-translations` can extract them.
-- **A `backdrop-filter` on the navbar cuts off the mobile menu.** It makes the navbar the frame for fixed elements, so the menu panel inside it is clipped to the navbar's height. Put the blur on a pseudo-element behind the bar instead.
-- **A deleted swizzled component stays active until the dev server restarts.** Docusaurus resolves `@theme/…` components at start-up; run `npm run clear` and start again.
-- **Scroll containers clip box shadows.** A slider with `overflow-x: auto` needs padding around its cards (and a negative margin to keep the alignment), at least as large as the hover shadow.
-- **Remote `@import` rules in CSS are fragile.** After other rules they are ignored; self-hosting the fonts removes the problem and the dependency on Google.
-- **Animate the gradient, not the element.** Rotating a masked circle redraws its edges every frame and makes them grainy; animating the gradient angle through `@property` keeps the edges still.
-- **Never run `npm audit fix --force` on a Docusaurus site.** It "fixes" deep dependencies by installing an older major version of `@docusaurus/core`. `overrides` in `package.json` fix only the affected packages.
+- **A workflow that another workflow calls needs `on: workflow_call`.** `main.yml` runs `deploy.yaml` with `uses:`; giving `deploy.yaml` its own `push` trigger instead made every run fail with *"workflow is not reusable as it is missing a `on.workflow_call` trigger"*.
+- **`Boolean(…) ?? true` never falls back.** `Boolean()` always returns `true` or `false`, never `null` or `undefined`. A default has to be applied before the comparison: `(process.env.BLOG_ENABLED ?? 'true') === 'true'`.
+- **Translated files must keep the English file names.** After renumbering `02-devops-roadmap.mdx` to `01-…` in English, the German copy was silently ignored and the page showed in English.
+- **Every docs version needs its own translation file.** Copying `current.json` for version 1.0 also copied its label, so the German dropdown showed "Aktuell" twice.
+- **Never commit to `main` directly.** Every push to `main` runs the deployment; changes belong on the feature branch and reach `main` through the pull request.
 - **Never let a deployment push build files to the branch with the source code.** `docusaurus deploy` with the deployment branch set to `main` overwrote the source. Deploying through GitHub Actions uploads the build directly and needs no build branch at all.
-- **A squash merge makes the local `main` diverge.** GitHub creates a new commit, while the local branch keeps the original one. Start every feature branch from the remote: `git switch -c feature/<name> origin/main`, and set `git config pull.ff only`.
 - **Renaming a repository changes the GitHub Pages URL without a redirect.** `baseUrl` has to change with it, or the site loads without styles and its links break.
 
 ## Further References

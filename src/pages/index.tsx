@@ -23,9 +23,18 @@ function HomepageHeader() {
           </span>
         </Heading>
         <p className="hero__subtitle">
-          <Translate id="homepage.hero.tagline">
-            Passionate about building secure, efficient, and reliable systems.
-          </Translate>
+          {/* decorative shell prompt; screen readers only read the command */}
+          <span className={styles.prompt} aria-hidden="true">
+            <span className={styles.promptUser}>gorden</span>
+            <span className={styles.promptSep}>@</span>
+            <span className={styles.promptDomain}>da</span>
+            <span className={styles.promptSep}>:</span>
+            <span className={styles.promptPath}>~</span>
+            <span className={styles.promptSep}>$</span>
+          </span>{' '}
+          <span className={styles.command}>
+            <Translate id="homepage.hero.tagline">tail -f devsecops-course.log</Translate>
+          </span>
         </p>
         <div className={styles.buttons}>
           <Link

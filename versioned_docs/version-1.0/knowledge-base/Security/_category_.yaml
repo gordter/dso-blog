@@ -1,0 +1,5 @@
+label: "Security"
+link:
+  type: "generated-index"
+position: 5
+className: sidebar-icon sidebar-icon--shield

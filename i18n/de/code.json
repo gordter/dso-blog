@@ -12,7 +12,7 @@
     "message": "Dokumentation & Blog"
   },
   "homepage.hero.tagline": {
-    "message": "Mit Leidenschaft für sichere, effiziente und zuverlässige Systeme."
+    "message": "tail -f devsecops-course.log"
   },
   "homepage.hero.button": {
     "message": "Zu meinen Projekten"
@@ -108,7 +108,7 @@
     "message": "Linux & Serveradministration"
   },
   "notes.linux.description": {
-    "message": "Kommandozeile, Benutzer und Rechte, Dienste und Logs: das Fundament jedes gehärteten Systems."
+    "message": "Die Kommandozeile, Benutzer und Rechte, Dienste und Logs: das Fundament, auf dem jedes gehärtete Linux-System aufbaut."
   },
   "notes.git.title": {
     "message": "Git & Versionskontrolle"
@@ -120,7 +120,7 @@
     "message": "Container & Docker"
   },
   "notes.containers.description": {
-    "message": "Images bauen, Container betreiben und verstehen, wie sie isoliert sind, bevor es ans Absichern geht."
+    "message": "Images bauen, Container betreiben und verstehen, wie sie voneinander isoliert sind, bevor ich lerne, sie abzusichern."
   },
   "notes.devops.title": {
     "message": "DevOps & CI/CD"

@@ -2,7 +2,7 @@ gordter:
   name: Gorden K.
   title: DevSecOps Engineer Trainee
   url: https://gorden.work
-  image_url: https://gordter.github.io/dso-blog/img/gordter.png
+  image_url: /img/gordter.png
   page:
     # customize the url of the author page at /blog/authors/<permalink>
     permalink: '/all-gordter-articles'

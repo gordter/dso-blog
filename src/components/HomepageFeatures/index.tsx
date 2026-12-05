@@ -33,7 +33,7 @@ const Icons = {
   git: imgIcon('/img/docs/git.svg'),
   docker: imgIcon('/img/docs/docker.svg'),
   devops: imgIcon('/img/docs/devops.svg'),
-  server: imgIcon('/img/docs/server.svg'),
+  server: imgIcon('/img/docs/v-server.svg'),
   python: imgIcon('/img/docs/python.svg'),
   docusaurus: imgIcon('/img/docs/docusaurus.svg'),
 } satisfies Record<string, Icon>;

@@ -2,6 +2,10 @@
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
+import Link from '@docusaurus/Link';
+
+<Link id="docusaurus-blog" />
+
 # Docusaurus-Blog
 
 Diese Seite ist mein DevSecOps-Lerntagebuch: ein Docusaurus-3-Projekt auf Basis der
@@ -24,6 +28,9 @@ und einer deutschen Übersetzung.
     - [7. Dark Mode](#7-dark-mode)
     - [8. Deutsche Übersetzung (i18n)](#8-deutsche-übersetzung-i18n)
     - [9. Seitenweite Extras](#9-seitenweite-extras)
+    - [10. Komponenten für die Wissensdatenbank](#10-komponenten-für-die-wissensdatenbank)
+    - [11. CI/CD mit GitHub Actions](#11-cicd-mit-github-actions)
+    - [12. Versionierung der Doku](#12-versionierung-der-doku)
     - [Erkenntnisse](#erkenntnisse)
   - [Weiterführende Links](#weiterführende-links)
 
@@ -55,7 +62,7 @@ Schau dir dieses Repository an, um den Code und die Umsetzung zu sehen.
 
    `example.env` enthält bereits die Werte für dieses Repository, darunter
    `GIT_REPOSITORY_URL` (GitHub- und „Diese Seite bearbeiten“-Links) und `BLOG_ENABLED=true` (blendet den Blog ein).
-   Die Datei enthält keine Geheimnisse; die eigene `.env` niemals committen.
+   Die Datei enthält keine sensiblen Daten; die eigene `.env` niemals committen.
 
 3. Den Entwicklungsserver starten:
 
@@ -85,7 +92,7 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 4. Repository-URL: Eine TypeScript-Variable liest sie aus der Umgebung, mit Standardwert, genauso wie die vorhandene Variable `blogEnabled`:
 
    ```ts
-   const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true');
+   const blogEnabled = (process.env.BLOG_ENABLED ?? 'true') === 'true'; // an, außer es ist etwas anderes gesetzt
    const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
    ```
 
@@ -99,7 +106,7 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 **`example.env`**
 
-8. `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` und `BLOG_ENABLED=true` ergänzt und die Platzhalter der Vorlage (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) durch die Werte dieses Repositorys ersetzt. Der CI-Workflow baut die Seite aus dieser Datei (`cp example.env .env`), diese Werte bestimmen also, was veröffentlicht wird. Die Datei enthält keine Geheimnisse; die `.env` selbst wird von Git ignoriert.
+8. `GIT_REPOSITORY_URL=https://github.com/gordter/dso-blog` und `BLOG_ENABLED=true` ergänzt und die Platzhalter der Vorlage (`DEPLOYMENT_URL`, `BASE_URL`, `GITHUB_ORG`, `GITHUB_PROJECT`) durch die Werte dieses Repositorys ersetzt. Der CI-Workflow baut die Seite aus dieser Datei (`cp example.env .env`), diese Werte bestimmen also, was veröffentlicht wird. Die Datei enthält keine sensiblen Daten; die `.env` selbst wird von Git ignoriert.
 
 **`README.md`**
 
@@ -116,7 +123,7 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 - Das Docker-Image wird mit `DEPLOYMENT_URL=https://gordter.github.io` gebaut.
 - `tsconfig.json`: `"ignoreDeprecations": "6.0"` entfernt, weil `npm run typecheck` damit mit *TS5103: Invalid value for '--ignoreDeprecations'* abbrach.
-- **Sicherheitsupdates:** `npm audit` meldete nach einer sauberen Neuinstallation 23 Schwachstellen, alle in vier Paketen, die Docusaurus 3.10.2 indirekt mitbringt (`serialize-javascript`, `tinypool`, `uuid`, `websocket-driver`). `npm audit fix` konnte sie nicht aktualisieren, und `npm audit fix --force` hätte Docusaurus auf 3.7.0 zurückgestuft. Stattdessen legt ein Abschnitt `overrides` in der `package.json` die gepatchten Versionen fest:
+- **Sicherheitskorrekturen:** `npm audit` meldete nach einer frischen Installation 23 Schwachstellen, alle in vier Paketen, die Docusaurus 3.10.2 indirekt mitbringt (`serialize-javascript`, `tinypool`, `uuid`, `websocket-driver`). `npm audit fix` konnte sie nicht aktualisieren, und `npm audit fix --force` hätte Docusaurus auf 3.7.0 zurückgestuft. Stattdessen legt ein Abschnitt `overrides` in `package.json` die korrigierten Versionen fest:
 
   ```json title="package.json"
   "overrides": {
@@ -165,7 +172,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 
 ### 4. Startseite
 
-- **Hero** (`src/pages/index.tsx`, `index.module.css`): dunkler Verlauf mit auslaufendem Raster und Scanlines; der Titel ist geteilt in ein kleines Label `~/GORDENS` und eine große Überschrift mit Farbverlauf; der Slogan sieht aus wie eine Terminalzeile (`> …_` mit blinkendem Cursor); Neon-Button „Zu meinen Projekten“.
+- **Hero** (`src/pages/index.tsx`, `index.module.css`): dunkler Verlauf mit auslaufendem Raster und Scanlines; der Titel ist geteilt in ein kleines Label `DevSecOps` und eine große Überschrift mit Farbverlauf; der Slogan sieht aus wie eine Terminalzeile (`> …_` mit blinkendem Cursor); Neon-Button „Zu meinen Projekten“.
 - **Notizen | Projekte** (`src/components/HomepageFeatures`): zwei Gruppen nebeneinander. Alle Karten haben ein Icon, ein Status-Badge und einen Link zu den Notizen.
   - **Notizen** (Linux, Git, Container, DevOps, Python) nehmen zwei Drittel der Breite ein und zeigen 2 × 2 Karten; der Rest gleitet über Pfeil-Buttons herein.
   - **Projekte** (Docusaurus-Blog, V-Server) nehmen ein Drittel ein und zeigen beide Karten.
@@ -225,6 +232,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
   - `docusaurus-plugin-content-docs/current/…`: übersetzte Doku (Wissensdatenbank und Projekte)
   - `docusaurus-plugin-content-blog/`, `docusaurus-plugin-content-pages/`: Blogbeitrag und Seiten
 - Seiten ohne deutsche Datei fallen auf die englische Version zurück (z. B. die Docusaurus-Anleitungen).
+- Eine deutsche Seite wird nur genutzt, wenn ihr Pfad **genau** der englischen Datei entspricht, inklusive Nummern-Präfix: `docs/knowledge-base/DevOps/01-devops-roadmap.mdx` → `i18n/de/docusaurus-plugin-content-docs/current/knowledge-base/DevOps/01-devops-roadmap.mdx`. Wird eine englische Datei umbenannt oder umnummeriert, muss die deutsche Kopie mit.
 - `npm run build` baut beide Sprachen; Deutsch liegt unter `/dso-blog/de/`.
 
 ### 9. Seitenweite Extras
@@ -234,22 +242,69 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 - **Scroll-Fortschrittsbalken**: ein 3 px hoher Balken mit Türkis-Violett-Verlauf am oberen Fensterrand. Browser mit scroll-gesteuerten Animationen zeichnen ihn rein mit CSS (`animation-timeline: scroll()`); für die anderen setzt ein kleines Skript dieselbe Transformation. Das Skript aktualisiert auch `aria-valuenow`, damit Screenreader den Fortschritt kennen.
 - **Nach-oben-Button**: fixiert unten rechts, blendet sich nach etwa 400 px Scrollen ein und scrollt sanft (bei reduzierter Bewegung sofort). Er ersetzt den eigenen Button von Docusaurus auf den Doku-Seiten, damit es nie zwei gibt.
 
+### 10. Komponenten für die Wissensdatenbank
+
+Zwei kleine React-Komponenten (`src/components/`) machen aus Notizen der Wissensdatenbank visuelle Übersichten. Der Inhalt bleibt in der `.mdx`-Datei, damit er leicht zu bearbeiten und zu übersetzen ist.
+
+- **`TechCards`**: ein nummeriertes Kartenraster. Die Liste jeder Karte ist normales Markdown; Text in `*(…)*` erscheint als gedämpfte Erklärung. Genutzt in *Sicherheit → Cyber-Security-Technologien*.
+
+  ```mdx
+  <TechGrid>
+  <TechCard title="Netzwerksicherheit">
+
+  - Firewalls (Next-Gen, WAF)
+  - CASB *(Cloud Access Security Broker)*
+
+  </TechCard>
+  </TechGrid>
+  ```
+
+- **`RoadmapTree`**: ein Kompetenzbaum mit Verbindungslinien, genutzt in *DevOps → DevOps-Roadmap*. Die Einträge sind Daten mit optionalen Markierungen; jede Liste sortiert sich selbst: `done` (✓, grün) zuerst, dann `course` (Teil meines Kurses), dann `notes` (dazu habe ich Notizen), dann der Rest. Eine Gruppe zählt wie ihr bester Eintrag.
+
+  ```js
+  {label: 'Container', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}
+  ```
+
+### 11. CI/CD mit GitHub Actions
+
+| Datei | Läuft bei | Macht |
+|---|---|---|
+| `.github/workflows/main.yml` | Push / Pull Request auf `main` | Einstiegspunkt; ruft `deploy.yaml` auf |
+| `.github/workflows/deploy.yaml` | Aufruf durch `main.yml` oder manuell | Typprüfung und Build; auf `main` zusätzlich Veröffentlichung auf GitHub Pages |
+| `.github/workflows/create-pr.yaml` | Push auf jeden anderen Branch | öffnet einen Pull Request nach `main` |
+| `.github/workflows/check-open-pr.yaml` | Push auf jeden anderen Branch | schlägt fehl, wenn der Branch keinen offenen Pull Request hat |
+| `.github/dependabot.yml` | wöchentlich, montags 06:00 | Update-Pull-Requests für npm-Pakete, GitHub Actions und das Docker-Basis-Image |
+
+Was ich in `deploy.yaml` geändert habe:
+
+- Pull Requests **bauen** die Seite nur (als Prüfung); hochgeladen wird nichts. Nur Pushes auf `main` veröffentlichen.
+- Die Pages-Rechte (`pages: write`, `id-token: write`) bekommt nur der Deploy-Job, und es läuft immer nur ein Deployment gleichzeitig (`concurrency`).
+- Er bleibt ein **wiederverwendbarer Workflow** (`on: workflow_call`): `main.yml` ruft ihn auf, deshalb darf er keine eigenen `push`-/`pull_request`-Trigger haben.
+- `cp example.env .env` vor dem Build: Alle Einstellungen kommen aus `example.env`, in der CI genauso wie lokal.
+
+Jede Datei und jeder Schritt sind in [GitHub-Actions-Workflows](../knowledge-base/DevOps/02-github-actions-workflows.md) erklärt.
+
+### 12. Versionierung der Doku
+
+Die Doku ist mit `npm run docusaurus docs:version 1.0` versioniert:
+
+- `versioned_docs/version-1.0/` und `versioned_sidebars/` enthalten eine eingefrorene Kopie der Doku; `versions.json` listet die Versionen.
+- `/docs/` zeigt die neueste Version (1.0); `/docs/next/` zeigt den Arbeitsstand in `docs/`.
+- Ein `docsVersionDropdown` in der Navigationsleiste wechselt zwischen ihnen.
+- Deutsch: Jede Version hat eigene Beschriftungen und Übersetzungen. `current.json` beschriftet den Arbeitsstand („In Arbeit“), `version-1.0.json` die Version 1.0 („1.0“), und die übersetzten Seiten von 1.0 liegen in `i18n/de/docusaurus-plugin-content-docs/version-1.0/`.
+
 ### Erkenntnisse
 
 - **„Page Not Found“ unter `/de/` in der Entwicklung** ist normal: `npm start` liefert nur eine Sprache aus. Stattdessen `npm run start:de` oder `npm run build && npm run serve` nutzen.
-- **Infimas `.col` hat `width: 100%`.** Beim Umbau der Footer-Spalten `width` zurücksetzen, sonst stehen sie nicht nebeneinander.
 - **Übersetzte Doku-Seiten haben ihr eigenes Front Matter.** Einstellungen wie `sidebar_class_name` müssen auch in der deutschen Kopie stehen.
-- **Ein Hintergrund mit `background-attachment: fixed` auf `body` ist unzuverlässig** (vor allem mobil); ein fixiertes Pseudo-Element hinter der Seite funktioniert überall.
 - **`translate()` braucht feste Zeichenketten**, damit `npm run write-translations` sie extrahieren kann.
-- **Ein `backdrop-filter` auf der Navigationsleiste schneidet das mobile Menü ab.** Er macht die Leiste zum Bezugsrahmen für fixierte Elemente, das Menü darin wird auf die Höhe der Leiste beschnitten. Den Weichzeichner deshalb auf ein Pseudo-Element hinter die Leiste legen.
-- **Eine gelöschte geswizzelte Komponente bleibt bis zum Neustart des Entwicklungsservers aktiv.** Docusaurus löst `@theme/…`-Komponenten beim Start auf; `npm run clear` ausführen und neu starten.
-- **Scroll-Container schneiden Schatten ab.** Ein Slider mit `overflow-x: auto` braucht Innenabstand um die Karten (und einen negativen Außenabstand für die Ausrichtung), mindestens so groß wie der Hover-Schatten.
-- **Externe `@import`-Regeln in CSS sind fehleranfällig.** Nach anderen Regeln werden sie ignoriert; selbst gehostete Schriften lösen das Problem und die Abhängigkeit von Google.
-- **Den Verlauf animieren, nicht das Element.** Ein maskierter, rotierender Kreis wird in jedem Frame neu gezeichnet und bekommt pixelige Kanten; den Winkel des Verlaufs über `@property` zu animieren, lässt die Kanten ruhig.
-- **`npm audit fix --force` nie auf einer Docusaurus-Seite ausführen.** Es „repariert“ tiefe Abhängigkeiten, indem es eine ältere Hauptversion von `@docusaurus/core` installiert. `overrides` in der `package.json` beheben nur die betroffenen Pakete.
+- **Ein Workflow, den ein anderer Workflow aufruft, braucht `on: workflow_call`.** `main.yml` startet `deploy.yaml` mit `uses:`; als `deploy.yaml` stattdessen einen eigenen `push`-Trigger bekam, schlug jeder Lauf fehl mit *„workflow is not reusable as it is missing a `on.workflow_call` trigger“*.
+- **`Boolean(…) ?? true` greift nie.** `Boolean()` liefert immer `true` oder `false`, nie `null` oder `undefined`. Ein Standardwert muss vor dem Vergleich gesetzt werden: `(process.env.BLOG_ENABLED ?? 'true') === 'true'`.
+- **Übersetzte Dateien müssen die englischen Dateinamen behalten.** Nachdem `02-devops-roadmap.mdx` im Englischen zu `01-…` umnummeriert wurde, wurde die deutsche Kopie stillschweigend ignoriert und die Seite erschien auf Englisch.
+- **Jede Doku-Version braucht eine eigene Übersetzungsdatei.** Beim Kopieren von `current.json` für Version 1.0 wurde auch deren Beschriftung kopiert, deshalb zeigte die deutsche Auswahl zweimal „Aktuell“.
+- **Nie direkt auf `main` committen.** Jeder Push auf `main` startet das Deployment; Änderungen gehören auf den Feature-Branch und kommen per Pull Request nach `main`.
 - **Ein Deployment darf Build-Dateien nie in den Branch mit dem Quellcode pushen.** `docusaurus deploy` mit `main` als Deployment-Branch hat den Quellcode überschrieben. Das Deployment über GitHub Actions lädt den Build direkt hoch und braucht gar keinen Build-Branch.
-- **Ein Squash-Merge lässt das lokale `main` abweichen.** GitHub erzeugt einen neuen Commit, der lokale Branch behält den ursprünglichen. Jeden Feature-Branch vom Remote aus starten: `git switch -c feature/<name> origin/main`, und `git config pull.ff only` setzen.
-- **Das Umbenennen eines Repositorys ändert die GitHub-Pages-URL ohne Weiterleitung.** `baseUrl` muss mitgeändert werden, sonst lädt die Seite ohne Styles und ihre Links funktionieren nicht.
+- **Beim Umbenennen eines Repositorys ändert sich die GitHub-Pages-URL ohne Weiterleitung.** `baseUrl` muss mitgeändert werden, sonst lädt die Seite ohne Styles und ihre Links sind kaputt.
 
 ## Weiterführende Links
 

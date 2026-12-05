@@ -5,7 +5,7 @@ import {config as dotenvconfig}  from "dotenv";
 
 dotenvconfig();
 
-const blogEnabled = Boolean(process.env.BLOG_ENABLED === 'true') ?? true;
+const blogEnabled = (process.env.BLOG_ENABLED ?? 'true') === 'true'; // on unless set to something else
 const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter/dso-blog';
 
 // Code block themes: keep the github / dracula token colors,
@@ -29,7 +29,7 @@ const cyberDarkCodeTheme = {
 
 const config: Config = {
   title: 'Gorden\'s DSO Learning Journal / Blog',
-  tagline: 'Passionate about building secure, efficient, and reliable systems.',
+  tagline: 'tail -f devsecops-course.log',
   favicon: 'img/favicon/favicon.ico',
 
   url: process.env.DEPLOYMENT_URL ?? "https://gordter.github.io",
@@ -109,6 +109,10 @@ const config: Config = {
         },
         {
           type: 'localeDropdown',
+          position: 'right',
+        },
+        {
+          type: 'docsVersionDropdown',
           position: 'right',
         },
         {
