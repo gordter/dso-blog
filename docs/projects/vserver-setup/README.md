@@ -1,12 +1,14 @@
 # V-Server Setup
 
-A hardened Linux V-Server for the Developer Akademie DevSecOps course: SSH login with a key only (no password, no root login), a UFW firewall, NGINX with its welcome page on port 80 and my own HTML page on port 8081, and Git connected to GitHub. The full technical documentation is in [`docs/projects/vserver-setup.md`](../vserver-setup.md). Live: [http://116.xxx.xxx.xx:8081](http://116.xxx.xxx.xx:8081)
+A hardened Linux V-Server for the Developer Akademie DevSecOps course: SSH login with a key only (no password, no root login), a UFW firewall, NGINX with its welcome page on port 80 and my own HTML page on port 8081, and Git connected to GitHub. The full technical documentation is in [`docs/projects/vserver-setup.md`](../vserver-setup.md).
 
 ## Table of contents
 
-- [Prerequisites](#prerequisites)
-- [Quick start](#quick-start)
-- [Usage](#usage)
+- [V-Server Setup](#v-server-setup)
+  - [Table of contents](#table-of-contents)
+  - [Prerequisites](#prerequisites)
+  - [Quick start](#quick-start)
+  - [Usage](#usage)
 
 ## Prerequisites
 
