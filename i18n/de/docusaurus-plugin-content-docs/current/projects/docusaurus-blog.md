@@ -33,6 +33,7 @@ und einer deutschen Übersetzung.
     - [12. Versionierung der Doku](#12-versionierung-der-doku)
     - [Erkenntnisse](#erkenntnisse)
     - [Video](#video)
+  - [Hinweis zum KI-Einsatz](#hinweis-zum-ki-einsatz)
   - [Weiterführende Links](#weiterführende-links)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
@@ -316,6 +317,14 @@ import VideoEmbed from '@site/src/components/VideoEmbed';
 <VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Präsentation der Abgabe" />
 
 ---
+
+## Hinweis zum KI-Einsatz
+
+:::info[KI-Unterstützung]
+
+Bei den Änderungen an diesem Projekt habe ich Claude einbezogen, einen KI-Assistenten von Anthropic. Statt reinem „Vibe Coding“ habe ich den Prozess und das angestrebte Ergebnis aber vollständig selbst gesteuert: Ich habe entschieden, was gebaut wird und wie es aussehen soll, jede Änderung geprüft, bevor ich sie übernommen habe, und das letzte Wort darüber behalten, was in die Seite kommt.
+
+:::
 
 ## Weiterführende Links
 

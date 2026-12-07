@@ -32,6 +32,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
     - [12. Docs versioning](#12-docs-versioning)
     - [Lessons learned](#lessons-learned)
     - [Video](#video)
+  - [AI Disclosure](#ai-disclosure)
   - [Further References](#further-references)
 
 import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
@@ -315,6 +316,14 @@ import VideoEmbed from '@site/src/components/VideoEmbed';
 <VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Walkthrough of my submission" />
 
 ---
+
+## AI Disclosure
+
+:::info[AI assistance]
+
+I involved Claude, an AI assistant by Anthropic, in the changes to this project. But instead of pure "vibe coding", I fully controlled the process and the intended result: I decided what to build and how it should look, checked every change before taking it over, and kept the final say over what went into the site.
+
+:::
 
 ## Further References
 
