@@ -1,12 +1,14 @@
 ---
+title: Docusaurus Lerntagebuch
+sidebar_label: Docusaurus Lerntagebuch
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
 import Link from '@docusaurus/Link';
 
-<Link id="docusaurus-blog" />
+<Link id="docusaurus-lerntagebuch" />
 
-# Docusaurus-Blog
+# Docusaurus Lerntagebuch
 
 Diese Seite ist mein DevSecOps-Lerntagebuch: ein Docusaurus-3-Projekt auf Basis der
 Starter-Vorlage der Developer Akademie, ausgebaut zu einem persönlichen Blog und einer
@@ -15,7 +17,7 @@ und einer deutschen Übersetzung.
 
 ## Inhaltsverzeichnis
 
-- [Docusaurus-Blog](#docusaurus-blog)
+- [Docusaurus Lerntagebuch](#docusaurus-lerntagebuch)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [Schnellstart](#schnellstart)
   - [Beschreibung](#beschreibung)
@@ -143,7 +145,7 @@ Mit diesen Schritten habe ich die Vorlage zu meiner eigenen Seite gemacht.
 
 - Platzhalter-Blogbeiträge, Demo-Anleitungen und der Button „Docusaurus Tutorial – 5min“ aus der Vorlage entfernt.
 - Eigener Autoreneintrag in `blog/authors.yml` mit Avatar (`static/img/gordter.png`), `tags.yml` verkleinert.
-- Aus dem Beispielprojekt wurde diese Seite (`docs/projects/docusaurus-blog.md`); `vserver-setup.md` dokumentiert meinen ersten Cloud-Server.
+- Aus dem Beispielprojekt wurde diese Seite (`docs/projects/docusaurus-learning-journal.md`); `vserver-setup.md` dokumentiert meinen ersten Cloud-Server.
 - Nicht mehr genutzte Bilder der Vorlage (`docusaurus.png`, `docusaurus-social-card.jpg`, die `undraw_*`-Illustrationen) entfernt.
 
 ### 3. Look and Feel
@@ -177,7 +179,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 - **Hero** (`src/pages/index.tsx`, `index.module.css`): dunkler Verlauf mit auslaufendem Raster und Scanlines; der Titel ist geteilt in ein kleines Label `DevSecOps` und eine große Überschrift mit Farbverlauf; der Slogan sieht aus wie eine Terminalzeile (`> …_` mit blinkendem Cursor); Neon-Button „Zu meinen Projekten“.
 - **Notizen | Projekte** (`src/components/HomepageFeatures`): zwei Gruppen nebeneinander. Alle Karten haben ein Icon, ein Status-Badge und einen Link zu den Notizen.
   - **Notizen** (Linux, Git, Container, DevOps, Python) nehmen zwei Drittel der Breite ein und zeigen 2 × 2 Karten; der Rest gleitet über Pfeil-Buttons herein.
-  - **Projekte** (Docusaurus-Blog, V-Server) nehmen ein Drittel ein und zeigen beide Karten.
+  - **Projekte** (Docusaurus learning journal, V-Server) nehmen ein Drittel ein und zeigen beide Karten.
   - Geplante Karten sind ausgegraut und stehen am Ende.
   - Tablet: Die Gruppen stehen untereinander; Smartphone: eine Karte nach der anderen, zum Wischen.
 - **Roadmap**: die 12 Module des 5-monatigen Kurses als Karten mit Dauer und Status, dazu ein Fortschrittsbalken, der die abgeschlossenen Pflichtmodule zählt.

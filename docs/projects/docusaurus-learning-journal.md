@@ -1,12 +1,14 @@
 ---
+title: Docusaurus Learning Journal
+sidebar_label: Docusaurus Learning JournalF
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
 import Link from '@docusaurus/Link';
 
-<Link id="docusaurus-blog" />
+<Link id="docusaurus-learning-journal" />
 
-# Docusaurus Blog
+# Docusaurus Learning Journal
 
 This site is my DevSecOps learning journal: a Docusaurus 3 project based on the
 Developer Akademie starter template, turned into a personal blog and knowledge base
@@ -14,7 +16,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
 
 ## TOC
 
-- [Docusaurus Blog](#docusaurus-blog)
+- [Docusaurus Learning Journal](#docusaurus-learning-journal)
   - [TOC](#toc)
   - [Quickstart](#quickstart)
   - [Description](#description)
@@ -142,7 +144,7 @@ These are the steps I followed to turn the template into my own site.
 
 - Removed the template's placeholder blog posts, demo guides and the "Docusaurus Tutorial – 5min" button.
 - Own author entry in `blog/authors.yml` with avatar (`static/img/gordter.png`), reduced `tags.yml`.
-- The example project became this page (`docs/projects/docusaurus-blog.md`); `vserver-setup.md` documents my first cloud server.
+- The example project became this page (`docs/projects/docusaurus-learning-journal.md`); `vserver-setup.md` documents my first cloud server.
 - Unused template images (`docusaurus.png`, `docusaurus-social-card.jpg`, the `undraw_*` illustrations) were removed.
 
 ### 3. Look and feel

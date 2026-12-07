@@ -113,11 +113,11 @@ const getFeatureList = (): FeatureItem[] => [
     description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
   },
   {
-    label: 'project/docusaurus-blog',
-    title: translate({id: 'notes.docusaurus.title', message: 'Project: Docusaurus Blog'}),
+    label: 'project/docusaurus-learning-journal',
+    title: translate({id: 'notes.docusaurus.title', message: 'Project: Docusaurus Learning Journal'}),
     Svg: Icons.docusaurus,
     status: 'done',
-    to: '/docs/projects/docusaurus-blog',
+    to: '/docs/projects/docusaurus-learning-journal',
     description: translate({id: 'notes.docusaurus.description', message: 'This site: the Docusaurus template turned into my learning journal, with its own design, a course roadmap and a German translation.'}),
   },
   {
