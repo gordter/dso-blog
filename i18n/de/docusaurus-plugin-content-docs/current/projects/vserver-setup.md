@@ -424,7 +424,7 @@ import VideoEmbed from '@site/src/components/VideoEmbed';
 
 ### Video
 
-<VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Präsentation der Abgabe" />
+<VideoEmbed provider="youtube" id="26hLr-aBO5s" title="Präsentation der Abgabe" />
 
 ---
 

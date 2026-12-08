@@ -417,7 +417,7 @@ import VideoEmbed from '@site/src/components/VideoEmbed';
 
 ### Video
 
-<VideoEmbed provider="youtube" id="8zCMEIWls_g" title="Walkthrough of my submission" />
+<VideoEmbed provider="youtube" id="26hLr-aBO5s" title="Walkthrough of my submission" />
 
 ---
 
