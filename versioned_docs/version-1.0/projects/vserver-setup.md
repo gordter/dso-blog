@@ -45,7 +45,6 @@ This page contains no secrets: no passwords and no key contents. In commands, re
     - [Testing](#testing)
     - [Lessons learned](#lessons-learned)
     - [Security notes](#security-notes)
-    - [Video](#video)
   - [AI assistance](#ai-assistance)
   - [Further references](#further-references)
 
@@ -417,14 +416,6 @@ git clone git@github.com:gordter/dso-blog.git
 - The UFW firewall blocks every incoming connection except SSH (22) and HTTP (80 and 8081).
 - Password login and direct root login are disabled, so password-guessing attacks against SSH no longer work, and an attacker would have to get both my private key and my user before reaching root.
 - If a private key is ever exposed, I remove its public key from `~/.ssh/authorized_keys` on the server (or from GitHub) and create a new pair.
-
----
-
-import VideoEmbed from '@site/src/components/VideoEmbed';
-
-### Video
-
-<VideoEmbed provider="youtube" id="26hLr-aBO5s" title="Walkthrough of my submission" />
 
 ---
 

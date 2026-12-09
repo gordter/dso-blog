@@ -45,7 +45,6 @@ Diese Seite enthält keine sensiblen Daten: keine Passwörter und keine Schlüss
     - [Tests](#tests)
     - [Erkenntnisse](#erkenntnisse)
     - [Sicherheitshinweise](#sicherheitshinweise)
-    - [Video](#video)
   - [KI-Unterstützung](#ki-unterstützung)
   - [Weiterführende Links](#weiterführende-links)
 
@@ -417,14 +416,6 @@ git clone git@github.com:gordter/dso-blog.git
 - Die UFW-Firewall blockiert alle eingehenden Verbindungen außer SSH (22) und HTTP (80 und 8081).
 - Passwort-Login und direkter Root-Login sind deaktiviert. Angriffe durch Passwort-Raten gegen SSH funktionieren damit nicht mehr, und ein Angreifer bräuchte meinen Private Key und meinen Benutzer, bevor er an Root-Rechte käme.
 - Wird ein Private Key je öffentlich, entferne ich seinen Public Key aus `~/.ssh/authorized_keys` auf dem Server (bzw. aus GitHub) und erzeuge ein neues Paar.
-
----
-
-import VideoEmbed from '@site/src/components/VideoEmbed';
-
-### Video
-
-<VideoEmbed provider="youtube" id="26hLr-aBO5s" title="Präsentation der Abgabe" />
 
 ---
 

@@ -9,6 +9,8 @@ A hardened Linux V-Server for the Developer Akademie DevSecOps course: SSH login
   - [Prerequisites](#prerequisites)
   - [Quick start](#quick-start)
   - [Usage](#usage)
+  - [Video](#video)
+  - [Links](#links)
 
 ## Prerequisites
 
@@ -44,3 +46,12 @@ Check that password login is refused:
 ```bash
 ssh -o PubkeyAuthentication=no <user>@<server-ip>    # Permission denied (publickey).
 ```
+
+## Video
+
+[https://www.youtube.com/watch?v=26hLr-aBO5s](https://www.youtube.com/watch?v=26hLr-aBO5s)
+
+## Links
+
+- Default nginx welcome page: [http://116.203.185.49](http://116.203.185.49)
+- My own page on the V-Server: [http://116.203.185.49:8081](http://116.203.185.49:8081)
