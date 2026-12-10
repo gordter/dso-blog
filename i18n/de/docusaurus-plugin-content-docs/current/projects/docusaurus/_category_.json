@@ -1,0 +1,9 @@
+{
+  "label": "Docusaurus",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "ein Docusaurus-3-Projekt auf Basis der Starter-Vorlage der Developer Akademie"
+  },
+  "className": "sidebar-icon sidebar-icon--dino"
+}

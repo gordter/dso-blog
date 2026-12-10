@@ -1,6 +1,8 @@
-
-Bitte erfülle alle Punkte auf dieser Liste, **bevor** du das Projekt einreichst.
-Solltest du weitere Extras eingebaut haben, erwähne das kurz, damit sich die Mentoren bei Bedarf auch diese Änderungen anschauen können.
+---
+title: Checklist
+sidebar_label: Checklist
+sidebar_class_name: sidebar-icon sidebar-icon--check
+---
 
 ## Repository
 

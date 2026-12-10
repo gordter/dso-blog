@@ -1,14 +1,14 @@
 ---
-title: Docusaurus Lerntagebuch
-sidebar_label: Docusaurus Lerntagebuch
+title: Docusaurus Blog
+sidebar_label: Docusaurus Blog
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
 import Link from '@docusaurus/Link';
 
-<Link id="docusaurus-lerntagebuch" />
+<Link id="docusaurus-blog" />
 
-# Docusaurus Lerntagebuch
+# Docusaurus Blog
 
 Diese Seite ist mein DevSecOps-Lerntagebuch: ein Docusaurus-3-Projekt auf Basis der
 Starter-Vorlage der Developer Akademie, ausgebaut zu einem persönlichen Blog und einer
@@ -17,7 +17,7 @@ und einer deutschen Übersetzung.
 
 ## Inhaltsverzeichnis
 
-- [Docusaurus Lerntagebuch](#docusaurus-lerntagebuch)
+- [Docusaurus Blog](#docusaurus-blog)
   - [Inhaltsverzeichnis](#inhaltsverzeichnis)
   - [Schnellstart](#schnellstart)
   - [Beschreibung](#beschreibung)
@@ -285,8 +285,6 @@ Was ich in `deploy.yaml` geändert habe:
 - Die Pages-Rechte (`pages: write`, `id-token: write`) bekommt nur der Deploy-Job, und es läuft immer nur ein Deployment gleichzeitig (`concurrency`).
 - Er bleibt ein **wiederverwendbarer Workflow** (`on: workflow_call`): `main.yml` ruft ihn auf, deshalb darf er keine eigenen `push`-/`pull_request`-Trigger haben.
 - `cp example.env .env` vor dem Build: Alle Einstellungen kommen aus `example.env`, in der CI genauso wie lokal.
-
-Jede Datei und jeder Schritt sind in [GitHub-Actions-Workflows](../knowledge-base/DevOps/02-github-actions-workflows.md) erklärt.
 
 ### 12. Versionierung der Doku
 

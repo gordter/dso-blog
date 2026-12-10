@@ -1,6 +1,13 @@
 ---
+title: V-Server Setup
+sidebar_label: V-Server Setup
 sidebar_class_name: sidebar-icon sidebar-icon--server
+description: Technical documentation of my first V-Server - SSH key login, no password login, NGINX with my own start page, and Git connected to GitHub.
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="v-server-setup" />
 
 # V-Server Setup
 

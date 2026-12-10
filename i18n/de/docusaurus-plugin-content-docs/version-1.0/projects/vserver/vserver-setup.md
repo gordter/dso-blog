@@ -5,6 +5,10 @@ sidebar_class_name: sidebar-icon sidebar-icon--server
 description: Technische Dokumentation meines ersten V-Servers - Login per SSH-Key, kein Passwort-Login, NGINX mit eigener Startseite und Git mit GitHub verbunden.
 ---
 
+import Link from '@docusaurus/Link';
+
+<Link id="v-server-einrichtung" />
+
 # V-Server-Einrichtung
 
 Technische Dokumentation meines ersten virtuellen Servers (V-Server) aus dem DevSecOps-Kurs der Developer Akademie: sicherer SSH-Zugang mit Schlüssel statt Passwort, der Webserver NGINX mit eigener Startseite und Git mit GitHub verbunden.

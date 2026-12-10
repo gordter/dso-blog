@@ -113,11 +113,11 @@ const getFeatureList = (): FeatureItem[] => [
     description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
   },
   {
-    label: 'project/docusaurus-learning-journal',
-    title: translate({id: 'notes.docusaurus.title', message: 'Project: Docusaurus Learning Journal'}),
+    label: 'project/docusaurus-blog',
+    title: translate({id: 'notes.docusaurus.title', message: 'Project: Docusaurus Blog'}),
     Svg: Icons.docusaurus,
     status: 'done',
-    to: '/docs/projects/docusaurus-learning-journal',
+    to: '/docs/projects/docusaurus/docusaurus-blog',
     description: translate({id: 'notes.docusaurus.description', message: 'This site: the Docusaurus template turned into my learning journal, with its own design, a course roadmap and a German translation.'}),
   },
   {
@@ -125,7 +125,7 @@ const getFeatureList = (): FeatureItem[] => [
     title: translate({id: 'notes.vserver.title', message: 'Project: V-Server Setup'}),
     Svg: Icons.server,
     status: 'in progress',
-    to: '/docs/projects/vserver-setup',
+    to: '/docs/projects/vserver/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
   },
 ];

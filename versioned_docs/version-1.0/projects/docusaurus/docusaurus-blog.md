@@ -1,14 +1,14 @@
 ---
-title: Docusaurus Learning Journal
-sidebar_label: Docusaurus Learning Journal
+title: Docusaurus Blog
+sidebar_label: Docusaurus Blog
 sidebar_class_name: sidebar-icon sidebar-icon--dino
 ---
 
 import Link from '@docusaurus/Link';
 
-<Link id="docusaurus-learning-journal" />
+<Link id="docusaurus-blog" />
 
-# Docusaurus Learning Journal
+# Docusaurus Blog
 
 This site is my DevSecOps learning journal: a Docusaurus 3 project based on the
 Developer Akademie starter template, turned into a personal blog and knowledge base
@@ -16,7 +16,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
 
 ## TOC
 
-- [Docusaurus Learning Journal](#docusaurus-learning-journal)
+- [Docusaurus Blog](#docusaurus-blog)
   - [TOC](#toc)
   - [Quickstart](#quickstart)
   - [Description](#description)
@@ -284,8 +284,6 @@ What I changed in `deploy.yaml`:
 - The Pages permissions (`pages: write`, `id-token: write`) are given to the deploy job only, and one deployment runs at a time (`concurrency`).
 - It stays a **reusable workflow** (`on: workflow_call`): `main.yml` calls it, so it must not have its own `push` / `pull_request` triggers.
 - `cp example.env .env` before the build: all settings come from `example.env`, in CI as well as locally.
-
-Every file and step is explained in [GitHub Actions workflows](../knowledge-base/DevOps/02-github-actions-workflows.md).
 
 ### 12. Docs versioning
 
