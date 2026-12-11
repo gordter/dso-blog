@@ -1,0 +1,52 @@
+/**
+ * Docs sidebar
+ * Accordion arrows, active page, and the base rule that draws sidebar icons.
+ * The icons themselves are in sidebar-icons.css.
+ */
+
+/* Accordion arrows: thin teal chevron (Infima rotates it: right = closed, down = open) */
+:root {
+  --ifm-menu-link-sublist-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8 14l4-4 4 4%22 fill=%22none%22 stroke=%22%2300d4d5%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+  --ifm-menu-link-sublist-icon-filter: none;
+}
+
+.menu__link--sublist-caret::after,
+.menu__caret::before {
+  background-size: 1.6rem 1.6rem;
+  transition: transform 0.2s ease;
+}
+
+.menu__caret {
+  border-radius: 6px;
+}
+
+.menu__caret:hover {
+  background: rgba(0, 212, 213, 0.1);
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.92rem;
+}
+
+/* active page: teal text + glowing bar on the left */
+.menu__link--active:not(.menu__link--sublist) {
+  background: linear-gradient(90deg, rgba(0, 212, 213, 0.16), transparent);
+  box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Category icons: set via `className: sidebar-icon sidebar-icon--<name>`
+   in a _category_.yaml (or `sidebar_class_name` in a doc's front matter) */
+.sidebar-icon > .menu__list-item-collapsible > .menu__link::before,
+.sidebar-icon > .menu__link::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-right: 0.6rem;
+  align-self: center;
+  background-color: currentColor;
+  -webkit-mask: var(--sidebar-icon) center / contain no-repeat;
+  mask: var(--sidebar-icon) center / contain no-repeat;
+  opacity: 0.85;
+}

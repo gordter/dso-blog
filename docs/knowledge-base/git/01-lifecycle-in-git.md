@@ -1,4 +1,5 @@
 ---
+sidebar_class_name: sidebar-icon sidebar-icon--cycle
 sidebar_label: Lifecycle in Git
 title: Lifecycle in Git
 ---

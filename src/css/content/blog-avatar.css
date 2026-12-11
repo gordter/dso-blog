@@ -1,0 +1,84 @@
+/**
+ * Blog author avatar: spinning gradient ring with a soft glow
+ * Based on https://codepen.io/nenadkaevik/pen/rPxNWE, in the site colours.
+ * Docusaurus markup: <a class="avatar__photo-link"><img class="avatar__photo"></a>
+ * Sizes follow the photo (blog list, post, author page), so all values are in %.
+ */
+
+/* registered so the browser can animate it (rotates the gradient, not the element) */
+@property --avatar-ring-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 45deg;
+}
+
+.avatar__photo-link {
+  --avatar-ring-speed: 10s;
+
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  isolation: isolate;
+  /* room for the ring, which reaches 15% past the photo */
+  margin: 0.4rem 0.9rem 0.4rem 0.4rem;
+}
+
+/* the ring: 15% larger than the photo on every side, centre cut out,
+   so a transparent 5% gap separates it from the photo on any background.
+   Only the gradient's angle is animated: the element itself never rotates,
+   so its edges stay put and render smoothly. The mask has soft ~1px edges
+   (inner and outer) instead of hard cuts. */
+.avatar__photo-link::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background: linear-gradient(
+    var(--avatar-ring-angle),
+    #e6fffe 0%,
+    var(--cyber-accent) 50%,
+    var(--cyber-accent-2) 100%
+  );
+  -webkit-mask: radial-gradient(
+    closest-side,
+    transparent calc(84.6% - 0.75px),
+    #000 calc(84.6% + 0.75px),
+    #000 calc(100% - 1.5px),
+    transparent 100%
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(84.6% - 0.75px),
+    #000 calc(84.6% + 0.75px),
+    #000 calc(100% - 1.5px),
+    transparent 100%
+  );
+  animation: avatar-spin var(--avatar-ring-speed) linear infinite;
+}
+
+/* the glow sits on its own layer, because the mask above would cut it off */
+.avatar__photo-link::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -2;
+  border-radius: 50%;
+  box-shadow: 0 0 1.2rem rgba(0, 212, 213, 0.4);
+}
+
+.avatar__photo-link .avatar__photo {
+  display: block;
+}
+
+@keyframes avatar-spin {
+  to {
+    --avatar-ring-angle: 405deg; /* 45deg + one full turn */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar__photo-link::before {
+    animation: none;
+  }
+}

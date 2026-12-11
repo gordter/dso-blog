@@ -3,7 +3,7 @@ FROM node:26-alpine as builder
 WORKDIR /app
 
 ARG BLOG_ENABLED=false
-ARG DEPLOYMENT_URL="https://github.io"
+ARG DEPLOYMENT_URL="https://gordter.github.io"
 ARG DEPLOYMENT_BRANCH="main"
 ARG GITHUB_ORG="gordter"
 ARG GITHUB_PROJECT="docusaurus"

@@ -1,0 +1,35 @@
+/**
+ * Tables
+ */
+
+/* ---------- Tables ---------- */
+:root {
+  --ifm-table-background: transparent;
+  --ifm-table-head-background: rgba(0, 174, 176, 0.1);
+  --ifm-table-stripe-background: rgba(0, 174, 176, 0.04);
+  --ifm-table-border-color: rgba(0, 174, 176, 0.2);
+  --ifm-table-head-font-weight: 600;
+}
+
+[data-theme='dark'] {
+  --ifm-table-background: #0b111b;
+  --ifm-table-head-background: #0f1a29;
+  --ifm-table-stripe-background: rgba(0, 212, 213, 0.03);
+  --ifm-table-border-color: rgba(0, 212, 213, 0.14);
+}
+
+table {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--ifm-table-border-color);
+}
+
+table thead tr {
+  border-bottom: 1px solid var(--ifm-color-primary-darkest);
+}
+
+table th {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  color: var(--ifm-color-primary);
+}

@@ -1,4 +1,5 @@
 ---
+sidebar_class_name: sidebar-icon sidebar-icon--trophy
 sidebar_position: 6
 ---
 

@@ -1,3 +1,7 @@
+---
+sidebar_class_name: sidebar-icon sidebar-icon--rocket
+---
+
 # Deploy Docusaurus with Docker and NGINX
 
 To deploy the site using NGINX and Docker, use the following example Dockerfile configuration:

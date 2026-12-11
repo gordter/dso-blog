@@ -1,4 +1,5 @@
 ---
+sidebar_class_name: sidebar-icon sidebar-icon--cloud-up
 sidebar_position: 5
 ---
 

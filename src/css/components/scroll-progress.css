@@ -1,0 +1,32 @@
+/**
+ * Scroll progress bar
+ * Rendered in src/theme/Root.tsx.
+ */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: var(--z-max);
+  background: var(--gradient-secondary);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@keyframes scroll-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Browsers with scroll-driven animations: pure CSS.
+   Others: Root.tsx sets the transform while scrolling. */
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-fill linear;
+    animation-timeline: scroll();
+  }
+}

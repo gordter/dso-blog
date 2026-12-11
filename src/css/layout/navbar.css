@@ -1,0 +1,130 @@
+/**
+ * Navbar
+ * Glass bar, mobile layout and menu, language dropdown, color mode toggle.
+ */
+
+/* ---------- Navbar: translucent "glass" ---------- */
+/* The blur sits on a layer BEHIND the bar: a backdrop-filter on .navbar itself
+   would trap the fixed mobile menu inside the 60px navbar and cut it off. */
+.navbar {
+  background-color: transparent;
+  border-bottom: 1px solid var(--cyber-border);
+  box-shadow: none;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(7, 11, 18, 0.8);
+  background-color: color-mix(in srgb, var(--cyber-bg) 75%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Mobile menu panel: same dark background as the page */
+.navbar-sidebar {
+  background-color: var(--cyber-bg);
+}
+
+/* Docs + Blog (className 'navbar__item--main' in the config) stay in the bar on
+   mobile, so they are left out of the mobile menu */
+.navbar-sidebar .menu__list-item:has(> .navbar__item--main),
+.navbar-sidebar .navbar__item--main {
+  display: none;
+}
+
+/* Mobile: keep Docs and Blog next to the logo; language, GitHub and the
+   theme toggle stay in the mobile menu */
+@media screen and (max-width: 996px) {
+  .navbar__items:not(.navbar__items--right) > .navbar__item {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--ifm-navbar-item-padding-vertical) 0.6rem;
+  }
+
+  .navbar__logo {
+    margin-right: 0.5rem;
+  }
+}
+
+.navbar__title {
+  font-family: var(--ifm-font-family-monospace);
+  font-weight: 700;
+}
+
+.navbar__brand b {
+  padding: var(--ifm-navbar-item-padding-vertical) 0;
+}
+
+.navbar__brand b,
+.navbar__link {
+  position: relative;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+}
+
+.navbar__brand b::after,
+.navbar__link:not([role=button])::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--cyber-accent), var(--cyber-accent-2));
+  transform: translateX(-50%);
+  transition: width .3s ease;
+}
+
+.navbar__brand:hover b::after {
+  width: 100%;
+}
+
+.navbar__link:not([role=button]):hover::after {
+  width: calc(100% - 2*var(--ifm-navbar-item-padding-horizontal));
+}
+
+.navbar__logo {
+  margin-right: 1rem;
+}
+
+/* ---------- Language dropdown ---------- */
+.dropdown__menu {
+  min-width: 9rem;
+  padding: 0.35rem;
+  border-radius: 10px;
+  background-color: var(--cyber-surface);
+  border: 1px solid var(--cyber-border);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+}
+
+.dropdown__link {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  border-radius: 6px;
+  color: var(--ifm-color-content);
+}
+
+.dropdown__link:hover {
+  background-color: rgba(0, 212, 213, 0.1);
+  color: var(--ifm-color-primary);
+}
+
+.dropdown__link--active,
+.dropdown__link--active:hover {
+  background-color: rgba(0, 212, 213, 0.16);
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Color mode toggle ---------- */
+[data-theme-choice='dark'] [class*='lightToggleIcon'],
+[data-theme-choice='light'] [class*='darkToggleIcon'] {
+  display: initial !important;
+}
+
+[data-theme-choice='dark'] [class*='darkToggleIcon'],
+[data-theme-choice='light'] [class*='lightToggleIcon'] {
+  display: none !important;
+}

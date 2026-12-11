@@ -1,4 +1,5 @@
 ---
+sidebar_class_name: sidebar-icon sidebar-icon--git
 id: git-branch
 title: Git Branching
 sidebar_label: Git Branching

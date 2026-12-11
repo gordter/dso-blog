@@ -1,4 +1,5 @@
 ---
+sidebar_class_name: sidebar-icon sidebar-icon--rss
 sidebar_position: 3
 ---
 
