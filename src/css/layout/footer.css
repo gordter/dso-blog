@@ -1,0 +1,89 @@
+/**
+ * Footer
+ * Link columns on top, copyright row below a divider.
+ */
+
+/* ---------- Footer ---------- */
+/* Footer: link columns on top (side by side, left-aligned), copyright below */
+.footer {
+  --ifm-footer-padding-vertical: 1.5rem;
+  position: relative;
+  font-size: 0.8rem;
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgba(0, 212, 213, 0.06), transparent 70%),
+    linear-gradient(180deg, #04070b 0%, #010204 100%);
+}
+
+/* divider 1: gradient line on top of the footer */
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(100% 0 0 / .3), transparent);
+}
+
+.footer .footer__links {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 4rem;
+  margin: 0 0 1.25rem;
+}
+
+/* Infima gives every .col width:100% – reset it so the columns sit side by side */
+.footer .footer__links .footer__col {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer__title {
+  margin-bottom: 0.35rem;
+}
+
+.footer__link-item {
+  line-height: 1.8;
+}
+
+/* copyright: own row, separated by a line */
+.footer .footer__bottom {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 212, 213, 0.18);
+  text-align: left;
+}
+
+.footer__copyright {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.65rem;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  font-family: var(--ifm-font-family-monospace);
+}
+
+.footer__copyright br {
+  display: none;
+}
+
+.footer__copyright-extended,
+.footer__copyright-powered {
+  opacity: 0.75;
+}
+
+/* "powered by Docusaurus." on its own line below */
+.footer__copyright-powered {
+  flex-basis: 100%;
+}
+
+.footer__copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer__copyright a:hover {
+  color: var(--ifm-color-primary);
+}

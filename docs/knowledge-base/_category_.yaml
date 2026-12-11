@@ -4,3 +4,4 @@ link:
   id: knowledge-base/intro
   # description: "Learn the most important Knowledge Base concepts."
 position: 1
+className: sidebar-icon sidebar-icon--book

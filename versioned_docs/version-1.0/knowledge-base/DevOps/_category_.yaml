@@ -1,0 +1,6 @@
+label: "DevOps"
+link:
+    type: "doc"
+    id: "knowledge-base/DevOps/overview"
+position: 4
+className: sidebar-icon sidebar-icon--devops

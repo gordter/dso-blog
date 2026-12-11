@@ -1,0 +1,185 @@
+{
+  "homepage.meta.title": {
+    "message": "Gordens DSO-Lerntagebuch / Blog"
+  },
+  "homepage.meta.description": {
+    "message": "Ein Lerntagebuch über meinen Weg zum DevSecOps Engineer."
+  },
+  "homepage.hero.owner": {
+    "message": "DevSecOps"
+  },
+  "homepage.hero.title": {
+    "message": "Dokumentation & Blog"
+  },
+  "homepage.hero.tagline": {
+    "message": "tail -f devsecops-course.log"
+  },
+  "homepage.hero.button": {
+    "message": "Zu meinen Projekten"
+  },
+  "course.heading": {
+    "message": "Roadmap"
+  },
+  "course.subheading": {
+    "message": "Was erledigt ist, woran ich gerade arbeite und was als Nächstes kommt."
+  },
+  "course.progress": {
+    "message": "Fortschritt"
+  },
+  "course.progressValue": {
+    "message": "{done}/{total} Module · {percent} %"
+  },
+  "course.duration.1day": {
+    "message": "1 Tag"
+  },
+  "course.duration.5days": {
+    "message": "5 Tage"
+  },
+  "course.duration.1week": {
+    "message": "1 Woche"
+  },
+  "course.duration.1.5weeks": {
+    "message": "1,5 Wochen"
+  },
+  "course.duration.2weeks": {
+    "message": "2 Wochen"
+  },
+  "course.duration.3weeks": {
+    "message": "3 Wochen"
+  },
+  "course.duration.3.5weeks": {
+    "message": "3,5 Wochen"
+  },
+  "course.m01.title": {
+    "message": "Willkommen"
+  },
+  "course.m02.title": {
+    "message": "Praktische Motivation"
+  },
+  "course.m03.title": {
+    "message": "Python-Grundlagen"
+  },
+  "course.m04.title": {
+    "message": "Cloud"
+  },
+  "course.m05.title": {
+    "message": "DevSecOps"
+  },
+  "course.m06.title": {
+    "message": "Linux"
+  },
+  "course.m07.title": {
+    "message": "Python für Penetrationstester"
+  },
+  "course.m08.title": {
+    "message": "OWASP Juice Shop"
+  },
+  "course.m09.title": {
+    "message": "Cross-Site-Scripting"
+  },
+  "course.m10.title": {
+    "message": "Passwort-Cracking"
+  },
+  "course.m11.title": {
+    "message": "Portfolio"
+  },
+  "course.m12.title": {
+    "message": "Medienrecht"
+  },
+  "status.done": {
+    "message": "erledigt"
+  },
+  "status.inProgress": {
+    "message": "in Arbeit"
+  },
+  "status.planned": {
+    "message": "geplant"
+  },
+  "notes.heading": {
+    "message": "Notizen"
+  },
+  "notes.subheading": {
+    "message": "Einträge aus der Wissensdatenbank."
+  },
+  "notes.readMore": {
+    "message": "Notizen lesen"
+  },
+  "notes.linux.title": {
+    "message": "Linux & Serveradministration"
+  },
+  "notes.linux.description": {
+    "message": "Die Kommandozeile, Benutzer und Rechte, Dienste und Logs: das Fundament, auf dem jedes gehärtete Linux-System aufbaut."
+  },
+  "notes.git.title": {
+    "message": "Git & Versionskontrolle"
+  },
+  "notes.git.description": {
+    "message": "Klonen, Branching und der Commit-Lebenszyklus als Basis für Zusammenarbeit, Code-Reviews und nachvollziehbare Änderungen."
+  },
+  "notes.containers.title": {
+    "message": "Container & Docker"
+  },
+  "notes.containers.description": {
+    "message": "Images bauen, Container betreiben und verstehen, wie sie voneinander isoliert sind, bevor ich lerne, sie abzusichern."
+  },
+  "notes.devops.title": {
+    "message": "DevOps & CI/CD"
+  },
+  "notes.devops.description": {
+    "message": "DevOps-Kultur und automatisierte Pipelines mit GitHub Actions, dort, wo später die Sicherheitsprüfungen laufen."
+  },
+  "notes.vserver.title": {
+    "message": "Projekt: V-Server-Einrichtung"
+  },
+  "notes.vserver.description": {
+    "message": "Mein erster Cloud-Server aus dem Kurs der Developer Akademie: Zugang, Konfiguration und eine erste Härtung."
+  },
+  "notes.security.title": {
+    "message": "Sicherheit in der Pipeline"
+  },
+  "notes.security.description": {
+    "message": "Das „Sec“ in DevSecOps: Security Management, Abhängigkeits- und Image-Scans sowie statische Codeanalyse in der CI."
+  },
+  "course.optionalBadge": {
+    "message": "optional · Prüfung freiwillig"
+  },
+  "notes.python.title": {
+    "message": "Python"
+  },
+  "notes.python.description": {
+    "message": "Python-Grundlagen für Automatisierung und Security-Skripte: Syntax, Datenstrukturen und Standardbibliothek, als Basis für eigene Tools."
+  },
+  "notes.docusaurus.title": {
+    "message": "Projekt: Docusaurus Lerntagebuch"
+  },
+  "notes.docusaurus.description": {
+    "message": "Diese Seite: die Docusaurus-Vorlage, ausgebaut zu meinem Lerntagebuch, mit eigenem Design, Kurs-Roadmap und deutscher Übersetzung."
+  },
+  "notes.slider.previous": {
+    "message": "Vorherige Karten"
+  },
+  "notes.slider.next": {
+    "message": "Nächste Karten"
+  },
+  "footer.backToTop": {
+    "message": "Nach oben"
+  },
+  "header.progress": {
+    "message": "Lesefortschritt"
+  },
+  "projects.heading": {
+    "message": "Projekte"
+  },
+  "projects.subheading": {
+    "message": "Praktische Projekte aus dem Kurs."
+  },
+  "video.comingSoon": {
+    "message": "Video folgt in Kürze."
+  },
+  "video.play": {
+    "message": "Video abspielen: {title}"
+  },
+  "video.consent": {
+    "message": "Beim Abspielen wird das Video von {provider} geladen; dabei können Cookies gesetzt und Daten verarbeitet werden."
+  }
+}

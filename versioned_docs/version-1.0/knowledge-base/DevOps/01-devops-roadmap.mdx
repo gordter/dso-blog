@@ -1,0 +1,186 @@
+---
+title: DevOps Roadmap
+sidebar_label: DevOps Roadmap
+sidebar_class_name: sidebar-icon sidebar-icon--map
+description: The skills and tools a DevOps engineer needs today, from Linux basics to GitOps, observability and supply chain security.
+hide_table_of_contents: true
+---
+
+import RoadmapTree from '@site/src/components/RoadmapTree';
+
+export const roadmap = [
+  {label: "Operating System, Networking, and Linux Basics", children: [
+      {label: "Linux basics", done: true},
+      {label: "Be comfortable using the CLI", done: true},
+      {label: "Shell commands", done: true},
+      {label: "How to install software", done: true},
+      {label: "Understanding the Linux filesystem", done: true},
+      {label: "Basics of administering servers", done: true},
+      {label: "SSH key management", done: true},
+      {label: "Processes, services and logs (systemd, journalctl)", course: true},
+      {label: "Users, groups and permissions", course: true},
+      {label: "Basics of networking and security, incl.", done: true, children: [
+          {label: "Good understanding of:", done: true, children: [
+              {label: "domains", done: true},
+              {label: "IP addresses", done: true},
+              {label: "ports", done: true},
+              {label: "DNS", done: true},
+          ]},
+          {label: "HTTP / HTTPS and TLS certificates"},
+          {label: "Configuring load balancers"},
+          {label: "Configuring firewalls and proxy servers"},
+      ]},
+  ]},
+  {label: "Source Code Management", children: [
+      {label: "Git", done: true},
+      {label: "Gitflow", done: true},
+      {label: "Feature branch based development", done: true},
+      {label: "Release branch based development", done: true},
+      {label: "Trunk-based development"},
+      {label: "Pull requests and code review", done: true},
+  ]},
+  {label: "Scripting & Programming", children: [
+      {label: "Python", course: true},
+      {label: "Bash", course: true},
+      {label: "Go (optional)"},
+      {label: "YAML & JSON", done: true},
+  ]},
+  {label: "Containers", children: [
+      {label: "Docker", done: true},
+      {label: "Concepts of containers", notes: true, done: true},
+      {label: "Concepts of virtualisation", done: true},
+      {label: "Writing small, secure images (multi-stage builds, non-root)"},
+  ]},
+  {label: "Build Automation & CI/CD", children: [
+      {label: "Build tools", children: [
+          {label: "yarn", done: true},
+          {label: "npm", done: true},
+          {label: "Maven"},
+          {label: "Gradle"},
+          {label: "make"},
+      ]},
+      {label: "CI/CD platforms", children: [
+          {label: "GitHub Actions", done: true},
+          {label: "GitLab CI/CD"},
+          {label: "Jenkins"},
+      ]},
+      {label: "Container image registry", children: [
+          {label: "Docker Hub", done: true},
+          {label: "GitHub Container Registry", done: true},
+          {label: "ECR / ACR / Artifact Registry"},
+      ]},
+      {label: "Binary artifact repository", children: [
+          {label: "Artifactory"},
+          {label: "Nexus"},
+      ]},
+      {label: "Deployment strategies", children: [
+          {label: "blue-green"},
+          {label: "canary"},
+          {label: "feature flags"},
+      ]},
+  ]},
+  {label: "Security in the Pipeline (DevSecOps)", children: [
+      {label: "OWASP Top 10", course: true},
+      {label: "Static analysis (SAST)", course: true, notes: true, children: [
+          {label: "SonarQube"},
+          {label: "Semgrep"},
+      ]},
+      {label: "Dependency scanning (SCA) & SBOM", course: true, notes: true, children: [
+          {label: "Dependabot"},
+          {label: "Syft / Grype"},
+          {label: "Snyk"},
+      ]},
+      {label: "Container image scanning", course: true, children: [
+          {label: "Trivy"},
+      ]},
+      {label: "Secrets management", course: true, children: [
+          {label: "HashiCorp Vault"},
+          {label: "cloud secret managers"},
+          {label: "OIDC instead of long-lived CI tokens"},
+      ]},
+      {label: "Supply chain security", children: [
+          {label: "artifact signing (Sigstore / Cosign)"},
+          {label: "provenance (SLSA)"},
+      ]},
+      {label: "Policy as code (OPA)"},
+      {label: "Threat modeling"},
+  ]},
+  {label: "Cloud (IaaS)", children: [
+      {label: "Choose one of the following:", children: [
+          {label: "AWS", course: true},
+          {label: "Azure", course: true},
+          {label: "GCP", course: true},
+      ]},
+      {label: "Identity & access management (IAM)", course: true},
+      {label: "Networking (VPC, subnets, security groups)", course: true},
+      {label: "Cost awareness (FinOps)"},
+  ]},
+  {label: "Infrastructure as Code & Configuration Management", children: [
+      {label: "Terraform / OpenTofu", children: [
+          {label: "remote state, modules, environments"},
+      ]},
+      {label: "Ansible"},
+      {label: "IaC scanning (Checkov, tfsec)"},
+  ]},
+  {label: "Container Orchestration", children: [
+      {label: "For smaller applications:", children: [
+          {label: "Docker Compose", done: true},
+          {label: "Docker Swarm"},
+      ]},
+      {label: "For larger applications or application platforms:", children: [
+          {label: "Kubernetes (K8s) and how K8s works"},
+          {label: "How to administer and manage K8s clusters"},
+          {label: "How to deploy apps into the cluster"},
+          {label: "Helm"},
+          {label: "Ingress, services and networking"},
+      ]},
+  ]},
+  {label: "GitOps", children: [
+      {label: "Git as the single source of truth for deployments"},
+      {label: "Argo CD"},
+      {label: "Flux"},
+  ]},
+  {label: "Observability", children: [
+      {label: "You need to be able to:", children: [
+          {label: "track performance"},
+          {label: "discover and diagnose problems"},
+      ]},
+      {label: "Metrics, logs and traces", children: [
+          {label: "Prometheus"},
+          {label: "Grafana"},
+          {label: "OpenTelemetry"},
+          {label: "Loki / ELK"},
+      ]},
+      {label: "SLOs / SLIs and alerting"},
+      {label: "Incident response and root cause analysis"},
+  ]},
+  {label: "Platform Engineering & AI", children: [
+      {label: "Internal developer platforms (Backstage)"},
+      {label: "AI-assisted operations (log analysis, incident response, IaC)"},
+  ]},
+  {label: "Concepts of Software Engineering", children: [
+      {label: "For a given project we need to establish:", children: [
+          {label: "what security tooling is needed", course: true},
+          {label: "how developers work"},
+          {label: "which SCM workflow is being used"},
+          {label: "how the application is architected"},
+          {label: "what automated testing is involved"},
+          {label: "what regulatory standards are applicable, e.g. GDPR, HIPAA"},
+          {label: "the client's appetite for security risk"},
+          {label: "our own evaluation of the project's security"},
+      ]},
+  ]},
+];
+
+# DevOps Roadmap
+
+The skills and tools a DevOps engineer needs today, from Linux basics to GitOps, observability and supply chain security.
+
+✓ marks what I have already covered. Every list is sorted: covered topics first, then topics from my course, then topics I have notes on.
+
+<RoadmapTree items={roadmap} />
+
+## Further reading
+
+- [roadmap.sh: DevOps](https://roadmap.sh/devops)
+- [roadmap.sh: DevSecOps](https://roadmap.sh/devsecops)

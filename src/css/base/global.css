@@ -1,0 +1,58 @@
+/**
+ * Global elements
+ * Page background, headings, selection and buttons.
+ */
+
+/* ---------- Page background: grid pattern + soft glows ---------- */
+html {
+  background-color: var(--cyber-bg);
+}
+
+body {
+  background: transparent;
+  min-height: 100vh;
+}
+
+/* grid pattern + glows: a fixed layer behind everything, always fills the window */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 85% 0%, rgba(123, 92, 255, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 0% 30%, rgba(0, 212, 213, 0.08), transparent 70%),
+    linear-gradient(var(--cyber-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cyber-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+/* Text selection */
+::selection {
+  background: rgba(0, 212, 213, 0.3);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font-family: var(--ifm-font-family-monospace);
+  letter-spacing: 0.03em;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(0, 212, 213, 0.4);
+}
+
+/* Horizontal rule: fades in from the sides, brightest in the middle */
+hr {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, #0000, var(--hr-glow), #0000);
+}

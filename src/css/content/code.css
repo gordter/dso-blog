@@ -1,0 +1,36 @@
+/**
+ * Code
+ * Code blocks, inline code and magic comments.
+ * Block colors come from the Prism themes in docusaurus.config.ts.
+ */
+
+/* ---------- Code blocks ---------- */
+/* Block background comes from the prism themes in docusaurus.config.ts */
+.theme-code-block {
+  border: 1px solid var(--cyber-border);
+  box-shadow: var(--cyber-glow);
+}
+
+/* Title bar of ```lang title="..." blocks */
+[data-theme='dark'] div[class*='codeBlockTitle'] {
+  background: #0f1828;
+  border-bottom: 1px solid var(--cyber-border);
+}
+
+/* Inline `code` */
+code {
+  border: 1px solid var(--cyber-border);
+}
+
+[data-theme='dark'] code {
+  background-color: rgba(0, 212, 213, 0.08);
+}
+
+/* Magic comment "This will error" (configured in docusaurus.config.ts) */
+.code-block-error-line {
+  background-color: rgba(255, 70, 90, 0.16);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid #ff465a;
+}

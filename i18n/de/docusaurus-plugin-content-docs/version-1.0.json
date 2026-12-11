@@ -1,0 +1,38 @@
+{
+  "version.label": {
+    "message": "1.0"
+  },
+  "sidebar.tutorialSidebar.category.Knowledge Base": {
+    "message": "Wissensdatenbank"
+  },
+  "sidebar.tutorialSidebar.category.Linux": {
+    "message": "Linux"
+  },
+  "sidebar.tutorialSidebar.category.Git": {
+    "message": "Git"
+  },
+  "sidebar.tutorialSidebar.category.Container": {
+    "message": "Container"
+  },
+  "sidebar.tutorialSidebar.category.DevOps": {
+    "message": "DevOps"
+  },
+  "sidebar.tutorialSidebar.category.Projects": {
+    "message": "Projekte"
+  },
+  "sidebar.tutorialSidebar.category.Guides": {
+    "message": "Anleitungen"
+  },
+  "sidebar.tutorialSidebar.category.Docusaurus - Basics": {
+    "message": "Docusaurus – Grundlagen"
+  },
+  "sidebar.tutorialSidebar.category.Docusaurus - Basics.link.generated-index.description": {
+    "message": "In 5 Minuten die wichtigsten Docusaurus-Konzepte lernen."
+  },
+  "sidebar.tutorialSidebar.category.Docusaurus - Extras": {
+    "message": "Docusaurus – Extras"
+  },
+  "sidebar.tutorialSidebar.category.Security": {
+    "message": "Sicherheit"
+  }
+}

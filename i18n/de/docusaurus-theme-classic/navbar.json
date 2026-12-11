@@ -1,0 +1,17 @@
+{
+  "title": {
+    "message": "Start"
+  },
+  "logo.alt": {
+    "message": "DSO-Logo"
+  },
+  "item.label.Docs": {
+    "message": "Doku"
+  },
+  "item.label.Github": {
+    "message": "GitHub"
+  },
+  "item.label.Blog": {
+    "message": "Blog"
+  }
+}

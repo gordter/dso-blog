@@ -1,3 +1,7 @@
+---
+sidebar_class_name: sidebar-icon sidebar-icon--link
+---
+
 # GithubLinkAdmonition Component
 
 This `GithubLinkAdmonition` React component renders an Admonition with a GitHub icon, a title, and a link to a specified GitHub resource. The link text and type of Admonition can be customized.

@@ -1,0 +1,56 @@
+/**
+ * Doc pages
+ * Version badge: small and quiet, at the top right of the article,
+ * level with the breadcrumbs.
+ */
+
+/* ---------- Version badge ---------- */
+.theme-doc-version-badge {
+  margin: 0 0 1rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ifm-color-content-secondary);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Top right, in the breadcrumbs row. Only where the browser supports :has(),
+   which is needed to make the article the badge's reference box; older
+   browsers keep the badge in its normal place above the content. */
+@supports selector(:has(*)) {
+  article:has(> .theme-doc-version-badge) {
+    position: relative;
+  }
+
+  article > .theme-doc-version-badge {
+    position: absolute;
+    top: 0.35rem;
+    right: 0;
+    margin: 0;
+  }
+
+  /* keep long breadcrumbs from running under the badge */
+  article:has(> .theme-doc-version-badge) > .theme-doc-breadcrumbs {
+    padding-right: 6.5rem;
+  }
+}
+
+/* Mobile and tablet: no room for the badge in the breadcrumbs row.
+   It moves back into the flow, on its own line, aligned right,
+   and the breadcrumbs get their full width back. */
+@media screen and (max-width: 996px) {
+  article > .theme-doc-version-badge {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 1.5rem 0 0.75rem 0;
+  }
+
+  article:has(> .theme-doc-version-badge) > .theme-doc-breadcrumbs {
+    padding-right: 0;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "label": "Docusaurus - Extras",
+  "position": 3,
+  "link": {
+    "type": "generated-index"
+  },
+  "className": "sidebar-icon sidebar-icon--puzzle"
+}
