@@ -49,8 +49,8 @@ type CourseModule = {
 
 const getCourseSchedule = (): CourseModule[] => [
   {num: 1, title: translate({id: 'course.m01.title', message: 'Welcome'}), duration: translate({id: 'course.duration.1day', message: '1 day'}), Svg: Icons.welcome, status: 'done'},
-  {num: 2, title: translate({id: 'course.m02.title', message: 'Practical Motivation'}), duration: translate({id: 'course.duration.5days', message: '5 days'}), Svg: Icons.motivation, status: 'in progress'},
-  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.py, status: 'planned'},
+  {num: 2, title: translate({id: 'course.m02.title', message: 'Practical Motivation'}), duration: translate({id: 'course.duration.5days', message: '5 days'}), Svg: Icons.motivation, status: 'done'},
+  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.py, status: 'in progress'},
   {num: 4, title: translate({id: 'course.m04.title', message: 'Cloud'}), duration: translate({id: 'course.duration.3weeks', message: '3 weeks'}), Svg: Icons.cloud, status: 'planned'},
   {num: 5, title: translate({id: 'course.m05.title', message: 'DevSecOps'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.devsecops, status: 'planned'},
   {num: 6, title: translate({id: 'course.m06.title', message: 'Linux'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.linux, status: 'planned'},
@@ -124,7 +124,7 @@ const getFeatureList = (): FeatureItem[] => [
     label: 'project/v-server',
     title: translate({id: 'notes.vserver.title', message: 'Project: V-Server Setup'}),
     Svg: Icons.server,
-    status: 'in progress',
+    status: 'done',
     to: '/docs/projects/vserver/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
   },
