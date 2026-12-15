@@ -63,7 +63,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          editUrl: `${gitRepoUrl}/blob/main`,
+          //editUrl: `${gitRepoUrl}/blob/main`,
         },
         blog: blogEnabled ? 
           {
@@ -72,7 +72,7 @@ const config: Config = {
               type: ['rss', 'atom'],
               xslt: true,
             },
-            editUrl: `${gitRepoUrl}/blob/main`,
+            //editUrl: `${gitRepoUrl}/blob/main`,
             onInlineTags: 'warn',
             onInlineAuthors: 'warn',
             onUntruncatedBlogPosts: 'warn',
@@ -111,10 +111,10 @@ const config: Config = {
           type: 'localeDropdown',
           position: 'right',
         },
-        {
-          type: 'docsVersionDropdown',
-          position: 'right',
-        },
+        //{
+        //  type: 'docsVersionDropdown',
+        //  position: 'right',
+        //},
         {
           href: gitRepoUrl,
           label: 'Github',

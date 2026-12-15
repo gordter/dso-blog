@@ -1,0 +1,5 @@
+label: "Linux"
+link:
+  type: "generated-index"
+position: 1
+className: sidebar-icon sidebar-icon--linux

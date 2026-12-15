@@ -127,3 +127,11 @@
 .sidebar-icon--check {
   --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 8h-5a3 3 0 0 0-3 3v29a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V11a3 3 0 0 0-3-3h-5%22/%3E%3Crect x=%2217%22 y=%224%22 width=%2214%22 height=%228%22 rx=%222%22/%3E%3Cpath d=%22M16 26l6 6 10-11%22/%3E%3C/svg%3E");
 }
+
+.sidebar-icon--python {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 40h21a7 7 0 0 0 0-14H19a7 7 0 0 1 0-14h9%22/%3E%3Cpath d=%22M28 12c0-3 2.5-5 6-5s6 2.5 6 5-2.5 5-6 5-6-2-6-5z%22/%3E%3Cpath d=%22M40 12h3.5M43.5 12l2-2M43.5 12l2 2%22 stroke-width=%221.8%22/%3E%3Ccircle cx=%2235%22 cy=%2210.5%22 r=%221.2%22 fill=%22%23000%22 stroke=%22none%22/%3E%3C/svg%3E");
+}
+
+.sidebar-icon--vscode {
+  --sidebar-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%228%22 width=%2238%22 height=%2232%22 rx=%223%22/%3E%3Cpath d=%22M5 15h38%22/%3E%3Cpath d=%22M18 22l-5 5 5 5M30 22l5 5-5 5M26 20l-4 14%22/%3E%3C/svg%3E");
+}
