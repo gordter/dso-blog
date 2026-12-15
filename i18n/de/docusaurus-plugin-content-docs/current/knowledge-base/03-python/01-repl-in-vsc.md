@@ -2,74 +2,161 @@
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
 ---
 
-# Python + REPL in VS Code
+# Python + REPL in VSC
 
-So führst du Python-Zeilen oder -Auswahlen in VS Code mit **Shift+Enter** interaktiv aus, mit der **Native Python REPL**.
+Anleitung zur Einrichtung von Python-Syntaxprüfung, IntelliSense und interaktiver Codeausführung mit **Shift+Enter**.
+
+Diese Anleitung behandelt zwei separate Komponenten:
+
+- **BasedPyright** – Python Language Server, IntelliSense, Typprüfung und Fehlerdiagnose.
+- **Python REPL** – Interaktive Ausführung von Python-Zeilen und Codeauswahlen.
 
 :::info
 
-**REPL** = **R**ead–**E**val–**P**rint **L**oop (Lesen–Auswerten–Ausgeben-Schleife): eine interaktive Eingabe, die deinen Code liest, ausführt, das Ergebnis ausgibt und dann auf die nächste Eingabe wartet.
+**REPL** = **R**ead–**E**val–**P**rint **L**oop: Eine interaktive Eingabeaufforderung, die Code einliest, ausführt, das Ergebnis ausgibt und anschließend auf weitere Eingaben wartet.
 
 :::
 
 ## Einrichtung
 
-**Getestet mit:** Linux, bash, Python 3.13.5 (`/bin/python`), Python-Erweiterung `ms-python` 2026.14.0.
+**Getestet mit:** Linux, VSCodium, Python 3.13.5 (`/bin/python`).
 
-### 1. Benutzereinstellungen
+### 1. Erweiterungen installieren
 
-`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**, dann Folgendes hinzufügen:
+| Erweiterung | Zweck |
+|---|---|
+| BasedPyright | Language Server, IntelliSense, Typprüfung |
+| Python REPL Extension | Interaktive Python-Ausführung |
+
+:::warning
+
+BasedPyright stellt keine REPL-Funktionalität bereit. Es ersetzt lediglich die Language-Server-Funktionen, die normalerweise von Pylance bereitgestellt werden.
+
+Die Microsoft-Python-Erweiterung (`ms-python`) stellt die Native Python REPL bereit, wird aber in VSCodium nicht offiziell unterstützt.
+
+:::
+
+### 2. BasedPyright konfigurieren
+
+Öffne:
+
+`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**
+
+Füge Folgendes hinzu:
+
+```json
+{
+    "basedpyright.importStrategy": "useBundled",
+    "basedpyright.analysis.typeCheckingMode": "basic",
+    "basedpyright.analysis.diagnosticMode": "openFilesOnly",
+    "editor.renderValidationDecorations": "on"
+}
+```
+
+- `importStrategy`: Verwendet den mitgelieferten BasedPyright Language Server, anstatt nach einem installierten Python-Paket zu suchen.
+- `typeCheckingMode`: Aktiviert die grundlegende statische Typprüfung.
+- `diagnosticMode`: Überprüft aktuell geöffnete Dateien.
+- `renderValidationDecorations`: Aktiviert die Fehlerunterstreichungen im Editor.
+
+Führe anschließend folgenden Befehl aus:
+
+`Ctrl+Shift+P` → **Developer: Reload Window**
+
+### 3. Python REPL konfigurieren
+
+Installiere eine mit VSCodium kompatible REPL-Erweiterung.
+
+Die REPL-Erweiterung ist verantwortlich für:
+
+- Ausführung der aktuellen Zeile.
+- Ausführung markierter Codeabschnitte.
+- Aufrechterhaltung einer interaktiven Python-Sitzung.
+- Bereitstellung einer Tastenkombination wie Shift+Enter.
+
+**Wichtig:** Die konkreten Einstellungen und Tastenkombinationen hängen von der installierten REPL-Erweiterung ab.
+
+Wenn du die Microsoft-Python-Erweiterung in einer unterstützten Umgebung verwendest, kannst du die Native REPL folgendermaßen konfigurieren:
 
 ```json
 "python.REPL.sendToNativeREPL": true,
 "python.REPL.enableREPLSmartSend": true
 ```
 
-- `sendToNativeREPL`: Shift+Enter schickt den Code an die Native REPL, ein interaktives Fenster im Editor, statt an ein Terminal.
-- `enableREPLSmartSend`: schickt ganze Blöcke (`def`, `for`, `if`, …) statt nur einzelner Zeilen und setzt den Cursor auf die nächste Anweisung.
+- `sendToNativeREPL`: Sendet Code an die Native Python REPL anstatt an das Python-Terminal.
+- `enableREPLSmartSend`: Sendet vollständige Codeblöcke (`def`, `for`, `if` usw.) anstatt einzelner Zeilen.
 
-### 2. Kollidierende Tastenkombination entfernen
+### 4. Shift+Enter konfigurieren
 
-Zwei Python-Befehle liegen auf Shift+Enter, und der Terminal-Befehl hat gewonnen:
+Falls deine REPL-Erweiterung Shift+Enter verwendet:
 
-| Befehl | Behalten? |
-|---|---|
-| Python: Run Selection/Line in **Native Python REPL** | ✅ behalten |
-| Python: Run Selection/Line in **Python Terminal** | ❌ entfernen |
+1. Drücke `Ctrl+K Ctrl+S`, um die Tastenkombinationen zu öffnen.
+2. Suche nach `shift+enter`.
+3. Prüfe, welche Erweiterung die Tastenkombination verwendet.
+4. Entferne konkurrierende Tastenkombinationen.
+5. Weise Shift+Enter dem Ausführungsbefehl der REPL-Erweiterung zu.
 
-1. `Ctrl+K Ctrl+S` drücken, um die Tastenkombinationen zu öffnen, und nach `shift+enter` suchen.
-2. Rechtsklick auf **Python: Run Selection/Line in Python Terminal** → **Remove Keybinding**.
-3. Alte „Python“-Terminals schließen.
+Vermeide, dass mehrere Erweiterungen gleichzeitig dieselbe Tastenkombination verwenden.
 
-### 3. Testen
+### 5. Testen
 
-`test.py`:
+Erstelle die Datei `test.py`:
 
 ```python
 name = "Hans"
 
-print("Hallo Hans!")
+print(f"Hallo {name}!")
 ```
 
-Cursor in Zeile 3 setzen und **Shift+Enter** drücken. Ein Seitenfenster öffnet sich und zeigt `Hallo Hans!`.
+Setze den Cursor auf die print-Anweisung und drücke **Shift+Enter**.
+
+Der Code sollte nun in der konfigurierten REPL ausgeführt werden.
 
 ## Verwendung
 
 | Aktion | Ergebnis |
 |---|---|
-| Shift+Enter in einer Zeile | Führt diese Zeile aus (oder den ganzen Block, zu dem sie gehört) |
-| Zeilen markieren + Shift+Enter | Führt die Auswahl aus |
-| REPL-Tab schließen | Löscht alle Variablen; das nächste Shift+Enter startet neu |
+| Shift+Enter auf einer Zeile | Führt die aktuelle Zeile oder den zugehörigen Codeblock aus |
+| Zeilen markieren + Shift+Enter | Führt die markierte Auswahl aus |
+| Weitere Anweisung ausführen | Verwendet die bestehende REPL-Sitzung |
+| REPL schließen | Die Sitzung kann abhängig von der Erweiterung zurückgesetzt werden |
 
-Variablen bleiben zwischen den Ausführungen erhalten. Beispiel: erst `name = "Hans"` ausführen, dann `print(f"Hallo {name}!")`.
+Variablen sollten innerhalb derselben REPL-Sitzung zwischen den Ausführungen erhalten bleiben.
+
+Beispielsweise zuerst ausführen:
+
+```python
+name = "Hans"
+```
+
+Anschließend:
+
+```python
+print(f"Hallo {name}!")
+```
 
 ## Fehlerbehebung
 
 | Problem | Ursache / Lösung |
 |---|---|
-| Ein `/bin/python`-Terminal öffnet sich, aber die Zeile wird nicht ausgeführt | Die Terminal-Tastenkombination gewinnt. Entfernen (Schritt 2). Der Terminal-Weg kann auch an angepassten bash-Prompts scheitern (z. B. Parrot OS) |
-| Einstellungen scheinen ignoriert zu werden | `Developer: Reload Window`; prüfen, ob `<projekt>/.vscode/settings.json` sie überschreibt |
-| Shift+Enter macht etwas anderes | `Ctrl+K Ctrl+S` → nach `shift+enter` suchen → auf Tastenkombinationen anderer Erweiterungen achten |
-| Ohne Tastenkombination testen | `Ctrl+Shift+P` → **Python: Run Selection/Line in Native Python REPL** |
-| Fehler / keine Reaktion | Ausgabe-Panel (`Ctrl+Shift+U`) → im Dropdown **Python** wählen |
-| Falsche Python-Version / venv | `Ctrl+Shift+P` → **Python: Select Interpreter** |
+| Keine Syntaxfehler oder IntelliSense | Prüfen, ob BasedPyright läuft. Ausgabe öffnen (`Ctrl+Shift+U`) und BasedPyright auswählen. |
+| BasedPyright startet nicht | `basedpyright.importStrategy` auf `useBundled` setzen und das Fenster neu laden. |
+| Fehler werden nicht unterstrichen | `editor.renderValidationDecorations` und die BasedPyright-Fehlerdiagnose überprüfen. |
+| Shift+Enter funktioniert nicht | REPL-Erweiterung und deren Tastenkombinationen überprüfen. |
+| Statt der REPL öffnet sich ein Python-Terminal | Möglicherweise verwendet eine andere Erweiterung die Tastenkombination Shift+Enter. |
+| Einstellungen werden ignoriert | `Developer: Reload Window` ausführen und mögliche Überschreibungen in `.vscode/settings.json` überprüfen. |
+| Shift+Enter führt eine andere Aktion aus | Tastenkombinationen öffnen (`Ctrl+K Ctrl+S`) und nach `shift+enter` suchen. |
+| Falsche Python-Version / virtuelle Umgebung | Interpreter in der REPL-Erweiterung konfigurieren oder die passende Umgebung auswählen. |
+| REPL funktioniert, aber IntelliSense nicht | BasedPyright separat überprüfen. REPL und Language Server sind voneinander unabhängige Komponenten. |
+
+## Wichtig: VSCodium vs. VS Code
+
+VSCodium basiert auf Code - OSS und bietet nicht dieselben Kompatibilitätsgarantien für Erweiterungen wie die offizielle Microsoft-Version von VS Code.
+
+Insbesondere gilt:
+
+- Pylance wird offiziell in Microsoft VS Code unterstützt.
+- BasedPyright ist eine alternative Language-Server-Lösung für VSCodium.
+- BasedPyright stellt keine Python-Ausführung oder Debugging-Funktionalität bereit.
+- Die Native Python REPL gehört zur Microsoft-Python-Erweiterung, nicht zu Pylance oder BasedPyright.
+
+Bei der Konfiguration deiner Python-Umgebung solltest du Language-Server-Funktionalität und interaktive Codeausführung als separate Komponenten betrachten.
