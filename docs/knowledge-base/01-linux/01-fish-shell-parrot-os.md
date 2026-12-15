@@ -19,6 +19,7 @@ This guide replaces the default **bash** shell on **Parrot OS 7** with **fish**,
 - A readable, opaque Konsole color scheme (**KDE-Story**) instead of *Green on Black*
 - A custom multi-line **Starship** prompt with git and Node.js information
 - `node` and `npm` from **nvm** working in fish
+- Fish in the **VS Code** terminal and syntax highlighting in **nano**
 
 The finished prompt looks like this:
 
@@ -291,9 +292,10 @@ style = "bold yellow"
 format = 'via [$symbol($version )]($style)'
 style = "bold green"
 
+# Fire gradient: light → dark orange, or light → dark red after an error
 [character]
-success_symbol = "[❯❯❯](bold green)"
-error_symbol = "[❯❯❯](bold red)"
+success_symbol = "[❯](bold #ffb347)[❯](bold #ff8c00)[❯](bold #e65100)"
+error_symbol = "[❯](bold #ff6b6b)[❯](bold #e53935)[❯](bold #b71c1c)"
 ```
 
 Save the file, then run `exec fish`.
@@ -312,7 +314,7 @@ Save the file, then run `exec fish`.
 | Command duration | After commands that took longer than 2 seconds | `took 8s` |
 | Background jobs | When jobs run in the background | `✦1` |
 | Battery | When the battery is at 10% or below | `󰂃 8%` |
-| `❯❯❯` | Always: **green** after success, **red** after an error | `❯❯❯` |
+| `❯❯❯` | Always: an **orange fire gradient** after success, a **red gradient** after an error | `❯❯❯` |
 
 Outside a git repository, the middle line doesn't appear and the prompt has only two lines.
 
@@ -321,6 +323,7 @@ Outside a git repository, the middle line doesn't appear and the prompt has only
 - **More languages:** add modules such as `$java` or `$kubernetes` to the second line of `format`.
 - **Orange regardless of color scheme:** set `style = "bold #ff8700"` under `[git_status]`. Starship's default `bold red` appears orange in KDE-Story.
 - **Exit code as a number:** add `$status` before `$character` and a `[status]` section with `disabled = false`.
+- **Change the gradient:** each `❯` in `[character]` has its own hex color. For a more yellow tip, set the first one to `#ffd54f`, for example. For a single color, use `"[❯❯❯](bold green)"`.
 :::
 
 :::warning Escaping in format strings
@@ -368,7 +371,82 @@ Without them, you can still run nvm via bash: `bash -ic 'nvm install 24'`.
 If you don't use nvm, install Debian's npm instead: `sudo apt install npm`.
 :::
 
-## 8. Fish basics
+## 8. Fish in VS Code
+
+Open **Ctrl+Shift+P → Preferences: Open User Settings (JSON)** and add:
+
+```json title="settings.json"
+"terminal.integrated.profiles.linux": {
+    "fish": {
+        "path": "/usr/bin/fish"
+    }
+},
+"terminal.integrated.defaultProfile.linux": "fish",
+"terminal.integrated.fontFamily": "'Hack Nerd Font Mono'"
+```
+
+Close any open terminals in VS Code and open a new one with <kbd>Ctrl</kbd>+<kbd>`</kbd>. It now starts fish with the Starship prompt, and the Nerd Font makes the icons display correctly.
+
+<details>
+<summary>VS Code installed as a Flatpak?</summary>
+
+A Flatpak VS Code runs its terminal in a sandbox that can't see `/usr/bin/fish`. Use this profile instead to start fish on the host system:
+
+```json title="settings.json"
+"terminal.integrated.profiles.linux": {
+    "fish": {
+        "path": "/usr/bin/flatpak-spawn",
+        "args": ["--host", "--env=TERM=xterm-256color", "fish"]
+    }
+},
+"terminal.integrated.defaultProfile.linux": "fish"
+```
+
+To check whether VS Code is a Flatpak, run `flatpak list | grep -i code`.
+
+</details>
+
+## 9. Syntax highlighting in nano
+
+nano already ships syntax definitions for many languages. You only need to turn them on in `~/.nanorc`:
+
+```ini title="~/.nanorc"
+# Syntax highlighting for all languages nano ships
+include "/usr/share/nano/*.nanorc"
+include "/usr/share/nano/extra/*.nanorc"
+
+# Conveniences
+set linenumbers
+set mouse
+set autoindent
+set tabsize 4
+set softwrap
+set constantshow
+```
+
+| Option | Effect |
+|--------|--------|
+| `include …` | Colors for `.toml`, `.sh`, `.py`, `.md`, `.json` and more |
+| `linenumbers` | Line numbers on the left |
+| `mouse` | Click to place the cursor, scroll with the mouse wheel |
+| `autoindent` | New lines keep the previous line's indentation |
+| `tabsize 4` | Tabs are 4 columns wide |
+| `softwrap` | Long lines wrap on screen instead of running off the edge |
+| `constantshow` | Always shows the cursor position in the status bar |
+
+:::tip Highlighting with sudo
+`sudo nano` uses root's configuration. To get the same highlighting there, copy the file:
+
+```fish
+sudo cp ~/.nanorc /root/.nanorc
+```
+:::
+
+:::note
+If nano reports an error for the second `include` line, your nano version doesn't have the `extra` folder. Delete that line.
+:::
+
+## 10. Fish basics
 
 | Action | How |
 |--------|-----|
@@ -387,7 +465,7 @@ Fish is **not POSIX-compatible**. Some things work differently:
 - `&&` and `||` work as in bash, for example `npm run build && npm run serve`
 :::
 
-## 9. Switch back to bash
+## 11. Switch back to bash
 
 ```bash
 chsh -s /bin/bash
@@ -409,3 +487,5 @@ Also change the Konsole profile command back to `/bin/bash`.
 | `fish_config` | Matching syntax colors |
 | Starship and `~/.config/starship.toml` | Multi-line prompt with git and Node.js information |
 | nvm on PATH | `node`, `npm` and `npx` work in fish |
+| VS Code `settings.json` | Fish and the Nerd Font in the VS Code terminal |
+| `~/.nanorc` | Syntax highlighting and conveniences in nano |
