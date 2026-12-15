@@ -23,6 +23,7 @@
 @import './content/cards.css';
 @import './content/blog-avatar.css';
 @import './content/docs.css';
+@import './content/doc-cards.css';
 
 @import './components/scroll-progress.css';
 @import './components/back-to-top.css';

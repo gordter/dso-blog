@@ -135,10 +135,10 @@
     "message": "Mein erster Cloud-Server aus dem Kurs der Developer Akademie: Zugang, Konfiguration und eine erste Härtung."
   },
   "notes.security.title": {
-    "message": "Sicherheit in der Pipeline"
+    "message": "Security"
   },
   "notes.security.description": {
-    "message": "Das „Sec“ in DevSecOps: Security Management, Abhängigkeits- und Image-Scans sowie statische Codeanalyse in der CI."
+    "message": "Netzwerk-, Endpoint- und Cloud-Sicherheit, Identitätsmanagement / Monitoring: ein Überblick über die Technologien, die Systeme schützen."
   },
   "course.optionalBadge": {
     "message": "optional · Prüfung freiwillig"

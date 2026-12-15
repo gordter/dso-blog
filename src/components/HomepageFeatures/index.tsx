@@ -36,6 +36,7 @@ const Icons = {
   server: imgIcon('/img/docs/v-server.svg'),
   python: imgIcon('/img/docs/python.svg'),
   docusaurus: imgIcon('/img/docs/docusaurus.svg'),
+  security: imgIcon('/img/docs/security.svg'),
 } satisfies Record<string, Icon>;
 
 type CourseModule = {
@@ -77,7 +78,7 @@ const getFeatureList = (): FeatureItem[] => [
     title: translate({id: 'notes.linux.title', message: 'Linux & Server Administration'}),
     Svg: Icons.tux,
     status: 'in progress',
-    to: '/docs/knowledge-base/linux/overview',
+    to: '/docs/category/linux',
     description: translate({id: 'notes.linux.description', message: 'The command line, users and permissions, services and logs: the foundation every hardened system is built on.'}),
   },
   {
@@ -89,28 +90,36 @@ const getFeatureList = (): FeatureItem[] => [
     description: translate({id: 'notes.git.description', message: 'Cloning, branching and the commit lifecycle, as the base for collaboration, code review and traceable changes.'}),
   },
   {
-    label: 'notes/containers',
-    title: translate({id: 'notes.containers.title', message: 'Containers & Docker'}),
-    Svg: Icons.docker,
+    label: 'notes/python',
+    title: translate({id: 'notes.python.title', message: 'Python'}),
+    Svg: Icons.python,
     status: 'in progress',
-    to: '/docs/knowledge-base/Container/overview',
-    description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
+    to: '/docs/category/python',
+    description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
   },
   {
     label: 'notes/devops',
     title: translate({id: 'notes.devops.title', message: 'DevOps & CI/CD'}),
     Svg: Icons.devops,
     status: 'in progress',
-    to: '/docs/knowledge-base/DevOps/overview',
+    to: '/docs/category/devops',
     description: translate({id: 'notes.devops.description', message: 'DevOps culture and automated pipelines with GitHub Actions, the place where security checks will run later.'}),
   },
-    {
-    label: 'notes/python',
-    title: translate({id: 'notes.python.title', message: 'Python'}),
-    Svg: Icons.python,
+  {
+    label: 'notes/security',
+    title: translate({id: 'notes.security.title', message: 'Security'}),
+    Svg: Icons.security,
+    status: 'in progress',
+    to: '/docs/category/security',
+    description: translate({id: 'notes.security.description', message: 'Network, endpoint and cloud security, identity management and threat monitoring: an overview of the technologies that protect systems and data.'}),
+  },
+  {
+    label: 'notes/containers',
+    title: translate({id: 'notes.containers.title', message: 'Containers & Docker'}),
+    Svg: Icons.docker,
     status: 'planned',
-    to: '',
-    description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
+    to: '/docs/category/container',
+    description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
   },
   {
     label: 'project/docusaurus-blog',
