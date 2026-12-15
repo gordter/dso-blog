@@ -2,74 +2,184 @@
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
 ---
 
-# Python + REPL in VS Code
+# Python + REPL in VSC
 
-So führst du Python-Zeilen oder -Auswahlen in VS Code mit **Shift+Enter** interaktiv aus, mit der **Native Python REPL**.
+So bekommst du Python-Syntaxprüfung, IntelliSense und interaktive Codeausführung mit **Shift+Enter**.
+
+Diese Anleitung behandelt zwei getrennte Komponenten:
+
+- **BasedPyright** – Python-Language-Server, IntelliSense, Typprüfung und Diagnosen.
+- **Nifty Python REPL + IPython** – Interaktive Ausführung von Python-Zeilen und -Auswahlen.
 
 :::info
 
-**REPL** = **R**ead–**E**val–**P**rint **L**oop (Lesen–Auswerten–Ausgeben-Schleife): eine interaktive Eingabe, die deinen Code liest, ausführt, das Ergebnis ausgibt und dann auf die nächste Eingabe wartet.
+**REPL** = **R**ead–**E**val–**P**rint **L**oop (Lesen–Auswerten–Ausgeben-Schleife): eine interaktive Eingabe, die deinen Code liest, ausführt, das Ergebnis ausgibt und auf die nächste Eingabe wartet.
 
 :::
 
 ## Einrichtung
 
-**Getestet mit:** Linux, bash, Python 3.13.5 (`/bin/python`), Python-Erweiterung `ms-python` 2026.14.0.
+**Getestet mit:** Linux, VSCodium, Python 3.13.5 (`/bin/python`), IPython, BasedPyright, Nifty Python REPL.
 
-### 1. Benutzereinstellungen
+### 1. Erweiterungen installieren
 
-`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**, dann Folgendes hinzufügen:
+| Erweiterung | Zweck |
+|---|---|
+| BasedPyright | Language-Server, IntelliSense, Typprüfung |
+| Nifty Python REPL: Send Code to Python & IPython | Schickt Code an eine interaktive Python-/IPython-Sitzung |
+
+:::warning
+
+BasedPyright bietet keine REPL. Es ersetzt nur die Language-Server-Funktionen, die sonst Pylance liefert.
+
+Die Microsoft-Python-Erweiterung (`ms-python`) bringt die Native Python REPL mit, wird in VSCodium aber nicht offiziell unterstützt. Deinstalliere sie, um Konflikte bei Shift+Enter zu vermeiden.
+
+:::
+
+### 2. BasedPyright konfigurieren
+
+Öffnen:
+
+`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**
+
+Hinzufügen:
 
 ```json
-"python.REPL.sendToNativeREPL": true,
-"python.REPL.enableREPLSmartSend": true
+{
+    "basedpyright.importStrategy": "useBundled",
+    "basedpyright.analysis.typeCheckingMode": "basic",
+    "basedpyright.analysis.diagnosticMode": "openFilesOnly",
+    "editor.renderValidationDecorations": "on"
+}
 ```
 
-- `sendToNativeREPL`: Shift+Enter schickt den Code an die Native REPL, ein interaktives Fenster im Editor, statt an ein Terminal.
-- `enableREPLSmartSend`: schickt ganze Blöcke (`def`, `for`, `if`, …) statt nur einzelner Zeilen und setzt den Cursor auf die nächste Anweisung.
+- `importStrategy`: Verwendet den mitgelieferten Language-Server von BasedPyright, statt nach einem installierten Python-Paket zu suchen.
+- `typeCheckingMode`: Aktiviert die grundlegende statische Typprüfung.
+- `diagnosticMode`: Prüft die aktuell geöffneten Dateien.
+- `renderValidationDecorations`: Aktiviert das Unterstreichen von Fehlern im Editor.
 
-### 2. Kollidierende Tastenkombination entfernen
+Nach dem Ändern der Einstellungen ausführen:
 
-Zwei Python-Befehle liegen auf Shift+Enter, und der Terminal-Befehl hat gewonnen:
+`Ctrl+Shift+P` → **Developer: Reload Window**
 
-| Befehl | Behalten? |
-|---|---|
-| Python: Run Selection/Line in **Native Python REPL** | ✅ behalten |
-| Python: Run Selection/Line in **Python Terminal** | ❌ entfernen |
+### 3. IPython installieren
 
-1. `Ctrl+K Ctrl+S` drücken, um die Tastenkombinationen zu öffnen, und nach `shift+enter` suchen.
-2. Rechtsklick auf **Python: Run Selection/Line in Python Terminal** → **Remove Keybinding**.
-3. Alte „Python“-Terminals schließen.
+```bash
+sudo apt install ipython3
+```
 
-### 3. Testen
+:::warning
 
-`test.py`:
+Verwende dafür **nicht** die Standard-REPL von Python 3.13. Seit Python 3.13 behandelt die REPL geschickten Code als einen eingefügten Block und wartet auf ein zusätzliches **Enter**, bevor sie ihn ausführt:
+
+```
+>>> a = 42
+... print(a)
+...
+```
+
+Es passiert nichts, bis du selbst im Terminal Enter drückst. Enter automatisch per Tastenkombination zu senden (`runCommands` + `workbench.action.terminal.sendSequence`) ist unzuverlässig, weil es ankommen kann, bevor der Code eingefügt wurde. IPython führt eingefügte Blöcke direkt aus.
+
+:::
+
+### 4. Python-REPL konfigurieren
+
+1. Einstellungen öffnen (`Ctrl+,`).
+2. Nach `nifty` suchen.
+3. Die REPL auf **IPython** stellen.
+4. Alte REPL-Terminals schließen.
+
+### 5. Shift+Enter prüfen
+
+1. `Ctrl+K Ctrl+S` drücken, um die Tastenkombinationen zu öffnen.
+2. Nach `shift+enter` suchen.
+3. Sicherstellen, dass für Python-Dateien nur der Nifty-Befehl (`nifty.python-repl.send`) belegt ist.
+4. Kollidierende Belegungen entfernen (z. B. Reste von `ms-python`).
+
+:::tip
+
+Um Tastenkombinationen als JSON zu bearbeiten, klicke oben rechts im Tastenkombinationen-Editor auf das Symbol **Open Keyboard Shortcuts (JSON)** oder öffne `~/.config/VSCodium/User/keybindings.json`. **Open Default Keyboard Shortcuts (JSON)** ist schreibgeschützt.
+
+:::
+
+### 6. Testen
+
+`test.py` anlegen:
 
 ```python
-name = "Hans"
+a = 42
+b = a
+c = a
+a = 10
+b = c
 
-print("Hallo Hans!")
+print(a)
+print(b)
+print(c)
 ```
 
-Cursor in Zeile 3 setzen und **Shift+Enter** drücken. Ein Seitenfenster öffnet sich und zeigt `Hallo Hans!`.
+Alles markieren und **Shift+Enter** drücken. Erwartete Ausgabe:
+
+```
+In [2]: a = 42
+   ...: b = a
+   ...: c = a
+   ...: a = 10
+   ...: b = c
+   ...:
+   ...: print(a)
+   ...: print(b)
+   ...: print(c)
+10
+42
+42
+```
 
 ## Verwendung
 
 | Aktion | Ergebnis |
 |---|---|
-| Shift+Enter in einer Zeile | Führt diese Zeile aus (oder den ganzen Block, zu dem sie gehört) |
+| Shift+Enter in einer Zeile | Führt die aktuelle Zeile aus |
 | Zeilen markieren + Shift+Enter | Führt die Auswahl aus |
-| REPL-Tab schließen | Löscht alle Variablen; das nächste Shift+Enter startet neu |
+| Weitere Anweisung ausführen | Verwendet die bestehende IPython-Sitzung |
+| REPL-Terminal schließen | Sitzung wird zurückgesetzt; alle Variablen gehen verloren |
 
-Variablen bleiben zwischen den Ausführungen erhalten. Beispiel: erst `name = "Hans"` ausführen, dann `print(f"Hallo {name}!")`.
+Variablen bleiben innerhalb derselben Sitzung zwischen den Ausführungen erhalten. Beispiel: zuerst
+
+```python
+name = "Hans"
+```
+
+dann:
+
+```python
+print(f"Hallo {name}!")
+```
 
 ## Fehlerbehebung
 
 | Problem | Ursache / Lösung |
 |---|---|
-| Ein `/bin/python`-Terminal öffnet sich, aber die Zeile wird nicht ausgeführt | Die Terminal-Tastenkombination gewinnt. Entfernen (Schritt 2). Der Terminal-Weg kann auch an angepassten bash-Prompts scheitern (z. B. Parrot OS) |
-| Einstellungen scheinen ignoriert zu werden | `Developer: Reload Window`; prüfen, ob `<projekt>/.vscode/settings.json` sie überschreibt |
-| Shift+Enter macht etwas anderes | `Ctrl+K Ctrl+S` → nach `shift+enter` suchen → auf Tastenkombinationen anderer Erweiterungen achten |
-| Ohne Tastenkombination testen | `Ctrl+Shift+P` → **Python: Run Selection/Line in Native Python REPL** |
-| Fehler / keine Reaktion | Ausgabe-Panel (`Ctrl+Shift+U`) → im Dropdown **Python** wählen |
-| Falsche Python-Version / venv | `Ctrl+Shift+P` → **Python: Select Interpreter** |
+| Code erscheint mit `...`, wird aber nicht ausgeführt | Statt IPython läuft die Standard-REPL von Python 3.13. Nifty auf IPython stellen (Schritt 4) und das alte Terminal schließen. |
+| IPython startet nicht | Installation prüfen: `ipython3 --version`. |
+| Keine Syntaxfehler oder kein IntelliSense | Prüfen, ob BasedPyright läuft. Ausgabe öffnen (`Ctrl+Shift+U`) und BasedPyright auswählen. |
+| BasedPyright startet nicht | `basedpyright.importStrategy` auf `useBundled` setzen und das Fenster neu laden. |
+| Fehler werden nicht unterstrichen | `editor.renderValidationDecorations` und die BasedPyright-Diagnosen prüfen. |
+| Shift+Enter macht nichts oder etwas anderes | Tastenkombinationen öffnen (`Ctrl+K Ctrl+S`), nach `shift+enter` suchen, kollidierende Belegungen entfernen. |
+| Tastenkombinationen-JSON ist schreibgeschützt | Du hast die *Default*-Tastenkombinationen geöffnet. Stattdessen das Symbol im Tastenkombinationen-Editor verwenden (siehe Schritt 5). |
+| Einstellungen scheinen ignoriert zu werden | `Developer: Reload Window` ausführen; auf Überschreibungen in `.vscode/settings.json` des Arbeitsbereichs prüfen. |
+| Falsche Python-Version / virtuelle Umgebung | Den Interpreter in den Nifty-Einstellungen festlegen oder IPython in der gewünschten Umgebung installieren. |
+| REPL funktioniert, IntelliSense aber nicht | BasedPyright separat prüfen; REPL und Language-Server sind getrennte Komponenten. |
+
+## Wichtig: VSCodium vs. VS Code
+
+VSCodium basiert auf Code - OSS und bietet nicht dieselben Kompatibilitätszusagen für Erweiterungen wie Microsofts offizielle VS-Code-Distribution.
+
+Insbesondere:
+
+- Pylance wird offiziell in Microsoft VS Code unterstützt.
+- BasedPyright ist ein alternativer Language-Server für VSCodium.
+- BasedPyright bietet keine Python-Ausführung und kein Debugging.
+- Die Native Python REPL gehört zur Microsoft-Python-Erweiterung, nicht zu Pylance oder BasedPyright.
+
+Halte Language-Server-Funktionen und interaktive Ausführung bei der Einrichtung deiner Python-Umgebung als getrennte Komponenten.

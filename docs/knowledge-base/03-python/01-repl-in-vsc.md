@@ -2,9 +2,14 @@
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
 ---
 
-# Python + REPL in VS Code
+# Python + REPL in VSC
 
-How to run Python lines or selections interactively in VS Code with **Shift+Enter**, using the **Native Python REPL**.
+How to get Python syntax checking, IntelliSense, and interactive code execution with **Shift+Enter**.
+
+This guide covers two separate components:
+
+- **BasedPyright** – Python language server, IntelliSense, type checking, and diagnostics.
+- **Nifty Python REPL + IPython** – Interactive execution of Python lines and selections.
 
 :::info
 
@@ -14,62 +19,167 @@ How to run Python lines or selections interactively in VS Code with **Shift+Ente
 
 ## Setup
 
-**Tested with:** Linux, bash, Python 3.13.5 (`/bin/python`), Python extension `ms-python` 2026.14.0.
+**Tested with:** Linux, VSCodium, Python 3.13.5 (`/bin/python`), IPython, BasedPyright, Nifty Python REPL.
 
-### 1. User settings
+### 1. Install the extensions
 
-`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**, then add:
+| Extension | Purpose |
+|---|---|
+| BasedPyright | Language server, IntelliSense, type checking |
+| Nifty Python REPL: Send Code to Python & IPython | Sends code to an interactive Python/IPython session |
+
+:::warning
+
+BasedPyright does not provide a REPL. It only replaces the language-server functionality normally provided by Pylance.
+
+The Microsoft Python extension (`ms-python`) provides the Native Python REPL, but is not officially supported in VSCodium. Uninstall it to avoid Shift+Enter conflicts.
+
+:::
+
+### 2. Configure BasedPyright
+
+Open:
+
+`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**
+
+Add:
 
 ```json
-"python.REPL.sendToNativeREPL": true,
-"python.REPL.enableREPLSmartSend": true
+{
+    "basedpyright.importStrategy": "useBundled",
+    "basedpyright.analysis.typeCheckingMode": "basic",
+    "basedpyright.analysis.diagnosticMode": "openFilesOnly",
+    "editor.renderValidationDecorations": "on"
+}
 ```
 
-- `sendToNativeREPL`: Shift+Enter sends code to the Native REPL, an editor-style interactive window, instead of a terminal.
-- `enableREPLSmartSend`: sends whole blocks (`def`, `for`, `if`, …), not just single lines, and moves the cursor to the next statement.
+- `importStrategy`: Uses BasedPyright's bundled language server instead of looking for an installed Python package.
+- `typeCheckingMode`: Enables basic static type checking.
+- `diagnosticMode`: Checks currently open files.
+- `renderValidationDecorations`: Enables error underlining in the editor.
 
-### 2. Remove the conflicting keybinding
+After changing the settings, run:
 
-Two Python commands are bound to Shift+Enter, and the Terminal one won:
+`Ctrl+Shift+P` → **Developer: Reload Window**
 
-| Command | Keep? |
-|---|---|
-| Python: Run Selection/Line in **Native Python REPL** | ✅ keep |
-| Python: Run Selection/Line in **Python Terminal** | ❌ remove |
+### 3. Install IPython
 
-1. Press `Ctrl+K Ctrl+S` to open Keyboard Shortcuts and search for `shift+enter`.
-2. Right-click **Python: Run Selection/Line in Python Terminal** → **Remove Keybinding**.
-3. Close any old "Python" terminal.
+```bash
+sudo apt install ipython3
+```
 
-### 3. Test
+:::warning
 
-`test.py`:
+Do **not** use the standard Python 3.13 REPL for this. Since Python 3.13, the REPL treats sent code as one pasted block and waits for an extra **Enter** before running it:
+
+```
+>>> a = 42
+... print(a)
+...
+```
+
+Nothing happens until you press Enter in the terminal yourself. Sending Enter automatically via a keybinding (`runCommands` + `workbench.action.terminal.sendSequence`) is unreliable, because it can arrive before the code has been pasted. IPython runs pasted blocks directly.
+
+:::
+
+### 4. Configure the Python REPL
+
+1. Open Settings (`Ctrl+,`).
+2. Search for `nifty`.
+3. Set the REPL to **IPython**.
+4. Close any old REPL terminal.
+
+### 5. Check Shift+Enter
+
+1. Press `Ctrl+K Ctrl+S` to open Keyboard Shortcuts.
+2. Search for `shift+enter`.
+3. Make sure only the Nifty command (`nifty.python-repl.send`) is bound for Python files.
+4. Remove conflicting bindings (e.g. leftovers from `ms-python`).
+
+:::tip
+
+To edit keybindings as JSON, click the **Open Keyboard Shortcuts (JSON)** icon at the top right of the Keyboard Shortcuts editor, or open `~/.config/VSCodium/User/keybindings.json`. **Open Default Keyboard Shortcuts (JSON)** is read-only.
+
+:::
+
+### 6. Test
+
+Create `test.py`:
 
 ```python
-name = "Hans"
+a = 42
+b = a
+c = a
+a = 10
+b = c
 
-print("Hallo Hans!")
+print(a)
+print(b)
+print(c)
 ```
 
-Put the cursor on line 3 and press **Shift+Enter**. A side window opens and shows `Hallo Hans!`.
+Select everything and press **Shift+Enter**. Expected output:
+
+```
+In [2]: a = 42
+   ...: b = a
+   ...: c = a
+   ...: a = 10
+   ...: b = c
+   ...:
+   ...: print(a)
+   ...: print(b)
+   ...: print(c)
+10
+42
+42
+```
 
 ## Usage
 
 | Action | Result |
 |---|---|
-| Shift+Enter on a line | Runs that line (or the whole block it belongs to) |
-| Select lines + Shift+Enter | Runs the selection |
-| Close the REPL tab | Clears all variables; the next Shift+Enter starts fresh |
+| Shift+Enter on a line | Executes the current line |
+| Select lines + Shift+Enter | Executes the selection |
+| Execute another statement | Uses the existing IPython session |
+| Close the REPL terminal | Session is reset; all variables are lost |
 
-Variables persist between runs. For example, run `name = "Hans"`, then `print(f"Hallo {name}!")`.
+Variables persist between executions within the same session. For example, execute:
+
+```python
+name = "Hans"
+```
+
+Then:
+
+```python
+print(f"Hallo {name}!")
+```
 
 ## Troubleshooting
 
 | Symptom | Cause / fix |
 |---|---|
-| A `/bin/python` terminal opens, but the line doesn't run | The Terminal keybinding is winning. Remove it (step 2). The terminal route can also fail with custom bash prompts (e.g. Parrot OS) |
-| Settings seem ignored | `Developer: Reload Window`; check for a workspace override in `<project>/.vscode/settings.json` |
-| Shift+Enter does something else | `Ctrl+K Ctrl+S` → search `shift+enter` → look for other extensions' bindings |
-| Test without the keybinding | `Ctrl+Shift+P` → **Python: Run Selection/Line in Native Python REPL** |
-| Errors / no reaction | Output panel (`Ctrl+Shift+U`) → choose **Python** in the dropdown |
-| Wrong Python version / venv | `Ctrl+Shift+P` → **Python: Select Interpreter** |
+| Code appears with `...` but doesn't run | The standard Python 3.13 REPL is running instead of IPython. Set Nifty to IPython (step 4) and close the old terminal. |
+| IPython doesn't start | Check that it's installed: `ipython3 --version`. |
+| No syntax errors or IntelliSense | Check whether BasedPyright is running. Open Output (`Ctrl+Shift+U`) and select BasedPyright. |
+| BasedPyright fails to start | Set `basedpyright.importStrategy` to `useBundled` and reload the window. |
+| Errors are not underlined | Check `editor.renderValidationDecorations` and BasedPyright diagnostics. |
+| Shift+Enter does nothing or something else | Open Keyboard Shortcuts (`Ctrl+K Ctrl+S`), search for `shift+enter`, remove conflicting bindings. |
+| Keybindings JSON is read-only | You opened the *Default* keybindings. Use the icon in the Keyboard Shortcuts editor instead (see step 5). |
+| Settings seem ignored | Run `Developer: Reload Window`; check for workspace overrides in `.vscode/settings.json`. |
+| Wrong Python version / virtual environment | Configure the interpreter in the Nifty settings or install IPython into the environment you want. |
+| REPL works but IntelliSense does not | Check BasedPyright independently; the REPL and language server are separate components. |
+
+## Important: VSCodium vs. VS Code
+
+VSCodium is based on Code - OSS and does not have the same extension compatibility guarantees as Microsoft's official VS Code distribution.
+
+In particular:
+
+- Pylance is officially supported in Microsoft VS Code.
+- BasedPyright is an alternative language server for VSCodium.
+- BasedPyright does not provide Python execution or debugging.
+- The Native Python REPL belongs to the Microsoft Python extension, not Pylance or BasedPyright.
+
+Keep language-server functionality and interactive execution as separate components when configuring your Python environment.
