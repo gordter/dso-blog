@@ -2,7 +2,7 @@
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
 ---
 
-# Python + REPL in VS Code (Shift+Enter)
+# Python + REPL in VS Code
 
 How to run Python lines or selections interactively in VS Code with **Shift+Enter**, using the **Native Python REPL**.
 

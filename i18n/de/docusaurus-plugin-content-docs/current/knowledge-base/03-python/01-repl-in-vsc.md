@@ -2,7 +2,7 @@
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
 ---
 
-# Python + REPL in VS Code (Shift+Enter)
+# Python + REPL in VS Code
 
 So führst du Python-Zeilen oder -Auswahlen in VS Code mit **Shift+Enter** interaktiv aus, mit der **Native Python REPL**.
 

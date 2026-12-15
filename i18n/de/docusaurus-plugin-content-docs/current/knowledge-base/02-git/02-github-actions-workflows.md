@@ -1,7 +1,7 @@
 ---
 title: GitHub-Actions-Workflows
 sidebar_label: GitHub-Actions-Workflows
-sidebar_class_name: sidebar-icon sidebar-icon--cycle
+sidebar_class_name: sidebar-icon sidebar-icon--play
 description: Was im Ordner .github dieser Seite passiert, Datei für Datei und Schritt für Schritt.
 ---
 
