@@ -1,9 +1,9 @@
 ---
-id: javascript-zu-python-grundlagen
+id: javascript-to-python-fundamentals
 title: "JavaScript → Python: Die Grundlagen"
 sidebar_label: "JS → Python: Grundlagen"
 sidebar_class_name: sidebar-icon sidebar-icon--js
-sidebar_position: 2
+sidebar_position: 1
 description: Ein Leitfaden für JavaScript-Entwickler, die Python lernen. Er zeigt, wie sich Variablen, Datentypen, Strings, Operatoren, Kontrollfluss, Collections, Funktionen, Module, Klassen und Fehlerbehandlung in beiden Sprachen unterscheiden.
 toc_max_heading_level: 3
 tags:
