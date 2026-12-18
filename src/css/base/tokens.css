@@ -6,21 +6,28 @@
 
 /* ---------- Light mode ---------- */
 :root {
-  --ifm-color-primary: #00aeb0;
-  --ifm-color-primary-dark: #00999b;
-  --ifm-color-primary-darker: #008587;
-  --ifm-color-primary-darkest: #006e70;
-  --ifm-color-primary-light: #00c3c5;
-  --ifm-color-primary-lighter: #00d4d5;
-  --ifm-color-primary-lightest: #33dddd;
+  /* darker teal, so text and links reach WCAG AA (4.5:1) on the light background;
+     decorative accents keep the bright --cyber-accent */
+  --ifm-color-primary: #007274;
+  --ifm-color-primary-dark: #006768;
+  --ifm-color-primary-darker: #006163;
+  --ifm-color-primary-darkest: #005051;
+  --ifm-color-primary-light: #1a8082;
+  --ifm-color-primary-lighter: #268789;
+  --ifm-color-primary-lightest: #4c9c9e;
 
   /* Own design tokens */
   --cyber-accent: #00d4d5;
   --cyber-accent-2: #7b5cff;
-  --cyber-bg: #f4f7fa;
-  --cyber-surface: #ffffff;
-  --cyber-border: rgba(0, 174, 176, 0.25);
-  --cyber-grid-line: rgba(0, 120, 130, 0.06);
+  --cyber-bg: #e8edf2;
+  --cyber-surface: #f6f8fa;
+  --cyber-border: rgba(0, 90, 100, 0.45);
+  /* structure lines (roadmap connectors, dividers): visible on the light background */
+  --cyber-line: #8d949e;
+  /* Infima's light greys are too pale on the light background: one step darker */
+  --ifm-color-emphasis-200: #d2d9e0;
+  --ifm-color-emphasis-300: #b3bcc6;
+  --cyber-grid-line: rgba(0, 120, 130, 0.08);
   --cyber-glow: 0 0 0 transparent;
 
   /* Typography */
@@ -35,6 +42,8 @@
   --ifm-global-radius: 6px;
 
   --ifm-code-font-size: 92%;
+  --ifm-code-padding-horizontal: 0.35rem;
+  --ifm-code-padding-vertical: 0;
   --docusaurus-highlighted-code-line-bg: rgba(0, 212, 213, 0.12);
 
   --hr-glow: #0000004d; /* light mode: black at 30% */
@@ -50,10 +59,11 @@
   --ifm-color-primary-lighter: #66e5e6;
   --ifm-color-primary-lightest: #99eeee;
 
-  --cyber-bg: #070b12;
-  --cyber-surface: #0d1420;
+  --cyber-bg: #0c121d;
+  --cyber-surface: #131c2b;
   --cyber-border: rgba(0, 212, 213, 0.18);
-  --cyber-grid-line: rgba(0, 212, 213, 0.045);
+  --cyber-line: rgba(0, 212, 213, 0.35);
+  --cyber-grid-line: rgba(0, 212, 213, 0.06);
   --cyber-glow: 0 0 24px rgba(0, 212, 213, 0.25);
 
   --ifm-background-color: var(--cyber-bg);

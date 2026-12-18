@@ -131,6 +131,27 @@
   box-shadow: 0 0 24px rgba(0, 212, 213, 0.45), inset 0 0 12px rgba(0, 212, 213, 0.2);
 }
 
+/* hover: a light sweep runs across the button */
+.heroBanner :global(.button--secondary) {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.heroBanner :global(.button--secondary)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(0, 212, 213, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.heroBanner :global(.button--secondary):hover::before {
+  transform: translateX(120%);
+}
+
 @media screen and (max-width: 996px) {
   .heroBanner {
     padding: 4rem 1.5rem;
@@ -140,6 +161,10 @@
 @media (prefers-reduced-motion: reduce) {
   .heroBanner :global(.hero__subtitle)::after {
     animation: none;
+  }
+
+  .heroBanner :global(.button--secondary)::before {
+    transition: none;
   }
 }
 

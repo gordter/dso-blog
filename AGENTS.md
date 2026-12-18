@@ -239,7 +239,7 @@ How to link:
 - **`GithubLinkAdmonition`**, **`VideoEmbed`**: used in project reports.
 - **`DocCardList`** (`@theme/DocCardList`): card list of a category's pages.
 - **Tables:** `src/theme/MDXComponents.tsx` wraps every Markdown table in a `.table-wrapper` (full width, scrolls sideways when too wide, minimum width on mobile). Write plain Markdown tables; don't add your own wrappers or `<table>` HTML.
-- Styles go into CSS modules next to the component or into the matching file in `src/css/`; use the CSS variables from `src/css/base/tokens.css` instead of hard-coded colours. Check light and dark mode.
+- Styles go into CSS modules next to the component or into the matching file in `src/css/`; use the CSS variables from `src/css/base/tokens.css` instead of hard-coded colours. Check light and dark mode. Text must reach WCAG AA contrast (4.5:1, large text 3:1), icons and borders that carry meaning 3:1; in light mode use `--ifm-color-primary` for teal text, not the bright `--cyber-accent`. Animations must stop under `prefers-reduced-motion: reduce`.
 
 ## Before you finish
 

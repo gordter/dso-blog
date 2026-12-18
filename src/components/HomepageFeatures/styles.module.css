@@ -122,8 +122,16 @@
 }
 
 /* ---------- Card ---------- */
+/* angle of the gradient border; registered so it can be animated */
+@property --card-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 135deg;
+}
+
 .featureCard {
-  --card-bg: rgba(255, 255, 255, 0.85);
+  /* opaque, so only the border shows the (animated) gradient */
+  --card-bg: color-mix(in srgb, #ffffff 85%, var(--cyber-bg));
 
   display: flex;
   flex-direction: column;
@@ -133,7 +141,7 @@
   color: inherit;
   background:
     linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    linear-gradient(135deg, rgba(0, 174, 176, 0.55), rgba(123, 92, 255, 0.2) 50%, rgba(0, 174, 176, 0.1)) border-box;
+    linear-gradient(var(--card-angle), rgba(0, 174, 176, 0.55), rgba(123, 92, 255, 0.2) 50%, rgba(0, 174, 176, 0.1)) border-box;
   border: 1px solid transparent;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -141,7 +149,7 @@
 }
 
 [data-theme='dark'] .featureCard {
-  --card-bg: rgba(12, 20, 33, 0.9);
+  --card-bg: color-mix(in srgb, #0c1421 90%, var(--cyber-bg));
 }
 
 .featureLink:hover {
@@ -240,17 +248,18 @@ img.featureSvg {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* in progress: solid teal, no glow */
+/* light mode: darker green for readable text (WCAG AA) */
+:global(html[data-theme='light']) .statusDone {
+  color: #166534;
+  background: rgba(22, 163, 74, 0.12);
+  border-color: rgba(22, 101, 52, 0.5);
+}
+
+/* in progress: solid accent teal (same as the active card's border) with
+   dark text (10:1), in both modes */
 .statusProgress {
   color: #021414;
   background: #00d4d5;
-}
-
-/* light mode: a soft tint instead of the solid teal pill */
-:global(html[data-theme='light']) .statusProgress {
-  color: #00797b;
-  background: rgba(0, 174, 176, 0.12);
-  border-color: rgba(0, 174, 176, 0.45);
 }
 
 .statusProgress::before {
@@ -268,6 +277,10 @@ img.featureSvg {
 
 .statusPlanned::before {
   content: '○';
+}
+
+:global(html[data-theme='light']) .statusPlanned {
+  border-color: #858d97;
 }
 
 /* ---------- Card states (schedule) ---------- */
@@ -307,19 +320,96 @@ img.featureSvg {
   filter: grayscale(1);
 }
 
+/* light mode: a visible grey border, and text at full opacity
+   (50% opacity fails WCAG contrast); the muted colour shows "planned" */
+:global(html[data-theme='light']) .featureCard.cardPlanned {
+  border-color: #858d97;
+}
+
+:global(html[data-theme='light']) .cardPlanned .module,
+:global(html[data-theme='light']) .cardPlanned h3,
+:global(html[data-theme='light']) .cardPlanned p,
+:global(html[data-theme='light']) .cardPlanned .more,
+:global(html[data-theme='light']) .cardPlanned .duration,
+:global(html[data-theme='light']) .cardPlanned .status {
+  opacity: 1;
+  color: var(--ifm-color-content-secondary);
+}
+
 /* optional module: dashed outline (after the state rules so it wins) */
 .featureCard.optionalCard {
   border-style: dashed;
   border-color: rgba(123, 92, 255, 0.55);
 }
 
+:global(html[data-theme='light']) .featureCard.optionalCard {
+  border-color: rgba(91, 63, 217, 0.6);
+}
+
 @keyframes pulse {
   50% { opacity: 0.25; }
 }
 
+/* ---------- Animations ---------- */
+
+/* hover: a bright light runs around the card's border */
+.featureCard:not(.cardPlanned):not(.activeCard):hover {
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    conic-gradient(
+      from var(--card-angle),
+      var(--cyber-accent),
+      var(--cyber-accent-2) 20%,
+      transparent 40%,
+      transparent 60%,
+      var(--cyber-accent-2) 80%,
+      var(--cyber-accent)
+    ) border-box;
+  animation: card-border-spin 2.5s linear infinite;
+}
+
+/* roadmap cards aren't links: a soft glow instead of the lift */
+.scheduleCard:not(.cardPlanned):not(.activeCard):hover {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cyber-accent) 35%, transparent);
+}
+
+@keyframes card-border-spin {
+  to { --card-angle: 495deg; }
+}
+
+/* in progress: the card's border breathes with a soft glow */
+.featureCard.activeCard {
+  animation: active-glow 3s ease-in-out infinite;
+}
+
+@keyframes active-glow {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  50% { box-shadow: 0 0 26px 4px color-mix(in srgb, var(--cyber-accent) 50%, transparent); }
+}
+
+/* slider arrows nudge in their direction */
+.sliderButton svg {
+  transition: transform 0.2s ease;
+}
+
+.sliderButton:first-child:hover:not(:disabled) svg {
+  transform: translateX(-2px);
+}
+
+.sliderButton:last-child:hover:not(:disabled) svg {
+  transform: translateX(2px);
+}
+
+.sliderButton:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .statusProgress::before { animation: none; }
-  .featureCard { transition: none; }
+  .featureCard,
+  .featureCard:not(.cardPlanned):not(.activeCard):hover,
+  .featureCard.activeCard { transition: none; animation: none; }
+  .sliderButton svg { transition: none; }
 }
 
 /* ---------- Responsive schedule grid: 4 → 2 → 1 per row ---------- */
@@ -432,7 +522,7 @@ img.featureSvg {
   background: transparent;
   color: var(--ifm-color-primary);
   cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
 }
 
 .sliderButton svg {

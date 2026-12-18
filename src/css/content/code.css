@@ -13,7 +13,7 @@
 
 /* Title bar of ```lang title="..." blocks */
 [data-theme='dark'] div[class*='codeBlockTitle'] {
-  background: #0f1828;
+  background: #152134;
   border-bottom: 1px solid var(--cyber-border);
 }
 
@@ -50,5 +50,8 @@ code {
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
-  vertical-align: bottom;
+  /* own line height, so the box isn't as tall as the text line
+     and code on neighbouring lines doesn't touch */
+  line-height: 1.4;
+  vertical-align: middle;
 }

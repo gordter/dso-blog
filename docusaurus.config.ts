@@ -14,8 +14,18 @@ const cyberLightCodeTheme = {
   ...prismThemes.github,
   plain: {
     ...prismThemes.github.plain,
-    backgroundColor: '#eef4f7',
+    backgroundColor: '#f6f8fa',
   },
+  // github's comment, number and keyword colours are too pale for WCAG AA (4.5:1);
+  // later entries override earlier ones
+  styles: [
+    ...prismThemes.github.styles,
+    {types: ['comment', 'prolog', 'doctype', 'cdata'], style: {color: '#636c76', fontStyle: 'italic'}},
+    {types: ['string', 'attr-value'], style: {color: '#b5115d'}},
+    {types: ['entity', 'url', 'symbol', 'number', 'boolean', 'variable', 'constant', 'property', 'regex', 'inserted'], style: {color: '#007274'}},
+    {types: ['atrule', 'attr-name'], style: {color: '#0369a1'}},
+    {types: ['function', 'deleted'], style: {color: '#b3262f'}},
+  ],
 };
 
 const cyberDarkCodeTheme = {
@@ -23,7 +33,7 @@ const cyberDarkCodeTheme = {
   plain: {
     ...prismThemes.dracula.plain,
     color: '#d6e2ee',
-    backgroundColor: '#0b111b',
+    backgroundColor: '#111a28',
   },
 };
 
