@@ -5,5 +5,5 @@
     "type": "generated-index",
     "description": "a Docusaurus 3 project based on the Developer Akademie starter template"
   },
-  "className": "sidebar-icon sidebar-icon--dino"
+  "className": "sidebar-icon sidebar-icon--docusaurus"
 }

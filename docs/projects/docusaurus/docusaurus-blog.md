@@ -1,7 +1,7 @@
 ---
 title: Docusaurus Blog
 sidebar_label: Docusaurus Blog
-sidebar_class_name: sidebar-icon sidebar-icon--dino
+sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
 tags:
   - docusaurus
   - project
@@ -208,7 +208,7 @@ The global styles are split into small modules. `src/css/custom.css` only import
 
   ```md title="Front matter of a doc"
   ---
-  sidebar_class_name: sidebar-icon sidebar-icon--dino
+  sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
   ---
   ```
 

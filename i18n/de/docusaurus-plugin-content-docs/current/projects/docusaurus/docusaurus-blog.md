@@ -1,7 +1,7 @@
 ---
 title: Docusaurus Blog
 sidebar_label: Docusaurus Blog
-sidebar_class_name: sidebar-icon sidebar-icon--dino
+sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
 tags:
   - docusaurus
   - project
@@ -209,7 +209,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 
   ```md title="Front Matter einer Doku-Seite"
   ---
-  sidebar_class_name: sidebar-icon sidebar-icon--dino
+  sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
   ---
   ```
 

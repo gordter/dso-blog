@@ -103,7 +103,7 @@ tags:
 - **Every page has `title`, `sidebar_label`, `sidebar_class_name`, `description` and `tags`.**
 - **Quote** `title` and `description` with double quotes when they contain `: `, `#`, `[`, `{`, `&`, `*` or start with a special character. When unsure, quote. An unquoted `: ` breaks the build.
 - **Tags:** block list, lowercase, hyphen-separated, English in both languages. Reuse existing tags before inventing new ones:
-  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `docker`, `docker-desktop`, `containers`, `dockerfile`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
+  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `vim`, `editor`, `cli`, `docker`, `docker-desktop`, `containers`, `dockerfile`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
   Three to eight tags per page.
 - Blog posts use the tags defined in `blog/tags.yml`; add new blog tags there.
 
@@ -198,7 +198,7 @@ How to link:
 
 - Outside code, never write bare `{`, `}` or `<` in text: MDX treats them as JSX. Put them in inline code or code blocks.
 - In table cells, a `|` inside inline code must be escaped: `` `{{ value \| filter }}` ``.
-- Code blocks always have a language. Available: Prism defaults plus `powershell`, `hcl` and `docker` (`dockerfile`). Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
+- Code blocks always have a language. Available: Prism defaults plus `powershell`, `hcl`, `docker` (`dockerfile`) and `vim`. Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
 - Admonitions with a title and blank lines inside:
 
   ```md
@@ -225,8 +225,10 @@ How to link:
 ## Sidebar icons
 
 - Pages use `sidebar_class_name: sidebar-icon sidebar-icon--<name>`, categories `className:` with the same classes.
-- Available: `book`, `branch`, `check`, `clone`, `cloud`, `cloud-up`, `compass`, `container`, `cycle`, `devops`, `dino`, `django`, `docker`, `docker-desktop`, `document`, `fish`, `flask`, `folder`, `gear`, `git`, `globe`, `grid`, `hash`, `js`, `kubernetes`, `layers`, `link`, `linux`, `map`, `page-plus`, `parrot`, `pen`, `play`, `puzzle`, `python`, `rocket`, `rss`, `server`, `shield`, `tag`, `trophy`, `vscode`.
-- New icons go into `src/css/layout/sidebar-icons.css` as an SVG data URI in `--sidebar-icon` (drawn as a mask in the link colour). Draw simple original icons; don't copy logos unless I add them myself.
+- **Tools, software, products and other proper names** get the brand name as icon name: `sidebar-icon--vim`, `sidebar-icon--docker`, `sidebar-icon--django`, `sidebar-icon--kubernetes`, `sidebar-icon--docusaurus`. Short kebab-case, as the brand is usually written (`docker-desktop`, `vscode`).
+- **General topics** use the existing illustrative icons and keep them: `map`, `branch`, `play`, `shield`, `check`, `server`, `book`, `folder`, `document`, `layers`, `grid`, … Don't rename these.
+- Check `src/css/layout/sidebar-icons.css` first and reuse an icon that already fits.
+- Use a brand-name class even if the icon doesn't exist yet. **Don't create icon CSS**: I add the icons myself. Mention new icon names in your summary so I know which icons are missing.
 
 ## Components
 
