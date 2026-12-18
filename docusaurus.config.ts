@@ -1,4 +1,4 @@
-import {themes as prismThemes} from 'prism-react-renderer';
+import {themes as prismThemes, type PrismTheme} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import {config as dotenvconfig}  from "dotenv";
@@ -10,7 +10,7 @@ const gitRepoUrl = process.env.GIT_REPOSITORY_URL ?? 'https://github.com/gordter
 
 // Code block themes: keep the github / dracula token colors,
 // but use backgrounds that match the cyber look of the site.
-const cyberLightCodeTheme = {
+const cyberLightCodeTheme: PrismTheme = {
   ...prismThemes.github,
   plain: {
     ...prismThemes.github.plain,
@@ -28,7 +28,7 @@ const cyberLightCodeTheme = {
   ],
 };
 
-const cyberDarkCodeTheme = {
+const cyberDarkCodeTheme: PrismTheme = {
   ...prismThemes.dracula,
   plain: {
     ...prismThemes.dracula.plain,
