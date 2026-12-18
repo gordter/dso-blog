@@ -257,7 +257,7 @@ The global styles are split into small modules. `src/css/custom.css` only import
 
 Two small React components (`src/components/`) turn knowledge base notes into visual overviews. Their content stays in the `.mdx` file, so it is easy to edit and to translate.
 
-- **`TechCards`**: a numbered card grid. Each card's list is plain Markdown; text in `*(…)*` is shown as a muted explanation. Used in *Security → Cyber Security Technologies*.
+- **`TechCards`**: a numbered card grid. Each card's list is plain Markdown; text in `*(…)*` is shown as a muted explanation. Used in [*Security → Cyber Security Technologies*](../../knowledge-base/05-security/01-cyber-security-technologies/index.mdx).
 
   ```mdx
   <TechGrid>
@@ -270,13 +270,15 @@ Two small React components (`src/components/`) turn knowledge base notes into vi
   </TechGrid>
   ```
 
-- **`RoadmapTree`**: a skill tree with connector lines, used in *DevOps → DevSecOps Roadmap*. Items are data with an optional `level` (necessary, recommended, optional; shown as a coloured marker on the connector line) and `done` (✓, green pill). Every list below a category is ordered by level; a group ranks like its most important entry.
+- **`RoadmapTree`**: a skill tree with connector lines, used in [*DevOps → DevSecOps Roadmap*](../../knowledge-base/04-devops/01-devops-roadmap.mdx). Items are data with an optional `level` (necessary, recommended, optional; shown as a coloured marker on the connector line) and `done` (✓, green pill). Every list below a category is ordered by level; a group ranks like its most important entry.
 
   ```js
   {label: 'Containers', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}
   ```
 
 ### 11. CI/CD with GitHub Actions
+
+Each workflow file is explained step by step in [GitHub Actions Workflows](../../knowledge-base/02-git/02-github-actions-workflows.md).
 
 | File | Runs on | Does |
 |---|---|---|
@@ -334,6 +336,7 @@ I involved Claude, an AI assistant by Anthropic, in the changes to this project.
 :::
 
 ## Further reading
+- [Checklist](./checklist.md)
 - [Docusaurus documentation](https://docusaurus.io/docs)
 - [Docusaurus i18n tutorial](https://docusaurus.io/docs/i18n/tutorial)
 - [Styling and layout in Docusaurus](https://docusaurus.io/docs/styling-layout)

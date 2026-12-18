@@ -456,6 +456,7 @@ DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 
 Die Links führen überwiegend zu englischsprachigen Seiten.
 
+- [Flask + Jinja2-Spickzettel für Einsteiger](./04-flask-jinja-cheatsheet.md)
 - [Django-Tutorial: Writing your first Django app](https://docs.djangoproject.com/en/6.1/intro/tutorial01/)
 - [Referenz zu django-admin und manage.py](https://docs.djangoproject.com/en/6.1/ref/django-admin/)
 - [QuerySet-API-Referenz](https://docs.djangoproject.com/en/6.1/ref/models/querysets/)

@@ -158,8 +158,25 @@ The commands, files and concepts you use most when you start with Django.
 ```
 
 - Three to six links, official documentation first. Only links you have checked; never guess URLs.
-- Internal links use relative file paths: `[V-Server Setup](../../projects/vserver/vserver-setup.md)`.
+- A closely related page of this site may come first (see [Cross-linking](#cross-linking)).
 - German: `## Weiterführende Links`, followed by the line `Die Links führen überwiegend zu englischsprachigen Seiten.` when the links are in English.
+
+### Cross-linking
+
+Link to another doc page only when it helps the reader: the other page explains the topic in more depth, is the obvious next step, or covers the same thing from another side. A shared tag or a passing mention is not enough. Fewer, useful links beat many weak ones.
+
+Good examples on this site:
+
+- The Flask cheat sheet compares Flask with Django → link to the Django cheat sheet, and back in their further reading.
+- The Docusaurus Blog's CI/CD section summarizes the workflows → link to *GitHub Actions Workflows*, which explains them in detail.
+- *Kubernetes with Docker Desktop* needs Docker Desktop first → link to *Install Docker Desktop*.
+
+How to link:
+
+- **Inline**, where the topic comes up, on the words that name it. Not in headings or code, not twice to the same page in one section.
+- **Further reading** may start with one or two closely related pages of this site, using the target page's title as link text.
+- **Relative file paths** with the extension: `./04-flask-jinja-cheatsheet.md`, `../../projects/vserver/vserver-setup.md`. The same path works for the German copy. Never hard-code `/dso-blog/docs/…` URLs. Anchors (`./page.md#anchor`) must exist.
+- German pages use the same paths with German link text.
 
 ### Exceptions
 
@@ -226,5 +243,6 @@ The commands, files and concepts you use most when you start with Django.
 - [ ] Front matter complete and valid YAML (quotes where needed), tags from the list above.
 - [ ] TOC regenerated if headings changed; all anchors exist.
 - [ ] Further reading is the last section, links checked.
+- [ ] Cross-links only where they help the reader; all relative links point to existing files.
 - [ ] No secrets, keys, tokens, IP addresses or `.env` in the diff.
 - [ ] No leftover files after renames or moves.

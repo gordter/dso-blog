@@ -454,6 +454,7 @@ DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 
 ## Further reading
 
+- [Flask + Jinja2 Cheat Sheet for Beginners](./04-flask-jinja-cheatsheet.md)
 - [Django tutorial: Writing your first Django app](https://docs.djangoproject.com/en/6.1/intro/tutorial01/)
 - [django-admin and manage.py reference](https://docs.djangoproject.com/en/6.1/ref/django-admin/)
 - [QuerySet API reference](https://docs.djangoproject.com/en/6.1/ref/models/querysets/)

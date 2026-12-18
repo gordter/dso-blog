@@ -82,7 +82,7 @@ def index():
 
 :::tip[Flask vs. Django]
 
-Flask ist ein **Micro-Framework**: Es kümmert sich um Routing, Requests und Templates, mehr nicht. Datenbank, Formulare und Logins kommen aus **Erweiterungen**, die du selbst auswählst. Django bringt all das von Haus aus mit.
+Flask ist ein **Micro-Framework**: Es kümmert sich um Routing, Requests und Templates, mehr nicht. Datenbank, Formulare und Logins kommen aus **Erweiterungen**, die du selbst auswählst. [Django](./03-django-cheatsheet.md) bringt all das von Haus aus mit.
 
 :::
 
@@ -504,6 +504,7 @@ Ausführen mit `python -m pytest`.
 
 Die Links führen überwiegend zu englischsprachigen Seiten.
 
+- [Django-Spickzettel für Einsteiger](./03-django-cheatsheet.md)
 - [Flask-Dokumentation: Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/)
 - [Flask-Tutorial: eine Blog-App bauen](https://flask.palletsprojects.com/en/stable/tutorial/)
 - [Jinja2: Template Designer Documentation](https://jinja.palletsprojects.com/en/stable/templates/)
