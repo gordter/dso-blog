@@ -1,7 +1,7 @@
 ---
 title: Docusaurus Blog
 sidebar_label: Docusaurus Blog
-sidebar_class_name: sidebar-icon sidebar-icon--dino
+sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
 tags:
   - docusaurus
   - project
@@ -209,7 +209,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 
   ```md title="Front Matter einer Doku-Seite"
   ---
-  sidebar_class_name: sidebar-icon sidebar-icon--dino
+  sidebar_class_name: sidebar-icon sidebar-icon--docusaurus
   ---
   ```
 
@@ -258,7 +258,7 @@ Die globalen Styles sind in kleine Module aufgeteilt. `src/css/custom.css` impor
 
 Zwei kleine React-Komponenten (`src/components/`) machen aus Notizen der Wissensdatenbank visuelle Übersichten. Der Inhalt bleibt in der `.mdx`-Datei, damit er leicht zu bearbeiten und zu übersetzen ist.
 
-- **`TechCards`**: ein nummeriertes Kartenraster. Die Liste jeder Karte ist normales Markdown; Text in `*(…)*` erscheint als gedämpfte Erklärung. Genutzt in *Sicherheit → Cyber-Security-Technologien*.
+- **`TechCards`**: ein nummeriertes Kartenraster. Die Liste jeder Karte ist normales Markdown; Text in `*(…)*` erscheint als gedämpfte Erklärung. Genutzt in [*Sicherheit → Cyber-Security-Technologien*](../../knowledge-base/05-security/01-cyber-security-technologies/index.mdx).
 
   ```mdx
   <TechGrid>
@@ -271,13 +271,15 @@ Zwei kleine React-Komponenten (`src/components/`) machen aus Notizen der Wissens
   </TechGrid>
   ```
 
-- **`RoadmapTree`**: ein Kompetenzbaum mit Verbindungslinien, genutzt in *DevOps → DevSecOps-Roadmap*. Die Einträge sind Daten mit optionalem `level` (notwendig, empfohlen, optional; als farbige Markierung auf der Verbindungslinie) und `done` (✓, grüner Rahmen). Jede Liste unterhalb einer Kategorie ist nach Level geordnet; eine Gruppe zählt wie ihr wichtigster Eintrag.
+- **`RoadmapTree`**: ein Kompetenzbaum mit Verbindungslinien, genutzt in [*DevOps → DevSecOps-Roadmap*](../../knowledge-base/04-devops/01-devops-roadmap.mdx). Die Einträge sind Daten mit optionalem `level` (notwendig, empfohlen, optional; als farbige Markierung auf der Verbindungslinie) und `done` (✓, grüner Rahmen). Jede Liste unterhalb einer Kategorie ist nach Level geordnet; eine Gruppe zählt wie ihr wichtigster Eintrag.
 
   ```js
   {label: 'Container', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}
   ```
 
 ### 11. CI/CD mit GitHub Actions
+
+Jede Workflow-Datei ist Schritt für Schritt in [GitHub-Actions-Workflows](../../knowledge-base/02-git/02-github-actions-workflows.md) erklärt.
 
 | Datei | Läuft bei | Macht |
 |---|---|---|
@@ -336,6 +338,7 @@ Bei den Änderungen an diesem Projekt habe ich Claude einbezogen, einen KI-Assis
 
 ## Weiterführende Links
 
+- [Checkliste](./checklist.md)
 - [Docusaurus-Dokumentation](https://docusaurus.io/docs)
 - [Docusaurus-i18n-Tutorial](https://docusaurus.io/docs/i18n/tutorial)
 - [Styling und Layout in Docusaurus](https://docusaurus.io/docs/styling-layout)

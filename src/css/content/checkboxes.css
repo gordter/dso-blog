@@ -1,0 +1,82 @@
+/**
+ * Checkboxes
+ * Task lists in Markdown (- [x] / - [ ]) render disabled checkboxes.
+ * They get the site's look: rounded square, teal when checked, check mark icon.
+ */
+
+:root {
+  --checkbox-border: var(--cyber-line);
+  --checkbox-bg: var(--cyber-surface);
+  /* light mode: darker teal, so the box reaches 3:1 against the page */
+  --checkbox-checked-bg: var(--ifm-color-primary);
+  --checkbox-check: #ffffff;
+}
+
+[data-theme='dark'] {
+  --checkbox-border: rgba(0, 212, 213, 0.5);
+  --checkbox-bg: transparent;
+  --checkbox-checked-bg: var(--cyber-accent);
+  --checkbox-check: #021414;
+}
+
+/* hanging indent: the box sits left of the text, wrapped lines line up
+   with the first one */
+.markdown li:has(> input[type='checkbox']) {
+  padding-left: 1.5rem;
+}
+
+.markdown input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  /* 16px at the default 1rem font size; rem, because form controls don't
+     inherit the text's font size */
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.5rem 0 0;
+  /* top edge on the top of the text (ascender line) of the first line */
+  vertical-align: text-top;
+  border: 1.5px solid var(--checkbox-border);
+  border-radius: 4px;
+  background: var(--checkbox-bg);
+  /* disabled boxes are only for display: no dimming, no pointer */
+  opacity: 1;
+  cursor: default;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* in a task list item: stays inline, so it lines up with the text of the
+   first line; the negative margin pulls it into the hanging indent */
+.markdown li:has(> input[type='checkbox']) > input[type='checkbox'] {
+  /* 1rem box + 0.2rem + the space after it (about 0.3rem) = 1.5rem indent */
+  margin: 3px 0.2rem 0 -1.5rem;
+}
+
+/* check mark: drawn as a mask in --checkbox-check, hidden until checked */
+.markdown input[type='checkbox']::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--checkbox-check);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.markdown input[type='checkbox']:checked {
+  border-color: var(--checkbox-checked-bg);
+  background: var(--checkbox-checked-bg);
+}
+
+.markdown input[type='checkbox']:checked::before {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown input[type='checkbox'],
+  .markdown input[type='checkbox']::before {
+    transition: none;
+  }
+}

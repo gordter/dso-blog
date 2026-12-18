@@ -13,7 +13,7 @@
 
 /* Title bar of ```lang title="..." blocks */
 [data-theme='dark'] div[class*='codeBlockTitle'] {
-  background: #0f1828;
+  background: #152134;
   border-bottom: 1px solid var(--cyber-border);
 }
 
@@ -33,4 +33,25 @@ code {
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
   border-left: 3px solid #ff465a;
+}
+
+/* Inline code never breaks across lines (commands, flags, file names stay
+   in one piece); code blocks keep their own wrapping */
+:not(pre) > code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* In running text, inline code longer than the whole line scrolls within
+   itself instead of pushing the page wider (tables scroll on their own) */
+.markdown p > code,
+.markdown li > code {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  /* own line height, so the box isn't as tall as the text line
+     and code on neighbouring lines doesn't touch */
+  line-height: 1.4;
+  vertical-align: middle;
 }

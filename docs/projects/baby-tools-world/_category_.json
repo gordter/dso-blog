@@ -1,0 +1,9 @@
+{
+  "label": "Baby Tools World",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "My Django project from the Developer Akademie course"
+  },
+  "className": "sidebar-icon sidebar-icon--baby-tools-world"
+}

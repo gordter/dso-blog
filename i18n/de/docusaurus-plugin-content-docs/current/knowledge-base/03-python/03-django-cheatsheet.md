@@ -49,7 +49,7 @@ Geschrieben für **Django 6.1** (aktuelle Version, August 2026), das **Python 3.
     - [Statische Dateien und Medien](#statische-dateien-und-medien)
     - [Authentifizierung](#authentifizierung)
     - [Tests](#tests)
-  - [Einstellungen und Geheimnisse](#einstellungen-und-geheimnisse)
+  - [Einstellungen und sensible Daten](#einstellungen-und-sensible-daten)
   - [Häufige Einsteigerfehler](#häufige-einsteigerfehler)
   - [Weiterführende Links](#weiterführende-links)
 
@@ -117,7 +117,7 @@ Model ändern → `makemigrations` → `migrate` → `runserver`.
 mysite/
 ├── manage.py               # Kommandozeilen-Werkzeug für dieses Projekt
 ├── requirements.txt
-├── .env                    # Geheimnisse, nie committen
+├── .env                    # sensible Daten, nie committen
 ├── config/                 # das Projekt-Paket
 │   ├── settings.py         # alle Einstellungen
 │   ├── urls.py             # Root-URL-Konfiguration
@@ -411,7 +411,7 @@ class PostListTests(TestCase):
 
 Ausführen mit `python manage.py test`. Jeder Test läuft in einer eigenen Transaktion auf einer separaten Testdatenbank.
 
-## Einstellungen und Geheimnisse
+## Einstellungen und sensible Daten
 
 Speichere keine Passwörter, Tokens oder den `SECRET_KEY` in deinem Code oder im Git. Lies sie aus Environment-Variablen, zum Beispiel aus einer `.env`-Datei, die in der `.gitignore` steht.
 
@@ -456,6 +456,7 @@ DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
 
 Die Links führen überwiegend zu englischsprachigen Seiten.
 
+- [Flask + Jinja2-Spickzettel für Einsteiger](./04-flask-jinja-cheatsheet.md)
 - [Django-Tutorial: Writing your first Django app](https://docs.djangoproject.com/en/6.1/intro/tutorial01/)
 - [Referenz zu django-admin und manage.py](https://docs.djangoproject.com/en/6.1/ref/django-admin/)
 - [QuerySet-API-Referenz](https://docs.djangoproject.com/en/6.1/ref/models/querysets/)

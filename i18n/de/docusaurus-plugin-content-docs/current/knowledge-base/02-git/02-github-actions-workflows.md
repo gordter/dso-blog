@@ -198,6 +198,7 @@ Läufe, die Dependabot startet, bekommen ein **nur lesendes** `GITHUB_TOKEN` und
 
 ## Weiterführende Links
 
+- [Docusaurus Blog](../../projects/docusaurus/docusaurus-blog.md)
 - [GitHub Docs: Reuse workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
 - [GitHub Docs: Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 - [GitHub Docs: Controlling permissions for `GITHUB_TOKEN`](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token)

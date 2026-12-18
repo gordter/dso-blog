@@ -79,6 +79,7 @@ Prefixes: `add:`, `fix:`, `remove:`, `docs:`, `refactor:`. Agents add their usua
 
 - When you **rename, move or delete** a page, do the same in `i18n/de/…`. Leftover files cause duplicate routes, and a German file with a different name is silently ignored.
 - Do not change an existing page's `id`, file name or `slug` unless asked: it changes the URL.
+- Never give a page the same name as its folder (`baby-tools-world/baby-tools-world.md`), and don't name it `index.md` or `README.md` unless it is meant as the category page: Docusaurus turns such a file into the category's index page, and its URL loses the file name. Use a distinct name such as `vserver/vserver-setup.md`.
 
 ## Docs: front matter
 
@@ -103,7 +104,7 @@ tags:
 - **Every page has `title`, `sidebar_label`, `sidebar_class_name`, `description` and `tags`.**
 - **Quote** `title` and `description` with double quotes when they contain `: `, `#`, `[`, `{`, `&`, `*` or start with a special character. When unsure, quote. An unquoted `: ` breaks the build.
 - **Tags:** block list, lowercase, hyphen-separated, English in both languages. Reuse existing tags before inventing new ones:
-  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `docker`, `docker-desktop`, `containers`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
+  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `vim`, `editor`, `cli`, `docker`, `docker-desktop`, `containers`, `dockerfile`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
   Three to eight tags per page.
 - Blog posts use the tags defined in `blog/tags.yml`; add new blog tags there.
 
@@ -158,8 +159,25 @@ The commands, files and concepts you use most when you start with Django.
 ```
 
 - Three to six links, official documentation first. Only links you have checked; never guess URLs.
-- Internal links use relative file paths: `[V-Server Setup](../../projects/vserver/vserver-setup.md)`.
+- A closely related page of this site may come first (see [Cross-linking](#cross-linking)).
 - German: `## Weiterführende Links`, followed by the line `Die Links führen überwiegend zu englischsprachigen Seiten.` when the links are in English.
+
+### Cross-linking
+
+Link to another doc page only when it helps the reader: the other page explains the topic in more depth, is the obvious next step, or covers the same thing from another side. A shared tag or a passing mention is not enough. Fewer, useful links beat many weak ones.
+
+Good examples on this site:
+
+- The Flask cheat sheet compares Flask with Django → link to the Django cheat sheet, and back in their further reading.
+- The Docusaurus Blog's CI/CD section summarizes the workflows → link to *GitHub Actions Workflows*, which explains them in detail.
+- *Kubernetes with Docker Desktop* needs Docker Desktop first → link to *Install Docker Desktop*.
+
+How to link:
+
+- **Inline**, where the topic comes up, on the words that name it. Not in headings or code, not twice to the same page in one section.
+- **Further reading** may start with one or two closely related pages of this site, using the target page's title as link text.
+- **Relative file paths** with the extension: `./04-flask-jinja-cheatsheet.md`, `../../projects/vserver/vserver-setup.md`. The same path works for the German copy. Never hard-code `/dso-blog/docs/…` URLs. Anchors (`./page.md#anchor`) must exist.
+- German pages use the same paths with German link text.
 
 ### Exceptions
 
@@ -181,7 +199,7 @@ The commands, files and concepts you use most when you start with Django.
 
 - Outside code, never write bare `{`, `}` or `<` in text: MDX treats them as JSX. Put them in inline code or code blocks.
 - In table cells, a `|` inside inline code must be escaped: `` `{{ value \| filter }}` ``.
-- Code blocks always have a language. Available: Prism defaults plus `powershell` and `hcl`. Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
+- Code blocks always have a language. Available: Prism defaults plus `powershell`, `hcl`, `docker` (`dockerfile`) and `vim`. Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
 - Admonitions with a title and blank lines inside:
 
   ```md
@@ -201,6 +219,7 @@ The commands, files and concepts you use most when you start with Django.
 - Each English doc has a German copy at the **same path and file name**, including the number prefix: `docs/X` → `i18n/de/docusaurus-plugin-content-docs/current/X`.
 - Same front matter keys and values for `id`, `sidebar_class_name`, `sidebar_position` and `tags`; translate `title`, `sidebar_label` and `description`.
 - Translate text and code comments; keep code, commands, file names and anchors in code unchanged.
+- Terminology: translate "secrets" (passwords, keys, tokens) as **„sensible Daten“**, never „Geheimnisse“ („Keine sensiblen Daten im Image“).
 - Category labels and generated-index titles go into `i18n/de/docusaurus-plugin-content-docs/current.json` (`sidebar.tutorialSidebar.category.<label>`).
 - UI strings in components use `translate({id, message})`; add the German text to `i18n/de/code.json`.
 - Change both languages in the same commit.
@@ -208,8 +227,10 @@ The commands, files and concepts you use most when you start with Django.
 ## Sidebar icons
 
 - Pages use `sidebar_class_name: sidebar-icon sidebar-icon--<name>`, categories `className:` with the same classes.
-- Available: `book`, `branch`, `check`, `clone`, `cloud`, `cloud-up`, `compass`, `container`, `cycle`, `devops`, `dino`, `django`, `docker-desktop`, `document`, `fish`, `flask`, `folder`, `gear`, `git`, `globe`, `grid`, `hash`, `js`, `kubernetes`, `layers`, `link`, `linux`, `map`, `page-plus`, `parrot`, `pen`, `play`, `puzzle`, `python`, `rocket`, `rss`, `server`, `shield`, `tag`, `trophy`, `vscode`.
-- New icons go into `src/css/layout/sidebar-icons.css` as an SVG data URI in `--sidebar-icon` (drawn as a mask in the link colour). Draw simple original icons; don't copy logos unless I add them myself.
+- **Tools, software, products and other proper names** get the brand name as icon name: `sidebar-icon--vim`, `sidebar-icon--docker`, `sidebar-icon--django`, `sidebar-icon--kubernetes`, `sidebar-icon--docusaurus`. Short kebab-case, as the brand is usually written (`docker-desktop`, `vscode`).
+- **General topics** use the existing illustrative icons and keep them: `map`, `branch`, `play`, `shield`, `check`, `server`, `book`, `folder`, `document`, `layers`, `grid`, … Don't rename these.
+- Check `src/css/layout/sidebar-icons.css` first and reuse an icon that already fits.
+- Use a brand-name class even if the icon doesn't exist yet. **Don't create icon CSS**: I add the icons myself. Mention new icon names in your summary so I know which icons are missing.
 
 ## Components
 
@@ -217,7 +238,8 @@ The commands, files and concepts you use most when you start with Django.
 - **`TechCards`** (`TechGrid`, `TechCard`, `TechLegend`): cards for Cyber Security Technologies. List items start with `[x]` (done), `[~]` (in progress) or `[ ]` (planned).
 - **`GithubLinkAdmonition`**, **`VideoEmbed`**: used in project reports.
 - **`DocCardList`** (`@theme/DocCardList`): card list of a category's pages.
-- Styles go into CSS modules next to the component or into the matching file in `src/css/`; use the CSS variables from `src/css/base/tokens.css` instead of hard-coded colours. Check light and dark mode.
+- **Tables:** `src/theme/MDXComponents.tsx` wraps every Markdown table in a `.table-wrapper` (full width, scrolls sideways when too wide, minimum width on mobile). Write plain Markdown tables; don't add your own wrappers or `<table>` HTML.
+- Styles go into CSS modules next to the component or into the matching file in `src/css/`; use the CSS variables from `src/css/base/tokens.css` instead of hard-coded colours. Check light and dark mode. Text must reach WCAG AA contrast (4.5:1, large text 3:1), icons and borders that carry meaning 3:1; in light mode use `--ifm-color-primary` for teal text, not the bright `--cyber-accent`. Animations must stop under `prefers-reduced-motion: reduce`.
 
 ## Before you finish
 
@@ -226,5 +248,6 @@ The commands, files and concepts you use most when you start with Django.
 - [ ] Front matter complete and valid YAML (quotes where needed), tags from the list above.
 - [ ] TOC regenerated if headings changed; all anchors exist.
 - [ ] Further reading is the last section, links checked.
+- [ ] Cross-links only where they help the reader; all relative links point to existing files.
 - [ ] No secrets, keys, tokens, IP addresses or `.env` in the diff.
 - [ ] No leftover files after renames or moves.

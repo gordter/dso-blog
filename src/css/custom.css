@@ -5,7 +5,7 @@
  *
  *   base/        fonts, design tokens and global elements
  *   layout/      navbar, docs sidebar, footer
- *   content/     code, tables, cards, blog author avatar, doc pages
+ *   content/     code, tables, checkboxes, cards, blog author avatar, doc pages
  *   components/  pieces rendered in src/theme/Root.tsx
  */
 
@@ -20,6 +20,7 @@
 
 @import './content/code.css';
 @import './content/tables.css';
+@import './content/checkboxes.css';
 @import './content/cards.css';
 @import './content/blog-avatar.css';
 @import './content/docs.css';

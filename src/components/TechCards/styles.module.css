@@ -49,7 +49,7 @@
   transition: color 0.2s ease;
   margin: 0 0 0.75rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  border-bottom: 1px solid var(--cyber-border);
 }
 
 .body ul {
@@ -126,8 +126,13 @@
   display: none;
 }
 
+/* keep the card's own indent (the global task list indent is for doc pages) */
+.body li.item:has(> input[type='checkbox']) {
+  padding-left: 1.1rem;
+}
+
 .statusDone .statusIcon {
-  color: #22c55e;
+  color: #16a34a; /* light mode: 3:1 on the card, not too dark */
   --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");
 }
 
@@ -137,7 +142,7 @@
 }
 
 .statusPlanned .statusIcon {
-  color: var(--ifm-color-emphasis-500);
+  color: #7f8892;
   --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='3' stroke-dasharray='3.2 3'/%3E%3C/svg%3E");
 }
 
@@ -167,4 +172,13 @@
 .legendItem .statusIcon {
   top: 50%;
   transform: translateY(-50%);
+}
+
+/* dark mode: the brighter originals */
+:global(html[data-theme='dark']) .statusDone .statusIcon {
+  color: #22c55e;
+}
+
+:global(html[data-theme='dark']) .statusPlanned .statusIcon {
+  color: var(--ifm-color-emphasis-500);
 }

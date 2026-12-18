@@ -7,7 +7,7 @@ description: "Auch Maschinen, Skripte, Pipelines und KI-Agenten melden sich an: 
 
 # Nicht-menschliche Identitäten
 
-Auch Maschinen, Skripte, Pipelines und KI-Agenten melden sich an: mit Service-Accounts, API-Keys, Tokens und Zertifikaten. Diese nicht-menschlichen Identitäten sind oft zahlreicher als die menschlichen, werden selten überprüft und tragen langlebige Geheimnisse, deshalb sind sie ein beliebtes Ziel.
+Auch Maschinen, Skripte, Pipelines und KI-Agenten melden sich an: mit Service-Accounts, API-Keys, Tokens und Zertifikaten. Diese nicht-menschlichen Identitäten sind oft zahlreicher als die menschlichen, werden selten überprüft und tragen langlebige sensible Daten, deshalb sind sie ein beliebtes Ziel.
 
 ## Weiterführende Links
 

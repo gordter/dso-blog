@@ -37,6 +37,7 @@ const Icons = {
   python: imgIcon('/img/docs/python.svg'),
   docusaurus: imgIcon('/img/docs/docusaurus.svg'),
   security: imgIcon('/img/docs/security.svg'),
+  baby: imgIcon('/img/docs/baby.svg'),
 } satisfies Record<string, Icon>;
 
 type CourseModule = {
@@ -117,7 +118,7 @@ const getFeatureList = (): FeatureItem[] => [
     label: 'notes/containers',
     title: translate({id: 'notes.containers.title', message: 'Containers & Docker'}),
     Svg: Icons.docker,
-    status: 'planned',
+    status: 'in progress',
     to: '/docs/category/container',
     description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
   },
@@ -136,6 +137,14 @@ const getFeatureList = (): FeatureItem[] => [
     status: 'done',
     to: '/docs/projects/vserver/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
+  },
+    {
+    label: 'project/baby-tools-world',
+    title: translate({id: 'notes.babyToolsWorld.title', message: 'Project: Baby Tools World'}),
+    Svg: Icons.baby,
+    status: 'in progress',
+    to: '/docs/projects/baby-tools-world/baby-tools-world-project',
+    description: translate({id: 'notes.babyToolsWorld.description', message: 'A Django web shop for baby products from the Developer Akademie course: new features, clean code and running the app in a container.'}),
   },
 ];
 
@@ -226,10 +235,10 @@ function Feature({label, title, Svg, status, to, description}: FeatureItem) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Slider for the documentation cards                                 */
-/*  Desktop: 3 columns × 2 rows = 6 cards visible, scroll by column.   */
-/*  Cards fill column by column, so the last cards scroll in last.     */
-/*  Tablet: 2 × 2. Phone: one card, swipe.                             */
+/*  Sliders for the documentation cards                                */
+/*  Notes: 3 columns × 2 rows, Projects: 3 columns × 1 row.            */
+/*  Cards fill column by column; scroll by column.                     */
+/*  Tablet: 2 columns. Phone: one card, swipe.                         */
 /* ------------------------------------------------------------------ */
 
 // planned cards go to the end (sort is stable: the rest keeps its order)
@@ -313,30 +322,30 @@ export default function HomepageFeatures(): ReactNode {
   return (
     <section className={styles.features}>
       <div className="container">
-        {/* ---- Notes | Projects, side by side ---- */}
-        <div className={styles.docsGrid}>
-          <div className={styles.docsNotes}>
-            <div className={styles.groupHead}>
-              <Heading as="h2">
-                <Translate id="notes.heading">Notes</Translate>
-              </Heading>
-              <p>
-                <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
-              </p>
-            </div>
-            <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+        {/* ---- Notes: own slider, two rows ---- */}
+        <div className={styles.docsGroup}>
+          <div className={styles.groupHead}>
+            <Heading as="h2">
+              <Translate id="notes.heading">Notes</Translate>
+            </Heading>
+            <p>
+              <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
+            </p>
           </div>
-          <div className={styles.docsProjects}>
-            <div className={styles.groupHead}>
-              <Heading as="h2">
-                <Translate id="projects.heading">Projects</Translate>
-              </Heading>
-              <p>
-                <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
-              </p>
-            </div>
-            <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
+          <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+        </div>
+
+        {/* ---- Projects: own slider, one row ---- */}
+        <div className={styles.docsGroup}>
+          <div className={styles.groupHead}>
+            <Heading as="h2">
+              <Translate id="projects.heading">Projects</Translate>
+            </Heading>
+            <p>
+              <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
+            </p>
           </div>
+          <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
         </div>
 
         {/* ---- Course schedule ---- */}

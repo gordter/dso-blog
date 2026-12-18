@@ -1,14 +1,16 @@
 /* Categories flow in columns; each item is a pill, connected to its parent by a line.
    The lines are tall pseudo-elements, cut to length by the list's overflow. */
 .tree {
-  --tree-line: var(--ifm-color-emphasis-300);
+  --tree-line: var(--cyber-line);
+  /* pills sit on a solid surface, lighter than the page */
+  --tree-pill-surface: var(--cyber-surface);
   /* pills: a faint teal tint over the page, so they read as part of the grid */
   --tree-pill-bg: rgba(0, 174, 176, 0.06);
-  --tree-done: #16a34a;
+  --tree-done: #166534; /* WCAG AA on the light background */
   --tree-done-bg: rgba(34, 197, 94, 0.12);
   --level-necessary: #9333ea;
   --level-recommended: #2563eb;
-  --level-optional: #9ca3af;
+  --level-optional: #7f8892;
   columns: 2 22rem;
   column-gap: 2.5rem;
   margin: 2rem 0;
@@ -18,6 +20,7 @@
 
 :global(html[data-theme='dark']) .tree {
   --tree-line: rgba(0, 212, 213, 0.35);
+  --tree-pill-surface: var(--cyber-bg);
   --tree-pill-bg: rgba(0, 212, 213, 0.05);
   --tree-done: #22c55e;
   --tree-done-bg: rgba(34, 197, 94, 0.1);
@@ -46,7 +49,7 @@
   padding: 0.25rem 0.6rem;
   border: 1px solid var(--tree-line);
   border-radius: 6px;
-  background-color: var(--cyber-bg);
+  background-color: var(--tree-pill-surface);
   background-image: linear-gradient(var(--tree-pill-bg), var(--tree-pill-bg));
   font-size: 0.88rem;
   line-height: 1.35;
@@ -184,7 +187,7 @@
   break-inside: avoid;
   margin: 0;
   padding: 0.15rem 0 0.15rem 0.9rem;
-  border-left: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 1px solid var(--cyber-line);
 }
 
 .toc li + li {
@@ -200,7 +203,7 @@
 .legend {
   --level-necessary: #9333ea;
   --level-recommended: #2563eb;
-  --level-optional: #9ca3af;
+  --level-optional: #7f8892;
 }
 
 :global(html[data-theme='dark']) .legend {
@@ -225,7 +228,7 @@
 }
 
 .legendDone {
-  color: #16a34a;
+  color: #166534;
 }
 
 :global(html[data-theme='dark']) .legendDone {
