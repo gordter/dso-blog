@@ -210,7 +210,7 @@ sudo apt purge docker-desktop
 
 Danach die Einträge `credsStore` und `currentContext` aus `~/.docker/config.json` entfernen, damit sie einer späteren Docker-Installation nicht im Weg stehen.
 
-Weiter: [Kubernetes mit Docker Desktop](./02-kubernetes-with-docker-desktop.md)
+Weiter: [Kubernetes mit Docker Desktop](./03-kubernetes-with-docker-desktop.md)
 
 ## Weiterführende Links
 

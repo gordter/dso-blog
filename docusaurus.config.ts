@@ -153,7 +153,7 @@ const config: Config = {
     prism: {
       theme: cyberLightCodeTheme,
       darkTheme: cyberDarkCodeTheme,
-      additionalLanguages: ['powershell', 'hcl'],
+      additionalLanguages: ['powershell', 'hcl', 'docker'],
       magicComments: [
         {
           className: 'theme-code-block-highlighted-line',

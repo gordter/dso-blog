@@ -18,7 +18,7 @@ import Link from '@docusaurus/Link';
 
 Kubernetes (K8s) is an open-source platform for **container orchestration**: it deploys, scales and manages containerized applications across machines, restarts what fails and spreads the load. It hides the underlying infrastructure, so the focus stays on the application, and it has become the standard way to run containers in the cloud. Docker Desktop comes with a local single-machine cluster, which is enough to learn and test.
 
-This page assumes Docker Desktop is installed: see [Install Docker Desktop](./01-install-docker-desktop.md).
+This page assumes Docker Desktop is installed: see [Install Docker Desktop](./02-install-docker-desktop.md).
 
 ## Table of contents
 
@@ -38,7 +38,7 @@ This page assumes Docker Desktop is installed: see [Install Docker Desktop](./01
 
 | Topic | Why it matters |
 | --- | --- |
-| Containers | Kubernetes runs containers; images and `docker` basics come first |
+| Containers | Kubernetes runs containers; images and `docker` basics come first: see [Docker Basics](./01-docker-basics.md) |
 | Command line | everything goes through `kubectl` |
 | YAML | Kubernetes resources are described in YAML files |
 | Networking and storage | Kubernetes has its own models for both |

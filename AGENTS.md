@@ -103,7 +103,7 @@ tags:
 - **Every page has `title`, `sidebar_label`, `sidebar_class_name`, `description` and `tags`.**
 - **Quote** `title` and `description` with double quotes when they contain `: `, `#`, `[`, `{`, `&`, `*` or start with a special character. When unsure, quote. An unquoted `: ` breaks the build.
 - **Tags:** block list, lowercase, hyphen-separated, English in both languages. Reuse existing tags before inventing new ones:
-  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `docker`, `docker-desktop`, `containers`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
+  `linux`, `parrot-os`, `shell`, `git`, `github`, `github-actions`, `ci-cd`, `python`, `javascript`, `django`, `flask`, `jinja2`, `web-framework`, `cheatsheet`, `docker`, `docker-desktop`, `containers`, `dockerfile`, `kubernetes`, `kubectl`, `security`, `devsecops`, `devops`, `docusaurus`, `project`, `overview`, `server`, `ssh`, `nginx`.
   Three to eight tags per page.
 - Blog posts use the tags defined in `blog/tags.yml`; add new blog tags there.
 
@@ -198,7 +198,7 @@ How to link:
 
 - Outside code, never write bare `{`, `}` or `<` in text: MDX treats them as JSX. Put them in inline code or code blocks.
 - In table cells, a `|` inside inline code must be escaped: `` `{{ value \| filter }}` ``.
-- Code blocks always have a language. Available: Prism defaults plus `powershell` and `hcl`. Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
+- Code blocks always have a language. Available: Prism defaults plus `powershell`, `hcl` and `docker` (`dockerfile`). Django and Jinja templates use `html`; plain trees and output use `text`. Use `title="path/file.py"` for file names.
 - Admonitions with a title and blank lines inside:
 
   ```md
@@ -225,7 +225,7 @@ How to link:
 ## Sidebar icons
 
 - Pages use `sidebar_class_name: sidebar-icon sidebar-icon--<name>`, categories `className:` with the same classes.
-- Available: `book`, `branch`, `check`, `clone`, `cloud`, `cloud-up`, `compass`, `container`, `cycle`, `devops`, `dino`, `django`, `docker-desktop`, `document`, `fish`, `flask`, `folder`, `gear`, `git`, `globe`, `grid`, `hash`, `js`, `kubernetes`, `layers`, `link`, `linux`, `map`, `page-plus`, `parrot`, `pen`, `play`, `puzzle`, `python`, `rocket`, `rss`, `server`, `shield`, `tag`, `trophy`, `vscode`.
+- Available: `book`, `branch`, `check`, `clone`, `cloud`, `cloud-up`, `compass`, `container`, `cycle`, `devops`, `dino`, `django`, `docker`, `docker-desktop`, `document`, `fish`, `flask`, `folder`, `gear`, `git`, `globe`, `grid`, `hash`, `js`, `kubernetes`, `layers`, `link`, `linux`, `map`, `page-plus`, `parrot`, `pen`, `play`, `puzzle`, `python`, `rocket`, `rss`, `server`, `shield`, `tag`, `trophy`, `vscode`.
 - New icons go into `src/css/layout/sidebar-icons.css` as an SVG data URI in `--sidebar-icon` (drawn as a mask in the link colour). Draw simple original icons; don't copy logos unless I add them myself.
 
 ## Components
@@ -234,6 +234,7 @@ How to link:
 - **`TechCards`** (`TechGrid`, `TechCard`, `TechLegend`): cards for Cyber Security Technologies. List items start with `[x]` (done), `[~]` (in progress) or `[ ]` (planned).
 - **`GithubLinkAdmonition`**, **`VideoEmbed`**: used in project reports.
 - **`DocCardList`** (`@theme/DocCardList`): card list of a category's pages.
+- **Tables:** `src/theme/MDXComponents.tsx` wraps every Markdown table in a `.table-wrapper` (full width, scrolls sideways when too wide, minimum width on mobile). Write plain Markdown tables; don't add your own wrappers or `<table>` HTML.
 - Styles go into CSS modules next to the component or into the matching file in `src/css/`; use the CSS variables from `src/css/base/tokens.css` instead of hard-coded colours. Check light and dark mode.
 
 ## Before you finish
