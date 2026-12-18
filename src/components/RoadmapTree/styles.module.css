@@ -6,6 +6,9 @@
   --tree-pill-bg: rgba(0, 174, 176, 0.06);
   --tree-done: #16a34a;
   --tree-done-bg: rgba(34, 197, 94, 0.12);
+  --level-necessary: #9333ea;
+  --level-recommended: #2563eb;
+  --level-optional: #9ca3af;
   columns: 2 22rem;
   column-gap: 2.5rem;
   margin: 2rem 0;
@@ -18,6 +21,9 @@
   --tree-pill-bg: rgba(0, 212, 213, 0.05);
   --tree-done: #22c55e;
   --tree-done-bg: rgba(34, 197, 94, 0.1);
+  --level-necessary: #c084fc;
+  --level-recommended: #60a5fa;
+  --level-optional: #94a3b8;
 }
 
 .tree ul {
@@ -60,6 +66,12 @@
   border-radius: 0 0 0 6px;
 }
 
+/* space between the category pill and its first entries;
+   padding (not margin) so the connector lines still reach the pill */
+.tree > .category > ul {
+  padding-top: 0.6rem;
+}
+
 /* category: one block per column, never split */
 .tree > .category {
   break-inside: avoid;
@@ -99,6 +111,125 @@
 .tree > .category > span.done {
   color: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
+}
+
+/* importance levels: a marker on the connector line, outside the pill */
+.necessary {
+  --level: var(--level-necessary);
+}
+
+.recommended {
+  --level: var(--level-recommended);
+}
+
+.optional {
+  --level: var(--level-optional);
+}
+
+.levelIcon {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  vertical-align: 0;
+}
+
+/* in the tree the marker sits on the pill's left edge, where the line ends */
+.tree .levelIcon {
+  position: absolute;
+  top: 50%;
+  left: calc(-1px - 0.375em);
+  width: 0.75em;
+  height: 0.75em;
+  margin: 0;
+  transform: translateY(-50%);
+  background-color: var(--cyber-bg);
+}
+
+/* leave room for the marker inside the pill */
+.tree li > span:has(> .levelIcon) {
+  padding-left: 0.85rem;
+}
+
+/* necessary: filled dot */
+.levelIcon.necessary,
+.tree .levelIcon.necessary {
+  background-color: var(--level);
+}
+
+/* recommended: ring with a dot in the middle */
+.levelIcon.recommended {
+  border: 2px solid var(--level);
+  background-image: radial-gradient(circle, var(--level) 0 32%, transparent 36%);
+}
+
+/* optional: dashed ring */
+.levelIcon.optional {
+  border: 2px dotted var(--level);
+}
+
+/* anchor links to the categories */
+.toc ul {
+  columns: 3 14rem;
+  column-gap: 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.toc li {
+  break-inside: avoid;
+  margin: 0;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.toc li + li {
+  margin-top: 0;
+}
+
+/* jump targets: keep the category title below the sticky navbar */
+.tree > .category {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+/* legend above the tree */
+.legend {
+  --level-necessary: #9333ea;
+  --level-recommended: #2563eb;
+  --level-optional: #9ca3af;
+}
+
+:global(html[data-theme='dark']) .legend {
+  --level-necessary: #c084fc;
+  --level-recommended: #60a5fa;
+  --level-optional: #94a3b8;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.legendDone {
+  color: #16a34a;
+}
+
+:global(html[data-theme='dark']) .legendDone {
+  color: #22c55e;
 }
 
 /* text for screen readers only */

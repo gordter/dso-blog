@@ -262,7 +262,7 @@ Two small React components (`src/components/`) turn knowledge base notes into vi
   </TechGrid>
   ```
 
-- **`RoadmapTree`**: a skill tree with connector lines, used in *DevOps → DevOps Roadmap*. Items are data with optional flags; every list sorts itself: `done` (✓, green) first, then `course` (part of my course), then `notes` (I have notes on it), then the rest. A group ranks like its best item.
+- **`RoadmapTree`**: a skill tree with connector lines, used in *DevOps → DevSecOps Roadmap*. Items are data with an optional `level` (necessary, recommended, optional; shown as a coloured marker on the connector line) and `done` (✓, green pill). Every list below a category is ordered by level; a group ranks like its most important entry.
 
   ```js
   {label: 'Containers', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}

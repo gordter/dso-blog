@@ -1,182 +1,396 @@
 ---
-title: DevOps Roadmap
-sidebar_label: DevOps Roadmap
+title: DevSecOps Roadmap
+sidebar_label: DevSecOps Roadmap
 sidebar_class_name: sidebar-icon sidebar-icon--map
-description: The skills and tools a DevOps engineer needs today, from Linux basics to GitOps, observability and supply chain security.
+description: The skills and tools a DevSecOps engineer needs in 2026/2027, from Linux and networking basics to Kubernetes, GitOps, observability, DevSecOps and AI.
 hide_table_of_contents: true
 ---
 
 import RoadmapTree from '@site/src/components/RoadmapTree';
 
 export const roadmap = [
-  {label: "Operating System, Networking, and Linux Basics", children: [
-      {label: "Linux basics", done: true},
-      {label: "Be comfortable using the CLI", done: true},
-      {label: "Shell commands", done: true},
-      {label: "How to install software", done: true},
-      {label: "Understanding the Linux filesystem", done: true},
-      {label: "Basics of administering servers", done: true},
-      {label: "SSH key management", done: true},
-      {label: "Processes, services and logs (systemd, journalctl)", course: true},
-      {label: "Users, groups and permissions", course: true},
-      {label: "Basics of networking and security, incl.", done: true, children: [
-          {label: "Good understanding of:", done: true, children: [
-              {label: "domains", done: true},
-              {label: "IP addresses", done: true},
-              {label: "ports", done: true},
-              {label: "DNS", done: true},
+  {label: "Operating Systems & Linux", children: [
+      {label: "Basics", done: true, children: [
+          {label: "Linux basics", level: "necessary", done: true},
+          {label: "Command line (CLI)", level: "necessary", done: true},
+          {label: "Shell commands", level: "necessary", done: true},
+          {label: "Linux filesystem", level: "necessary", done: true},
+          {label: "Software installation (package managers)", level: "necessary", done: true},
+      ]},
+      {label: "Administration", done: true, children: [
+          {label: "Server administration basics", level: "necessary", done: true},
+          {label: "SSH key management", level: "necessary", done: true},
+          {label: "Users, groups and permissions", level: "necessary", done: true, course: true},
+          {label: "Processes, services and logs (systemd, journalctl)", level: "necessary", done: true, course: true},
+      ]},
+      {label: "Tools", children: [
+          {label: "Text manipulation (grep, sed, awk)", level: "recommended", done: true},
+          {label: "Process monitoring (ps, top, htop)", level: "recommended", done: true},
+          {label: "Networking tools (curl, dig, ss, tcpdump)", level: "recommended", done: true},
+          {label: "Editors", children: [
+              {label: "Nano", level: "recommended", done: true},
+              {label: "Vim", level: "optional"},
           ]},
-          {label: "HTTP / HTTPS and TLS certificates"},
-          {label: "Configuring load balancers"},
-          {label: "Configuring firewalls and proxy servers"},
+          {label: "Performance monitoring (vmstat, iostat)", level: "optional"},
+      ]},
+      {label: "Distributions", children: [
+          {label: "Ubuntu / Debian", level: "necessary", done: true},
+          {label: "RHEL and derivatives", level: "recommended"},
+          {label: "SUSE Linux", level: "optional"},
+          {label: "BSD (FreeBSD, OpenBSD, NetBSD)", level: "optional"},
+          {label: "Windows Server", level: "optional"},
+      ]},
+  ]},
+  {label: "Networking & Protocols", children: [
+      {label: "Core concepts", children: [
+          {label: "Domains", level: "necessary", done: true},
+          {label: "IP addresses", level: "necessary", done: true},
+          {label: "Ports", level: "necessary", done: true},
+          {label: "DNS", level: "necessary", done: true},
+          {label: "OSI model", level: "recommended"},
+      ]},
+      {label: "Web protocols", done: true, children: [
+          {label: "HTTP / HTTPS", level: "necessary", done: true},
+          {label: "SSL / TLS and certificates", level: "necessary", done: true},
+      ]},
+      {label: "File transfer", done: true, children: [
+          {label: "FTP / SFTP", level: "optional", done: true},
+      ]},
+      {label: "Email", children: [
+          {label: "Protocols (SMTP, IMAP, POP3S)", level: "optional"},
+          {label: "Sender authentication (SPF, DKIM, DMARC)", level: "optional"},
+          {label: "White / grey listing", level: "optional"},
+      ]},
+  ]},
+  {label: "Web Servers & Proxies", children: [
+      {label: "Web servers", children: [
+          {label: "Nginx", level: "necessary", done: true},
+          {label: "Apache", level: "optional", done: true},
+          {label: "Caddy", level: "optional"},
+          {label: "Tomcat", level: "optional"},
+          {label: "IIS", level: "optional"},
+      ]},
+      {label: "Traffic management", children: [
+          {label: "Reverse proxy", level: "necessary", done: true},
+          {label: "Load balancer", level: "necessary"},
+          {label: "Firewall", level: "necessary"},
+          {label: "Forward proxy", level: "optional"},
+          {label: "Caching server", level: "optional"},
+      ]},
+  ]},
+  {label: "Security Fundamentals", children: [
+      {label: "Principles", children: [
+          {label: "DevOps vs. DevSecOps", level: "necessary"},
+          {label: "CIA triad", level: "necessary"},
+          {label: "Defense in depth", level: "necessary"},
+          {label: "Least privilege", level: "necessary"},
+          {label: "Zero trust", level: "recommended", done: true},
+      ]},
+      {label: "Identity & access", children: [
+          {label: "Authentication and authorization", level: "necessary"},
+          {label: "Access control (RBAC, ACLs)", level: "recommended"},
+      ]},
+      {label: "Cryptography", children: [
+          {label: "Symmetric and asymmetric encryption", level: "necessary"},
+          {label: "Hashing (SHA-256, bcrypt)", level: "recommended"},
+          {label: "PKI and certificate lifecycle", level: "recommended"},
+          {label: "Key management (KMS)", level: "recommended"},
+      ]},
+      {label: "Network security", children: [
+          {label: "Network segmentation (VLANs, zones)", level: "recommended", done: true},
+          {label: "IDS / IPS", level: "optional"},
+          {label: "DDoS mitigation", level: "optional"},
+      ]},
+      {label: "Security tools", children: [
+          {label: "Nmap", level: "recommended"},
+          {label: "Wireshark", level: "recommended"},
+          {label: "Burp Suite", level: "optional"},
+          {label: "Vulnerability scanners (Nessus, OpenVAS, Qualys)", level: "optional"},
       ]},
   ]},
   {label: "Source Code Management", children: [
-      {label: "Git", done: true},
-      {label: "Gitflow", done: true},
-      {label: "Feature branch based development", done: true},
-      {label: "Release branch based development", done: true},
-      {label: "Trunk-based development"},
-      {label: "Pull requests and code review", done: true},
+      {label: "Git", done: true, children: [
+          {label: "Git basics", level: "necessary", done: true},
+          {label: "Pull requests and code review", level: "necessary", done: true},
+      ]},
+      {label: "Branching strategies", children: [
+          {label: "Feature branches", level: "recommended", done: true},
+          {label: "Trunk-based development", level: "recommended"},
+          {label: "Gitflow", level: "optional", done: true},
+          {label: "Release branches", level: "optional", done: true},
+      ]},
+      {label: "Repository hosting", children: [
+          {label: "GitHub", level: "necessary", done: true},
+          {label: "GitLab", level: "recommended"},
+          {label: "Bitbucket", level: "optional"},
+      ]},
   ]},
   {label: "Scripting & Programming", children: [
-      {label: "Python", course: true},
-      {label: "Bash", course: true},
-      {label: "Go (optional)"},
-      {label: "YAML & JSON", done: true},
+      {label: "Scripting", children: [
+          {label: "Bash", level: "necessary", course: true},
+          {label: "PowerShell", level: "optional"},
+      ]},
+      {label: "Programming languages", children: [
+          {label: "Python", level: "necessary", done: true, course: true},
+          {label: "Go", level: "recommended"},
+          {label: "JavaScript / Node.js", level: "optional", done: true},
+          {label: "Ruby", level: "optional"},
+          {label: "Rust", level: "optional"},
+      ]},
+      {label: "Data formats", done: true, children: [
+          {label: "YAML & JSON", level: "necessary", done: true},
+      ]},
   ]},
   {label: "Containers", children: [
-      {label: "Docker", done: true},
-      {label: "Concepts of containers", notes: true, done: true},
-      {label: "Concepts of virtualisation", done: true},
-      {label: "Writing small, secure images (multi-stage builds, non-root)"},
+      {label: "Concepts", done: true, children: [
+          {label: "Container concepts", level: "necessary", done: true, notes: true},
+          {label: "Virtualisation concepts", level: "recommended", done: true},
+      ]},
+      {label: "Runtimes", children: [
+          {label: "Docker", level: "necessary", done: true},
+          {label: "Podman", level: "optional"},
+          {label: "LXC", level: "optional", done: true},
+      ]},
+      {label: "Images", children: [
+          {label: "Small, secure images (multi-stage builds, non-root)", level: "necessary"},
+      ]},
   ]},
   {label: "Build Automation & CI/CD", children: [
-      {label: "Build tools", children: [
-          {label: "yarn", done: true},
-          {label: "npm", done: true},
-          {label: "Maven"},
-          {label: "Gradle"},
-          {label: "make"},
-      ]},
       {label: "CI/CD platforms", children: [
-          {label: "GitHub Actions", done: true},
-          {label: "GitLab CI/CD"},
-          {label: "Jenkins"},
+          {label: "GitHub Actions", level: "necessary", done: true},
+          {label: "GitLab CI/CD", level: "recommended"},
+          {label: "Jenkins", level: "recommended"},
+          {label: "Azure DevOps Pipelines", level: "optional"},
+          {label: "CircleCI", level: "optional"},
+          {label: "TeamCity", level: "optional"},
+          {label: "Buildkite", level: "optional"},
+          {label: "Octopus Deploy", level: "optional"},
       ]},
-      {label: "Container image registry", children: [
-          {label: "Docker Hub", done: true},
-          {label: "GitHub Container Registry", done: true},
-          {label: "ECR / ACR / Artifact Registry"},
+      {label: "Build tools", children: [
+          {label: "npm", level: "recommended", done: true},
+          {label: "yarn", level: "recommended", done: true},
+          {label: "Maven", level: "optional"},
+          {label: "Gradle", level: "optional"},
+          {label: "make", level: "optional"},
       ]},
-      {label: "Binary artifact repository", children: [
-          {label: "Artifactory"},
-          {label: "Nexus"},
+      {label: "Container image registries", children: [
+          {label: "Docker Hub", level: "recommended", done: true},
+          {label: "GitHub Container Registry", level: "recommended", done: true},
+          {label: "ECR / ACR / Artifact Registry", level: "recommended"},
+      ]},
+      {label: "Artifact repositories", children: [
+          {label: "Artifactory", level: "optional"},
+          {label: "Nexus", level: "optional"},
+          {label: "Cloudsmith", level: "optional"},
       ]},
       {label: "Deployment strategies", children: [
-          {label: "blue-green"},
-          {label: "canary"},
-          {label: "feature flags"},
+          {label: "Blue-green", level: "recommended"},
+          {label: "Canary", level: "recommended"},
+          {label: "Feature flags", level: "optional"},
       ]},
   ]},
   {label: "Security in the Pipeline (DevSecOps)", children: [
-      {label: "OWASP Top 10", course: true},
-      {label: "Static analysis (SAST)", course: true, notes: true, children: [
-          {label: "SonarQube"},
-          {label: "Semgrep"},
+      {label: "Secure coding", children: [
+          {label: "OWASP Top 10", level: "necessary", course: true},
+          {label: "Input validation", level: "necessary"},
+          {label: "SQL injection prevention", level: "necessary"},
+          {label: "XSS prevention", level: "necessary"},
+          {label: "Secure API design", level: "recommended"},
       ]},
-      {label: "Dependency scanning (SCA) & SBOM", course: true, notes: true, children: [
-          {label: "Dependabot"},
-          {label: "Syft / Grype"},
-          {label: "Snyk"},
+      {label: "Scanning", children: [
+          {label: "Static analysis (SAST)", level: "necessary", course: true, notes: true, children: [
+              {label: "SonarQube", level: "recommended"},
+              {label: "Semgrep", level: "recommended"},
+          ]},
+          {label: "Dependency scanning (SCA) & SBOM", level: "necessary", course: true, notes: true, children: [
+              {label: "Dependabot", level: "recommended"},
+              {label: "Syft / Grype", level: "recommended"},
+              {label: "Snyk", level: "optional"},
+          ]},
+          {label: "Container image scanning (Trivy)", level: "necessary", course: true},
       ]},
-      {label: "Container image scanning", course: true, children: [
-          {label: "Trivy"},
+      {label: "Secrets management", level: "necessary", course: true, children: [
+          {label: "Cloud secret managers", level: "recommended"},
+          {label: "HashiCorp Vault", level: "recommended"},
+          {label: "OIDC instead of long-lived CI tokens", level: "recommended"},
+          {label: "SOPS", level: "optional"},
+          {label: "Sealed Secrets", level: "optional"},
+          {label: "External Secrets Operator", level: "optional"},
       ]},
-      {label: "Secrets management", course: true, children: [
-          {label: "HashiCorp Vault"},
-          {label: "cloud secret managers"},
-          {label: "OIDC instead of long-lived CI tokens"},
+      {label: "Supply chain", children: [
+          {label: "Build pipeline hardening", level: "recommended"},
+          {label: "Artifact signing (Sigstore / Cosign)", level: "recommended"},
+          {label: "Automated patching", level: "recommended"},
+          {label: "Provenance (SLSA)", level: "optional"},
+          {label: "Policy as code (OPA, Kyverno)", level: "optional"},
       ]},
-      {label: "Supply chain security", children: [
-          {label: "artifact signing (Sigstore / Cosign)"},
-          {label: "provenance (SLSA)"},
+      {label: "Threat modeling", level: "recommended", children: [
+          {label: "STRIDE", level: "recommended"},
+          {label: "PASTA", level: "optional"},
+          {label: "Attack surface mapping", level: "optional"},
       ]},
-      {label: "Policy as code (OPA)"},
-      {label: "Threat modeling"},
   ]},
   {label: "Cloud (IaaS)", children: [
-      {label: "Choose one of the following:", children: [
-          {label: "AWS", course: true},
-          {label: "Azure", course: true},
-          {label: "GCP", course: true},
+      {label: "Hyperscalers", children: [
+          {label: "AWS", level: "necessary", course: true},
+          {label: "Azure", level: "necessary", course: true},
+          {label: "GCP", level: "necessary", course: true},
       ]},
-      {label: "Identity & access management (IAM)", course: true},
-      {label: "Networking (VPC, subnets, security groups)", course: true},
-      {label: "Cost awareness (FinOps)"},
+      {label: "Core services", children: [
+          {label: "Identity & access management (IAM)", level: "necessary", course: true},
+          {label: "Networking (VPC, subnets, security groups)", level: "necessary", course: true},
+          {label: "Managed containers (AWS ECS / Fargate)", level: "optional"},
+      ]},
+      {label: "Serverless & PaaS", children: [
+          {label: "AWS Lambda", level: "optional"},
+          {label: "Azure Functions", level: "optional"},
+          {label: "Google Cloud Functions", level: "optional"},
+          {label: "Heroku, Vercel, Netlify, Render, Railway", level: "optional"},
+      ]},
+      {label: "Security", children: [
+          {label: "Cloud security posture (CSPM)", level: "recommended"},
+          {label: "Identity federation and SSO", level: "optional"},
+      ]},
+      {label: "Architecture & costs", children: [
+          {label: "Cloud design patterns (availability, data, monitoring)", level: "recommended"},
+          {label: "Cost awareness (FinOps)", level: "recommended"},
+          {label: "Multi-region planning", level: "optional"},
+      ]},
+      {label: "Other providers", children: [
+          {label: "Hetzner", level: "optional"},
+          {label: "DigitalOcean", level: "optional"},
+          {label: "Cloudflare", level: "optional"},
+          {label: "Contabo", level: "optional"},
+          {label: "Alibaba Cloud", level: "optional"},
+      ]},
   ]},
   {label: "Infrastructure as Code & Configuration Management", children: [
-      {label: "Terraform / OpenTofu", children: [
-          {label: "remote state, modules, environments"},
+      {label: "Provisioning", children: [
+          {label: "Terraform / OpenTofu", level: "necessary", children: [
+              {label: "Remote state, modules, environments", level: "necessary"},
+          ]},
+          {label: "Pulumi", level: "optional"},
+          {label: "CloudFormation / AWS CDK", level: "optional"},
       ]},
-      {label: "Ansible"},
-      {label: "IaC scanning (Checkov, tfsec)"},
+      {label: "Configuration management", children: [
+          {label: "Ansible", level: "recommended"},
+          {label: "Chef / Puppet / Salt", level: "optional"},
+      ]},
+      {label: "Security", children: [
+          {label: "IaC scanning (Checkov, Trivy)", level: "recommended"},
+      ]},
   ]},
   {label: "Container Orchestration", children: [
-      {label: "For smaller applications:", children: [
-          {label: "Docker Compose", done: true},
-          {label: "Docker Swarm"},
+      {label: "Small applications", children: [
+          {label: "Docker Compose", level: "necessary", done: true},
+          {label: "Docker Swarm", level: "optional"},
       ]},
-      {label: "For larger applications or application platforms:", children: [
-          {label: "Kubernetes (K8s) and how K8s works"},
-          {label: "How to administer and manage K8s clusters"},
-          {label: "How to deploy apps into the cluster"},
-          {label: "Helm"},
-          {label: "Ingress, services and networking"},
+      {label: "Kubernetes basics", children: [
+          {label: "Kubernetes architecture", level: "necessary"},
+          {label: "Application deployment", level: "necessary"},
+          {label: "Services, networking and Gateway API", level: "recommended"},
+          {label: "Helm", level: "recommended"},
+          {label: "Kustomize", level: "optional"},
+      ]},
+      {label: "Kubernetes operations", children: [
+          {label: "Managed Kubernetes (EKS / AKS / GKE)", level: "recommended"},
+          {label: "Cluster administration", level: "recommended"},
+          {label: "Kubernetes security (RBAC, network policies, Pod Security)", level: "recommended"},
+          {label: "OpenShift", level: "optional"},
+          {label: "Certification: CKA / CKAD", level: "optional"},
+      ]},
+      {label: "Service mesh", children: [
+          {label: "Istio", level: "optional"},
+          {label: "Linkerd", level: "optional"},
+          {label: "Consul", level: "optional"},
+          {label: "Envoy", level: "optional"},
       ]},
   ]},
   {label: "GitOps", children: [
-      {label: "Git as the single source of truth for deployments"},
-      {label: "Argo CD"},
-      {label: "Flux"},
+      {label: "GitOps principles", level: "recommended"},
+      {label: "Argo CD", level: "recommended"},
+      {label: "Flux", level: "optional"},
   ]},
   {label: "Observability", children: [
-      {label: "You need to be able to:", children: [
-          {label: "track performance"},
-          {label: "discover and diagnose problems"},
+      {label: "Fundamentals", children: [
+          {label: "Performance monitoring", level: "necessary"},
+          {label: "Problem diagnosis", level: "necessary"},
+          {label: "SLOs / SLIs and alerting", level: "recommended"},
       ]},
-      {label: "Metrics, logs and traces", children: [
-          {label: "Prometheus"},
-          {label: "Grafana"},
-          {label: "OpenTelemetry"},
-          {label: "Loki / ELK"},
+      {label: "Metrics & dashboards", children: [
+          {label: "Prometheus", level: "necessary"},
+          {label: "Grafana", level: "necessary"},
+          {label: "Datadog", level: "optional"},
+          {label: "Zabbix", level: "optional"},
+          {label: "New Relic", level: "optional"},
+          {label: "Dynatrace", level: "optional"},
       ]},
-      {label: "SLOs / SLIs and alerting"},
-      {label: "Incident response and root cause analysis"},
+      {label: "Logs", children: [
+          {label: "Loki", level: "recommended"},
+          {label: "Elastic Stack", level: "recommended"},
+          {label: "Graylog", level: "optional"},
+          {label: "Splunk", level: "optional"},
+          {label: "Papertrail", level: "optional"},
+      ]},
+      {label: "Traces", children: [
+          {label: "OpenTelemetry", level: "recommended"},
+          {label: "Jaeger", level: "optional"},
+      ]},
+      {label: "Incident handling", children: [
+          {label: "Incident response", level: "recommended"},
+          {label: "Root cause analysis", level: "recommended"},
+          {label: "Forensics", level: "optional"},
+      ]},
+      {label: "Security monitoring", children: [
+          {label: "SIEM / SOAR", level: "optional"},
+          {label: "Endpoint detection (EDR)", level: "optional"},
+      ]},
   ]},
-  {label: "Platform Engineering & AI", children: [
-      {label: "Internal developer platforms (Backstage)"},
-      {label: "AI-assisted operations (log analysis, incident response, IaC)"},
+  {label: "Platform Engineering", children: [
+      {label: "Delivery performance (DORA metrics)", level: "recommended"},
+      {label: "Internal developer platforms and portals (Backstage)", level: "optional"},
+      {label: "Golden paths and self-service templates", level: "optional"},
+  ]},
+  {label: "AI in DevSecOps", children: [
+      {label: "AI coding assistants", level: "recommended"},
+      {label: "Secure AI tool access (MCP, least privilege)", level: "recommended"},
+      {label: "AI agents in operations (incident triage, log analysis, IaC)", level: "optional"},
+      {label: "AI workloads on Kubernetes, LLMOps", level: "optional"},
+  ]},
+  {label: "Governance & Compliance", children: [
+      {label: "Standards", children: [
+          {label: "ISO 27001", level: "recommended"},
+          {label: "NIST frameworks", level: "optional"},
+          {label: "SOC 2", level: "optional"},
+      ]},
+      {label: "Processes", children: [
+          {label: "Audit and compliance mapping", level: "optional"},
+          {label: "Risk quantification", level: "optional"},
+      ]},
   ]},
   {label: "Concepts of Software Engineering", children: [
-      {label: "For a given project we need to establish:", children: [
-          {label: "what security tooling is needed", course: true},
-          {label: "how developers work"},
-          {label: "which SCM workflow is being used"},
-          {label: "how the application is architected"},
-          {label: "what automated testing is involved"},
-          {label: "what regulatory standards are applicable, e.g. GDPR, HIPAA"},
-          {label: "the client's appetite for security risk"},
-          {label: "our own evaluation of the project's security"},
+      {label: "Project assessment", children: [
+          {label: "Security tooling", level: "necessary", course: true},
+          {label: "Test automation", level: "necessary"},
+          {label: "Developer workflow", level: "recommended"},
+          {label: "SCM workflow", level: "recommended"},
+          {label: "Application architecture", level: "recommended"},
+          {label: "Regulatory standards (GDPR, NIS2, Cyber Resilience Act)", level: "recommended"},
+          {label: "Client risk appetite", level: "recommended"},
+          {label: "Security evaluation", level: "recommended"},
       ]},
   ]},
 ];
 
-# DevOps Roadmap
+# DevSecOps Roadmap
 
-The skills and tools a DevOps engineer needs today, from Linux basics to GitOps, observability and supply chain security.
+The skills and tools a DevSecOps engineer needs in 2026/2027.
 
-✓ marks what I have already covered. Every list is sorted: covered topics first, then topics from my course, then topics I have notes on.
+:::note
+
+Each list is ordered by importance: necessary, recommended, optional.
+
+:::
 
 <RoadmapTree items={roadmap} />
 
@@ -184,3 +398,9 @@ The skills and tools a DevOps engineer needs today, from Linux basics to GitOps,
 
 - [roadmap.sh: DevOps](https://roadmap.sh/devops)
 - [roadmap.sh: DevSecOps](https://roadmap.sh/devsecops)
+- [CNCF Annual Cloud Native Survey (January 2026)](https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025/)
+- [DORA Report 2025: State of AI-assisted Software Development](https://dora.dev/dora-report-2025/)
+- [JetBrains: State of CI/CD 2026](https://www.jetbrains.com/pages/state-of-cicd2026/)
+- [Kubernetes: Ingress NGINX retirement](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+
+*Last reviewed: December 2026.*

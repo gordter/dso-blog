@@ -9,58 +9,136 @@ import styles from './styles.module.css';
  * Usage in MDX:
  *
  *   export const roadmap = [
- *     {label: 'Containers', children: [{label: 'Docker', done: true}]},
+ *     {label: 'Containers', children: [
+ *       {label: 'Docker', level: 'necessary', done: true},
+ *     ]},
  *   ];
  *
  *   <RoadmapTree items={roadmap} />
  *
- * Every list is sorted automatically:
- *   1. done    – topics I have already covered (shown with a check mark)
- *   2. course  – topics of my course roadmap
- *   3. notes   – topics I have notes for in the knowledge base
- *   4. the rest
- * A group ranks like its best item; ties go to the group with more done
- * items, then to the original order.
+ * `level` marks how important a topic is; it is shown as a coloured marker
+ * on the connector line, outside the pill:
+ *   necessary · recommended · optional
+ * `done` turns the pill green and adds a check mark inside it.
+ *
+ * Every list below a category is ordered by level (necessary first); a group
+ * without its own level ranks like its most important entry, ties keep the
+ * original order. Categories stay in the order of the data.
+ * `course` and `notes` are kept as data only.
+ *
+ * A list of anchor links to the categories is shown above the tree
+ * (turn it off with toc={false}); each category gets an id from its label.
  */
+export type RoadmapLevel = 'necessary' | 'recommended' | 'optional';
+
 export type RoadmapNode = {
   label: string;
+  level?: RoadmapLevel;
   done?: boolean;
   course?: boolean;
   notes?: boolean;
   children?: RoadmapNode[];
 };
 
-const ownRank = (node: RoadmapNode): number =>
-  node.done ? 0 : node.course ? 1 : node.notes ? 2 : 3;
+const LEVELS: RoadmapLevel[] = ['necessary', 'recommended', 'optional'];
 
-const rank = (node: RoadmapNode): number =>
-  Math.min(ownRank(node), ...(node.children ?? []).map(rank));
-
-/** share of done items in this node and everything below it */
-function doneShare(node: RoadmapNode): number {
-  const all: RoadmapNode[] = [];
-  const walk = (n: RoadmapNode) => {
-    all.push(n);
-    n.children?.forEach(walk);
-  };
-  walk(node);
-  return all.filter((n) => n.done).length / all.length;
-}
+/** a group without its own level ranks like its most important child */
+const levelRank = (node: RoadmapNode): number =>
+  node.level
+    ? LEVELS.indexOf(node.level)
+    : Math.min(LEVELS.length, ...(node.children ?? []).map(levelRank));
 
 const sortNodes = (nodes: RoadmapNode[]): RoadmapNode[] =>
   nodes
-    .map((node, index) => ({node, index, rank: rank(node), share: doneShare(node)}))
-    .sort((a, b) => a.rank - b.rank || b.share - a.share || a.index - b.index)
+    .map((node, index) => ({node, index, level: levelRank(node)}))
+    .sort((a, b) => a.level - b.level || a.index - b.index)
     .map(({node}) => node);
+
+const levelLabel = (level: RoadmapLevel): string =>
+  ({
+    necessary: translate({id: 'roadmap.level.necessary', message: 'Necessary'}),
+    recommended: translate({id: 'roadmap.level.recommended', message: 'Recommended'}),
+    optional: translate({id: 'roadmap.level.optional', message: 'Optional'}),
+  })[level];
+
+const levelClass = (level: RoadmapLevel): string =>
+  ({
+    necessary: styles.necessary,
+    recommended: styles.recommended,
+    optional: styles.optional,
+  })[level];
+
+function LevelIcon({level}: {level: RoadmapLevel}): ReactNode {
+  return (
+    <span
+      className={clsx(styles.levelIcon, levelClass(level))}
+      role="img"
+      aria-label={`${levelLabel(level)}:`}
+      title={levelLabel(level)}
+    />
+  );
+}
+
+function CheckIcon(): ReactNode {
+  return (
+    <svg className={styles.check} viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4.5 12.5l5 5 10-11" />
+    </svg>
+  );
+}
+
+/** anchor id from a label: "Cloud (IaaS)" → "cloud-iaas", "Größere" → "grossere" */
+const slug = (label: string): string =>
+  label
+    .toLowerCase()
+    .replace(/ß/g, 'ss')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** list of anchor links to the categories */
+function Toc({items}: {items: RoadmapNode[]}): ReactNode {
+  return (
+    <nav
+      className={styles.toc}
+      aria-label={translate({id: 'roadmap.toc', message: 'Categories'})}>
+      <ul>
+        {items.map((category) => (
+          <li key={category.label}>
+            <a href={`#${slug(category.label)}`}>{category.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** legend: covered + the three importance levels */
+function Legend(): ReactNode {
+  return (
+    <div className={styles.legend}>
+      <span className={clsx(styles.legendItem, styles.legendDone)}>
+        <CheckIcon />
+        {translate({id: 'roadmap.legend.done', message: 'Covered'})}
+      </span>
+      {LEVELS.map((level) => (
+        <span key={level} className={styles.legendItem}>
+          <span className={clsx(styles.levelIcon, levelClass(level))} aria-hidden="true" />
+          {levelLabel(level)}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 function Label({node}: {node: RoadmapNode}): ReactNode {
   return (
     <span className={clsx(node.done && styles.done)}>
+      {node.level && <LevelIcon level={node.level} />}
       {node.done && (
         <>
-          <svg className={styles.check} viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4.5 12.5l5 5 10-11" />
-          </svg>
+          <CheckIcon />
           <span className={styles.srOnly}>
             {translate({id: 'roadmap.done', message: 'Done:'})}{' '}
           </span>
@@ -84,15 +162,27 @@ function Branch({nodes}: {nodes: RoadmapNode[]}): ReactNode {
   );
 }
 
-export default function RoadmapTree({items}: {items: RoadmapNode[]}): ReactNode {
+export default function RoadmapTree({
+  items,
+  legend = true,
+  toc = true,
+}: {
+  items: RoadmapNode[];
+  legend?: boolean;
+  toc?: boolean;
+}): ReactNode {
   return (
-    <ul className={styles.tree}>
-      {sortNodes(items).map((category) => (
-        <li key={category.label} className={styles.category}>
-          <Label node={category} />
-          {category.children && <Branch nodes={category.children} />}
-        </li>
-      ))}
-    </ul>
+    <div>
+      {toc && <Toc items={items} />}
+      {legend && <Legend />}
+      <ul className={styles.tree}>
+        {items.map((category) => (
+          <li key={category.label} id={slug(category.label)} className={styles.category}>
+            <Label node={category} />
+            {category.children && <Branch nodes={category.children} />}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
