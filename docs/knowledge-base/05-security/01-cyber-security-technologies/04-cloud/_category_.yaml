@@ -1,0 +1,8 @@
+label: "Cloud & Containers"
+position: 4
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Cloud & Container Security"
+  slug: /knowledge-base/security/cyber-security-technologies/cloud

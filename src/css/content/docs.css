@@ -54,3 +54,15 @@
     padding-right: 0;
   }
 }
+/* Footnote references: small, no extra line height */
+.markdown sup {
+  font-size: 0.6rem;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.markdown h1 sup {
+  font-size: 0.35em;
+  font-weight: 600;
+  margin-left: 0.15em;
+}

@@ -1,0 +1,8 @@
+label: "Resilience"
+position: 12
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Resilience, Backup & Recovery"
+  slug: /knowledge-base/security/cyber-security-technologies/resilience

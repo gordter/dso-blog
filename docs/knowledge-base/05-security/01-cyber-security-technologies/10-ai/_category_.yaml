@@ -1,0 +1,8 @@
+label: "AI Security"
+position: 10
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "AI Security"
+  slug: /knowledge-base/security/cyber-security-technologies/ai

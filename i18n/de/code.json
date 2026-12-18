@@ -181,5 +181,23 @@
   },
   "video.consent": {
     "message": "Beim Abspielen wird das Video von {provider} geladen; dabei können Cookies gesetzt und Daten verarbeitet werden."
+  },
+  "roadmap.done": {
+    "message": "Erledigt:"
+  },
+  "roadmap.legend.done": {
+    "message": "Behandelt"
+  },
+  "roadmap.level.necessary": {
+    "message": "Notwendig"
+  },
+  "roadmap.level.recommended": {
+    "message": "Empfohlen"
+  },
+  "roadmap.level.optional": {
+    "message": "Optional"
+  },
+  "roadmap.toc": {
+    "message": "Kategorien"
   }
 }

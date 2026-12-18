@@ -1,0 +1,8 @@
+label: "Endpoint"
+position: 2
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Endpoint Security"
+  slug: /knowledge-base/security/cyber-security-technologies/endpoint

@@ -34,5 +34,105 @@
   },
   "sidebar.tutorialSidebar.category.Security": {
     "message": "Sicherheit"
+  },
+  "sidebar.tutorialSidebar.category.Cyber Security Technologies": {
+    "message": "Cyber-Security-Technologien",
+    "description": "The label for category Cyber Security Technologies in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Network & ZTNA": {
+    "message": "Netzwerk & ZTNA",
+    "description": "The label for category Network & ZTNA in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Network & ZTNA.link.generated-index.title": {
+    "message": "Netzwerksicherheit & Zero-Trust-Zugriff",
+    "description": "The generated-index page title for category Network & ZTNA in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Endpoint": {
+    "message": "Endpoint",
+    "description": "The label for category Endpoint in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Endpoint.link.generated-index.title": {
+    "message": "Endpoint-Sicherheit",
+    "description": "The generated-index page title for category Endpoint in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Identity (IAM)": {
+    "message": "Identität (IAM)",
+    "description": "The label for category Identity (IAM) in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Identity (IAM).link.generated-index.title": {
+    "message": "Identity & Access Management (IAM)",
+    "description": "The generated-index page title for category Identity (IAM) in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Cloud & Containers": {
+    "message": "Cloud & Container",
+    "description": "The label for category Cloud & Containers in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Cloud & Containers.link.generated-index.title": {
+    "message": "Cloud- & Container-Sicherheit",
+    "description": "The generated-index page title for category Cloud & Containers in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.AppSec": {
+    "message": "AppSec",
+    "description": "The label for category AppSec in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.AppSec.link.generated-index.title": {
+    "message": "Anwendungssicherheit",
+    "description": "The generated-index page title for category AppSec in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Supply Chain": {
+    "message": "Lieferkette",
+    "description": "The label for category Supply Chain in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Supply Chain.link.generated-index.title": {
+    "message": "Software-Lieferkette & DevSecOps",
+    "description": "The generated-index page title for category Supply Chain in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Data": {
+    "message": "Daten",
+    "description": "The label for category Data in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Data.link.generated-index.title": {
+    "message": "Datensicherheit",
+    "description": "The generated-index page title for category Data in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.SecOps & CTI": {
+    "message": "SecOps & CTI",
+    "description": "The label for category SecOps & CTI in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.SecOps & CTI.link.generated-index.title": {
+    "message": "Security Operations & Threat Intelligence",
+    "description": "The generated-index page title for category SecOps & CTI in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Exposure & Offense": {
+    "message": "Exposure & Offensive",
+    "description": "The label for category Exposure & Offense in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Exposure & Offense.link.generated-index.title": {
+    "message": "Exposure Management & Offensive Security",
+    "description": "The generated-index page title for category Exposure & Offense in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.AI Security.link.generated-index.title": {
+    "message": "KI-Sicherheit",
+    "description": "The generated-index page title for category AI Security in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.GRC": {
+    "message": "GRC",
+    "description": "The label for category GRC in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.GRC.link.generated-index.title": {
+    "message": "Governance, Risk & Compliance",
+    "description": "The generated-index page title for category GRC in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Resilience": {
+    "message": "Resilienz",
+    "description": "The label for category Resilience in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Resilience.link.generated-index.title": {
+    "message": "Resilienz, Backup & Wiederherstellung",
+    "description": "The generated-index page title for category Resilience in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.AI Security": {
+    "message": "KI-Sicherheit",
+    "description": "The label for category AI Security in sidebar tutorialSidebar"
   }
 }

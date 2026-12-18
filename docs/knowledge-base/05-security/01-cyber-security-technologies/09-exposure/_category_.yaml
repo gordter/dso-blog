@@ -1,0 +1,8 @@
+label: "Exposure & Offense"
+position: 9
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Exposure Management & Offensive Security"
+  slug: /knowledge-base/security/cyber-security-technologies/exposure

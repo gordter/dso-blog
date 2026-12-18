@@ -263,7 +263,7 @@ Zwei kleine React-Komponenten (`src/components/`) machen aus Notizen der Wissens
   </TechGrid>
   ```
 
-- **`RoadmapTree`**: ein Kompetenzbaum mit Verbindungslinien, genutzt in *DevOps → DevOps-Roadmap*. Die Einträge sind Daten mit optionalen Markierungen; jede Liste sortiert sich selbst: `done` (✓, grün) zuerst, dann `course` (Teil meines Kurses), dann `notes` (dazu habe ich Notizen), dann der Rest. Eine Gruppe zählt wie ihr bester Eintrag.
+- **`RoadmapTree`**: ein Kompetenzbaum mit Verbindungslinien, genutzt in *DevOps → DevSecOps-Roadmap*. Die Einträge sind Daten mit optionalem `level` (notwendig, empfohlen, optional; als farbige Markierung auf der Verbindungslinie) und `done` (✓, grüner Rahmen). Jede Liste unterhalb einer Kategorie ist nach Level geordnet; eine Gruppe zählt wie ihr wichtigster Eintrag.
 
   ```js
   {label: 'Container', children: [{label: 'Docker', done: true}, {label: 'Kubernetes'}]}
