@@ -10,8 +10,13 @@ tags:
   - python
   - flask
   - jinja2
+  - web-framework
   - cheatsheet
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="flask--jinja2-spickzettel-für-einsteiger" />
 
 # Flask + Jinja2-Spickzettel für Einsteiger
 
@@ -22,6 +27,30 @@ Die Befehle, Dateien und Konzepte, die du beim Einstieg in Flask und seine Templ
 Geschrieben für **Flask 3.1** und **Jinja2 3.1**, die aktuellen Versionen. Flask 3.1 setzt **Python 3.9 oder neuer** voraus.
 
 :::
+
+## Inhaltsverzeichnis
+
+- [Flask + Jinja2-Spickzettel für Einsteiger](#flask--jinja2-spickzettel-für-einsteiger)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [Einrichtung](#einrichtung)
+  - [Die wichtigsten Befehle](#die-wichtigsten-befehle)
+  - [Projektstruktur](#projektstruktur)
+  - [Konzepte](#konzepte)
+    - [Das App-Objekt und Routen](#das-app-objekt-und-routen)
+    - [Der Request](#der-request)
+    - [Templates mit Jinja2](#templates-mit-jinja2)
+    - [Jinja2-Syntax](#jinja2-syntax)
+    - [Formulare](#formulare)
+    - [Sessions und Flash-Nachrichten](#sessions-und-flash-nachrichten)
+    - [Konfiguration und Geheimnisse](#konfiguration-und-geheimnisse)
+    - [Application Factory und Blueprints](#application-factory-und-blueprints)
+    - [Datenbank mit Flask-SQLAlchemy](#datenbank-mit-flask-sqlalchemy)
+    - [Fehler-Handler](#fehler-handler)
+    - [Tests](#tests)
+  - [Nützliche Erweiterungen](#nützliche-erweiterungen)
+  - [Vor dem Livegang](#vor-dem-livegang)
+  - [Häufige Einsteigerfehler](#häufige-einsteigerfehler)
+  - [Weiterführende Links](#weiterführende-links)
 
 ## Einrichtung
 

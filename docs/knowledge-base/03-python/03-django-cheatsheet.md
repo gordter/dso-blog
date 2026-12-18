@@ -9,8 +9,13 @@ toc_max_heading_level: 3
 tags:
   - python
   - django
+  - web-framework
   - cheatsheet
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="django-cheat-sheet-for-beginners" />
 
 # Django Cheat Sheet for Beginners
 
@@ -21,6 +26,32 @@ The commands, files and concepts you use most when you start with Django.
 Written for **Django 6.1** (current release, August 2026), which needs **Python 3.12 or newer**. Almost everything here also works in Django 5.2 LTS.
 
 :::
+
+## Table of contents
+
+- [Django Cheat Sheet for Beginners](#django-cheat-sheet-for-beginners)
+  - [Table of contents](#table-of-contents)
+  - [Setup](#setup)
+  - [The most used commands](#the-most-used-commands)
+  - [Project structure](#project-structure)
+  - [Important settings](#important-settings)
+  - [Concepts](#concepts)
+    - [MVT: model, view, template](#mvt-model-view-template)
+    - [The request–response cycle](#the-requestresponse-cycle)
+    - [Models and the ORM](#models-and-the-orm)
+    - [QuerySets: reading and writing data](#querysets-reading-and-writing-data)
+    - [Migrations](#migrations)
+    - [Views](#views)
+    - [URLs](#urls)
+    - [Templates](#templates)
+    - [Forms](#forms)
+    - [The admin](#the-admin)
+    - [Static files and media](#static-files-and-media)
+    - [Authentication](#authentication)
+    - [Tests](#tests)
+  - [Settings and secrets](#settings-and-secrets)
+  - [Common beginner errors](#common-beginner-errors)
+  - [Further reading](#further-reading)
 
 ## Setup
 

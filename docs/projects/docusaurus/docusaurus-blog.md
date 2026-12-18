@@ -2,6 +2,14 @@
 title: Docusaurus Blog
 sidebar_label: Docusaurus Blog
 sidebar_class_name: sidebar-icon sidebar-icon--dino
+tags:
+  - docusaurus
+  - project
+  - react
+  - i18n
+  - github-actions
+  - ci-cd
+description: How I turned the Developer Akademie starter template into this Docusaurus 3 blog and knowledge base, with its own look, a German translation and CI/CD.
 ---
 
 import Link from '@docusaurus/Link';
@@ -14,10 +22,20 @@ This site is my DevSecOps learning journal: a Docusaurus 3 project based on the
 Developer Akademie starter template, turned into a personal blog and knowledge base
 with its own "cyber-security" look, a course roadmap on the homepage, and a German translation.
 
-## TOC
+import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
+
+<GithubLinkAdmonition 
+    link="https://github.com/gordter/dso-blog"
+    title="Github Tip" 
+    type="tip"
+>
+Checkout this repository to see the code/implementation
+</GithubLinkAdmonition>
+
+## Table of contents
 
 - [Docusaurus Blog](#docusaurus-blog)
-  - [TOC](#toc)
+  - [Table of contents](#table-of-contents)
   - [Quickstart](#quickstart)
   - [Description](#description)
     - [1. Setup and configuration](#1-setup-and-configuration)
@@ -35,17 +53,7 @@ with its own "cyber-security" look, a course roadmap on the homepage, and a Germ
     - [Lessons learned](#lessons-learned)
     - [Video](#video)
   - [AI Disclosure](#ai-disclosure)
-  - [Further References](#further-references)
-
-import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
-
-<GithubLinkAdmonition 
-    link="https://github.com/gordter/dso-blog"
-    title="Github Tip" 
-    type="tip"
->
-Checkout this repository to see the code/implementation
-</GithubLinkAdmonition>
+  - [Further reading](#further-reading)
 
 ## Quickstart
 
@@ -325,8 +333,7 @@ I involved Claude, an AI assistant by Anthropic, in the changes to this project.
 
 :::
 
-## Further References
-
+## Further reading
 - [Docusaurus documentation](https://docusaurus.io/docs)
 - [Docusaurus i18n tutorial](https://docusaurus.io/docs/i18n/tutorial)
 - [Styling and layout in Docusaurus](https://docusaurus.io/docs/styling-layout)

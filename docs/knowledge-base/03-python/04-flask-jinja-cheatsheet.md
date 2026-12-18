@@ -10,8 +10,13 @@ tags:
   - python
   - flask
   - jinja2
+  - web-framework
   - cheatsheet
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="flask--jinja2-cheat-sheet-for-beginners" />
 
 # Flask + Jinja2 Cheat Sheet for Beginners
 
@@ -22,6 +27,30 @@ The commands, files and concepts you use most when you start with Flask and its 
 Written for **Flask 3.1** and **Jinja2 3.1**, the current releases. Flask 3.1 needs **Python 3.9 or newer**.
 
 :::
+
+## Table of contents
+
+- [Flask + Jinja2 Cheat Sheet for Beginners](#flask--jinja2-cheat-sheet-for-beginners)
+  - [Table of contents](#table-of-contents)
+  - [Setup](#setup)
+  - [The most used commands](#the-most-used-commands)
+  - [Project structure](#project-structure)
+  - [Concepts](#concepts)
+    - [The app object and routes](#the-app-object-and-routes)
+    - [The request](#the-request)
+    - [Templates with Jinja2](#templates-with-jinja2)
+    - [Jinja2 syntax](#jinja2-syntax)
+    - [Forms](#forms)
+    - [Sessions and flash messages](#sessions-and-flash-messages)
+    - [Configuration and secrets](#configuration-and-secrets)
+    - [Application factory and blueprints](#application-factory-and-blueprints)
+    - [Database with Flask-SQLAlchemy](#database-with-flask-sqlalchemy)
+    - [Error handlers](#error-handlers)
+    - [Tests](#tests)
+  - [Useful extensions](#useful-extensions)
+  - [Before going live](#before-going-live)
+  - [Common beginner errors](#common-beginner-errors)
+  - [Further reading](#further-reading)
 
 ## Setup
 

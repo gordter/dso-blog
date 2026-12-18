@@ -9,8 +9,13 @@ toc_max_heading_level: 3
 tags:
   - python
   - django
+  - web-framework
   - cheatsheet
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="django-spickzettel-für-einsteiger" />
 
 # Django-Spickzettel für Einsteiger
 
@@ -21,6 +26,32 @@ Die Befehle, Dateien und Konzepte, die du beim Einstieg in Django am häufigsten
 Geschrieben für **Django 6.1** (aktuelle Version, August 2026), das **Python 3.12 oder neuer** voraussetzt. Fast alles hier funktioniert auch mit Django 5.2 LTS.
 
 :::
+
+## Inhaltsverzeichnis
+
+- [Django-Spickzettel für Einsteiger](#django-spickzettel-für-einsteiger)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [Einrichtung](#einrichtung)
+  - [Die wichtigsten Befehle](#die-wichtigsten-befehle)
+  - [Projektstruktur](#projektstruktur)
+  - [Wichtige Einstellungen](#wichtige-einstellungen)
+  - [Konzepte](#konzepte)
+    - [MVT: Model, View, Template](#mvt-model-view-template)
+    - [Der Request-Response-Zyklus](#der-request-response-zyklus)
+    - [Models und das ORM](#models-und-das-orm)
+    - [QuerySets: Daten lesen und schreiben](#querysets-daten-lesen-und-schreiben)
+    - [Migrationen](#migrationen)
+    - [Views](#views)
+    - [URLs](#urls)
+    - [Templates](#templates)
+    - [Formulare](#formulare)
+    - [Der Admin](#der-admin)
+    - [Statische Dateien und Medien](#statische-dateien-und-medien)
+    - [Authentifizierung](#authentifizierung)
+    - [Tests](#tests)
+  - [Einstellungen und Geheimnisse](#einstellungen-und-geheimnisse)
+  - [Häufige Einsteigerfehler](#häufige-einsteigerfehler)
+  - [Weiterführende Links](#weiterführende-links)
 
 ## Einrichtung
 

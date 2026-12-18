@@ -5,8 +5,20 @@ sidebar_label: Fish Shell Setup
 sidebar_class_name: sidebar-icon sidebar-icon--parrot
 sidebar_position: 1
 description: Replace bash with the fish shell on Parrot OS 7 and set it up like CachyOS, with syntax highlighting, autosuggestions, Nerd Font icons, a custom Starship prompt and a clean Konsole theme.
-tags: [linux, parrot-os, fish, shell, starship, konsole, kde, nvm]
+tags:
+  - linux
+  - parrot-os
+  - fish
+  - shell
+  - starship
+  - konsole
+  - kde
+  - nvm
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="fish-shell-on-parrot-os-7" />
 
 # Fish Shell on Parrot OS 7
 
@@ -34,6 +46,29 @@ Parrot Security 7.5 (Debian 13 based) · KDE Plasma 6.3 · Konsole 25.04 · Wayl
 :::
 
 ---
+
+## Table of contents
+
+- [Fish Shell on Parrot OS 7](#fish-shell-on-parrot-os-7)
+  - [Table of contents](#table-of-contents)
+  - [1. Install fish and the extras](#1-install-fish-and-the-extras)
+  - [2. Make fish your default shell](#2-make-fish-your-default-shell)
+  - [3. Create the fish configuration](#3-create-the-fish-configuration)
+  - [4. Install the Hack Nerd Font (for the icons)](#4-install-the-hack-nerd-font-for-the-icons)
+    - [Select the font in Konsole](#select-the-font-in-konsole)
+  - [5. Change the Konsole color scheme](#5-change-the-konsole-color-scheme)
+    - [Turn off background transparency](#turn-off-background-transparency)
+    - [Syntax colors in fish](#syntax-colors-in-fish)
+  - [6. Custom Starship prompt](#6-custom-starship-prompt)
+    - [The configuration](#the-configuration)
+    - [What each part shows](#what-each-part-shows)
+  - [7. Node.js and npm from nvm](#7-nodejs-and-npm-from-nvm)
+  - [8. Fish in VS Code](#8-fish-in-vs-code)
+  - [9. Syntax highlighting in nano](#9-syntax-highlighting-in-nano)
+  - [10. Fish basics](#10-fish-basics)
+  - [11. Switch back to bash](#11-switch-back-to-bash)
+  - [Summary](#summary)
+  - [Further reading](#further-reading)
 
 ## 1. Install fish and the extras
 
@@ -489,3 +524,11 @@ Also change the Konsole profile command back to `/bin/bash`.
 | nvm on PATH | `node`, `npm` and `npx` work in fish |
 | VS Code `settings.json` | Fish and the Nerd Font in the VS Code terminal |
 | `~/.nanorc` | Syntax highlighting and conveniences in nano |
+
+## Further reading
+
+- [fish documentation](https://fishshell.com/docs/current/)
+- [fish tutorial](https://fishshell.com/docs/current/tutorial.html)
+- [Starship: configuration](https://starship.rs/config/)
+- [Nerd Fonts](https://www.nerdfonts.com/)
+- [nvm: Node Version Manager](https://github.com/nvm-sh/nvm)

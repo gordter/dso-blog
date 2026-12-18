@@ -3,6 +3,11 @@ title: Kubernetes with Docker Desktop
 sidebar_label: Kubernetes with Docker Desktop
 sidebar_class_name: sidebar-icon sidebar-icon--kubernetes
 description: What Kubernetes is, what to know before starting, and how to run a local cluster with Docker Desktop.
+tags:
+  - kubernetes
+  - kubectl
+  - docker-desktop
+  - containers
 ---
 
 import Link from '@docusaurus/Link';
@@ -27,6 +32,7 @@ This page assumes Docker Desktop is installed: see [Install Docker Desktop](./01
   - [4. Deploy a first application](#4-deploy-a-first-application)
   - [Upgrade, reset and troubleshooting](#upgrade-reset-and-troubleshooting)
   - [How to keep learning](#how-to-keep-learning)
+  - [Further reading](#further-reading)
 
 ## What to know before starting
 
@@ -138,3 +144,10 @@ kubectl delete deployment hello
 3. **Own projects:** put one of my own apps in a container and deploy it to the local cluster.
 4. **Stay current:** Kubernetes changes fast; the [Kubernetes blog](https://kubernetes.io/blog/) announces new releases.
 5. **Certification (optional):** Certified Kubernetes Administrator (CKA) or Certified Kubernetes Application Developer (CKAD).
+
+## Further reading
+
+- [Docker Docs: Kubernetes in Docker Desktop](https://docs.docker.com/desktop/features/kubernetes/)
+- [Kubernetes Docs: Install kubectl on Linux](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/)
+- [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/)
+- [Kubernetes Basics tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/)

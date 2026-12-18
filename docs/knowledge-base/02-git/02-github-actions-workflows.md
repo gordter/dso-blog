@@ -3,11 +3,38 @@ title: GitHub Actions Workflows
 sidebar_label: GitHub Actions Workflows
 sidebar_class_name: sidebar-icon sidebar-icon--play
 description: What happens in the .github folder of this site, file by file and step by step.
+tags:
+  - git
+  - github
+  - github-actions
+  - ci-cd
+  - security
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="github-actions-workflows" />
 
 # GitHub Actions Workflows
 
 This site is built, checked and published automatically by **GitHub Actions**. All of it is configured in the `.github/` folder of the repository. This note explains what each file does, when it runs, and why.
+
+## Table of contents
+
+- [GitHub Actions Workflows](#github-actions-workflows)
+  - [Table of contents](#table-of-contents)
+  - [The basics](#the-basics)
+  - [How the files work together](#how-the-files-work-together)
+  - [`main.yml`: the entry point](#mainyml-the-entry-point)
+  - [`deploy.yaml`: build and publish](#deployyaml-build-and-publish)
+    - [Triggers](#triggers)
+    - [Job 1: `build`](#job-1-build)
+    - [Job 2: `deploy`](#job-2-deploy)
+  - [`create-pr.yaml`: open the pull request](#create-pryaml-open-the-pull-request)
+  - [`check-open-pr.yaml`: no work outside a pull request](#check-open-pryaml-no-work-outside-a-pull-request)
+  - [`dependabot.yml`: keep dependencies up to date](#dependabotyml-keep-dependencies-up-to-date)
+  - [Security in these workflows](#security-in-these-workflows)
+  - [Further reading](#further-reading)
 
 ## The basics
 

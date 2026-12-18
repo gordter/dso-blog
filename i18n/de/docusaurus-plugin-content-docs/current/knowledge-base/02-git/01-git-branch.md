@@ -3,8 +3,13 @@ sidebar_class_name: sidebar-icon sidebar-icon--branch
 id: git-branch
 title: Branching in Git
 sidebar_label: Branching in Git
+tags:
+  - git
+  - branching
+  - version-control
+  - cli
+description: Die wichtigsten Git-Befehle, um Branches anzulegen, zu wechseln, aufzulisten, umzubenennen, zu löschen, zu aktualisieren und zusammenzuführen.
 ---
-
 
 # Branching in Git
 
@@ -20,7 +25,6 @@ Branching ist eine mächtige Funktion von Git: Du kannst von der Hauptentwicklun
 | `git branch -d <branch-name>`             | Branch löschen (wenn gemergt)                                  |
 | `git branch -D <branch-name>`             | Branch erzwungen löschen (wenn nicht gemergt)                  |
 | `git merge <branch-name>`                 | Angegebenen Branch in den aktuellen Branch mergen              |
-
 
 ## Einen neuen Branch erstellen
 
@@ -47,7 +51,6 @@ git checkout <branch-name>
 
 git switch <branch-name>
 ```
-
 
 ## Branches auflisten
 
@@ -103,8 +106,15 @@ git merge <branch-name>
 
 Dieser Befehl mergt den angegebenen Branch in den aktuellen Branch.
 
-
-
 ## Zusammenfassung
 
 Mit Branches in Git lassen sich flexible und leistungsfähige Workflows umsetzen. Mit den obigen Befehlen kannst du Branches erstellen, verwalten und zusammenführen und so deinen Entwicklungsprozess vereinfachen.
+
+## Weiterführende Links
+
+Die Links führen überwiegend zu englischsprachigen Seiten.
+
+- [Pro Git: Branches in a Nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell)
+- [Pro Git: Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+- [Git-Referenz: git branch](https://git-scm.com/docs/git-branch)
+- [Git-Referenz: git switch](https://git-scm.com/docs/git-switch)

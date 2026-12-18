@@ -2,6 +2,12 @@
 title: Checklist
 sidebar_label: Checklist
 sidebar_class_name: sidebar-icon sidebar-icon--check
+tags:
+  - docusaurus
+  - project
+  - checklist
+  - security
+description: "Die Checkliste der Developer Akademie für das Docusaurus-Blog-Projekt: Pflichtdateien, Konfiguration, Dokumentation, Sicherheitshinweise und Tests."
 ---
 
 ## Repository
@@ -58,7 +64,6 @@ Befolge dazu die folgenden Schritte:
 - [x] Gehe innerhalb der Einstellungen zu den **Pages** Einstellungen:
   - [x] Ändere die existierende Konfiguration unterhalb des Bereichs Build & Deploy so ab, dass die Quelle **GitHub Actions** ist.
 
-
 #### `docs/projects/docusaurus-learning-journal.md`
 
 - [ ] Lege im Ordner **docs/projects** eine Markdown Datei mit dem Namen `docusaurus-learning-journal.md` an.
@@ -98,3 +103,12 @@ Beachte dabei unbedingt, dass alle für das Projekt notwendigen Änderungen auf 
 Bevor Du dein Projekt einreichst, solltest du die folgenden Dinge sicherstellen und getestet haben:
 - [x] Die Anwendung kann lokal und in der CI-Pipeline gebaut werden.
   - [x] In der `package.json` des Projektes wirst du ein Skript finden, welches dir hierbei helfen kann einen Build-Prozess lokal auszulösen.
+
+## Weiterführende Links
+
+Die Links führen überwiegend zu englischsprachigen Seiten.
+
+- [Docusaurus Blog: meine Projektdokumentation](./docusaurus-blog.md)
+- [Starter-Template der Developer Akademie](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template)
+- [GitHub Docs: Ignoring files](https://docs.github.com/en/get-started/git-basics/ignoring-files)
+- [Docusaurus: Deployment](https://docusaurus.io/docs/deployment)
