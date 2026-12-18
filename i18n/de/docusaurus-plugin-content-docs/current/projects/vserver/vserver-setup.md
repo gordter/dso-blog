@@ -3,6 +3,15 @@ title: V-Server-Einrichtung
 sidebar_label: V-Server-Einrichtung
 sidebar_class_name: sidebar-icon sidebar-icon--server
 description: Technische Dokumentation meines ersten V-Servers - Login per SSH-Key, kein Passwort-Login, NGINX mit eigener Startseite und Git mit GitHub verbunden.
+tags:
+  - linux
+  - server
+  - ssh
+  - nginx
+  - ufw
+  - git
+  - project
+  - security
 ---
 
 import Link from '@docusaurus/Link';

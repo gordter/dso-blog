@@ -3,11 +3,38 @@ title: GitHub-Actions-Workflows
 sidebar_label: GitHub-Actions-Workflows
 sidebar_class_name: sidebar-icon sidebar-icon--play
 description: Was im Ordner .github dieser Seite passiert, Datei für Datei und Schritt für Schritt.
+tags:
+  - git
+  - github
+  - github-actions
+  - ci-cd
+  - security
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="github-actions-workflows" />
 
 # GitHub-Actions-Workflows
 
 Diese Seite wird von **GitHub Actions** automatisch gebaut, geprüft und veröffentlicht. Konfiguriert ist das alles im Ordner `.github/` des Repositorys. Diese Notiz erklärt, was jede Datei macht, wann sie läuft und warum.
+
+## Inhaltsverzeichnis
+
+- [GitHub-Actions-Workflows](#github-actions-workflows)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [Die Grundlagen](#die-grundlagen)
+  - [Wie die Dateien zusammenspielen](#wie-die-dateien-zusammenspielen)
+  - [`main.yml`: der Einstiegspunkt](#mainyml-der-einstiegspunkt)
+  - [`deploy.yaml`: bauen und veröffentlichen](#deployyaml-bauen-und-veröffentlichen)
+    - [Trigger](#trigger)
+    - [Job 1: `build`](#job-1-build)
+    - [Job 2: `deploy`](#job-2-deploy)
+  - [`create-pr.yaml`: den Pull Request öffnen](#create-pryaml-den-pull-request-öffnen)
+  - [`check-open-pr.yaml`: keine Arbeit außerhalb eines Pull Requests](#check-open-pryaml-keine-arbeit-außerhalb-eines-pull-requests)
+  - [`dependabot.yml`: Abhängigkeiten aktuell halten](#dependabotyml-abhängigkeiten-aktuell-halten)
+  - [Sicherheit in diesen Workflows](#sicherheit-in-diesen-workflows)
+  - [Weiterführende Links](#weiterführende-links)
 
 ## Die Grundlagen
 

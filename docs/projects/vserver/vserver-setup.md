@@ -3,6 +3,15 @@ title: V-Server Setup
 sidebar_label: V-Server Setup
 sidebar_class_name: sidebar-icon sidebar-icon--server
 description: Technical documentation of my first V-Server - SSH key login, no password login, NGINX with my own start page, and Git connected to GitHub.
+tags:
+  - linux
+  - server
+  - ssh
+  - nginx
+  - ufw
+  - git
+  - project
+  - security
 ---
 
 import Link from '@docusaurus/Link';
@@ -50,7 +59,7 @@ This page contains no secrets: no passwords and no key contents. In commands, re
     - [Lessons learned](#lessons-learned)
     - [Security notes](#security-notes)
   - [AI assistance](#ai-assistance)
-  - [Further references](#further-references)
+  - [Further reading](#further-reading)
 
 ## Overview
 
@@ -431,8 +440,7 @@ I involved Claude, an AI assistant by Anthropic, in writing this documentation a
 
 :::
 
-## Further references
-
+## Further reading
 - [OpenSSH: `sshd_config` manual](https://man.openbsd.org/sshd_config)
 - [NGINX: Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)
 - [Git: First-Time Git Setup](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup)

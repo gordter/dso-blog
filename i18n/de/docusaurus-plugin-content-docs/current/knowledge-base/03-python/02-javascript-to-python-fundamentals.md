@@ -10,7 +10,7 @@ tags:
   - python
   - javascript
   - migration
-  - grundlagen
+  - fundamentals
 ---
 
 import Tabs from '@theme/Tabs';
@@ -34,6 +34,8 @@ Die Beispiele beziehen sich auf **Python 3.10+** und modernes JavaScript (ES2022
 JavaScript bemüht sich, unpassende Typen irgendwie zusammenarbeiten zu lassen. Python ist ebenfalls **dynamisch typisiert**, aber **stark typisiert**: Statt zu raten, was Sie gemeint haben, löst es einen Fehler aus.
 
 :::
+
+---
 
 ## Inhaltsverzeichnis
 
@@ -90,7 +92,7 @@ JavaScript bemüht sich, unpassende Typen irgendwie zusammenarbeiten zu lassen. 
   - [Funktionen](#funktionen)
     - [Funktionen definieren](#funktionen-definieren)
     - [Parameter und Standardwerte](#parameter-und-standardwerte)
-    - [\*args und \*\*kwargs](#args-und-kwargs)
+    - [*args und **kwargs](#args-und-kwargs)
     - [Gültigkeitsbereiche und Closures](#gültigkeitsbereiche-und-closures)
     - [exec und eval](#exec-und-eval)
   - [Module](#module)
@@ -112,8 +114,7 @@ JavaScript bemüht sich, unpassende Typen irgendwie zusammenarbeiten zu lassen. 
     - [Kontextmanager: `with`](#kontextmanager-with)
     - [„Easier to ask forgiveness than permission“](#easier-to-ask-forgiveness-than-permission)
   - [Spickzettel](#spickzettel)
-
----
+  - [Weiterführende Links](#weiterführende-links)
 
 ## Die wichtigsten Unterschiede auf einen Blick
 
@@ -2074,10 +2075,10 @@ Ausnahmen gehören in Python zum normalen Kontrollfluss: Selbst der Iterator hin
 | Abfangen | `catch (e) {}` | `except ValueError as e:` |
 | Werfen | `throw new Error("x")` | `raise ValueError("x")` |
 
-:::tip[Weiterführende Links (englisch)]
+## Weiterführende Links
+
+Die Links führen überwiegend zu englischsprachigen Seiten.
 
 - [Built-in Types](https://docs.python.org/3/library/stdtypes.html) in der offiziellen Python-Dokumentation
 - [PEP 8: Style Guide for Python Code](https://peps.python.org/pep-0008/)
 - [Format Specification Mini-Language](https://docs.python.org/3/library/string.html#formatspec)
-
-:::

@@ -3,6 +3,12 @@ title: Install Docker Desktop on Parrot OS 7
 sidebar_label: Install Docker Desktop
 sidebar_class_name: sidebar-icon sidebar-icon--docker-desktop
 description: Installing Docker Desktop on Parrot OS 7 (Debian 13), from the KVM check to the first container.
+tags:
+  - docker
+  - docker-desktop
+  - containers
+  - parrot-os
+  - linux
 ---
 
 import Link from '@docusaurus/Link';
@@ -33,6 +39,7 @@ Parrot OS 7 "Echo" is based on Debian 13 "Trixie" and uses KDE Plasma by default
   - [7. Check the installation](#7-check-the-installation)
   - [Docker Desktop and Docker Engine side by side](#docker-desktop-and-docker-engine-side-by-side)
   - [Update and uninstall](#update-and-uninstall)
+  - [Further reading](#further-reading)
 
 ## Requirements
 
@@ -204,3 +211,11 @@ sudo apt purge docker-desktop
 Then remove the `credsStore` and `currentContext` entries from `~/.docker/config.json`, so they don't get in the way of a later Docker setup.
 
 Next: [Kubernetes with Docker Desktop](./02-kubernetes-with-docker-desktop.md)
+
+## Further reading
+
+- [Docker Docs: Install Docker Desktop on Linux](https://docs.docker.com/desktop/setup/install/linux/)
+- [Docker Docs: Install Docker Desktop on Debian](https://docs.docker.com/desktop/setup/install/linux/debian/)
+- [Docker Desktop release notes](https://docs.docker.com/desktop/release-notes/)
+- [Docker Docs: Get started](https://docs.docker.com/get-started/)
+- [pass: the standard Unix password manager](https://www.passwordstore.org/)

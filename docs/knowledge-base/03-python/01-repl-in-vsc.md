@@ -1,6 +1,18 @@
 ---
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
+sidebar_label: "Python + REPL in VSC"
+tags:
+  - python
+  - vscode
+  - vscodium
+  - repl
+  - ide
+description: Python syntax checking, IntelliSense and interactive code execution with Shift+Enter in VSCodium, using BasedPyright, IPython and Nifty Python REPL.
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="python--repl-in-vsc" />
 
 # Python + REPL in VSC
 
@@ -16,6 +28,22 @@ This guide covers two separate components:
 **REPL** = **R**ead–**E**val–**P**rint **L**oop: an interactive prompt that reads your code, evaluates it, prints the result, and waits for more.
 
 :::
+
+## Table of contents
+
+- [Python + REPL in VSC](#python--repl-in-vsc)
+  - [Table of contents](#table-of-contents)
+  - [Setup](#setup)
+    - [1. Install the extensions](#1-install-the-extensions)
+    - [2. Configure BasedPyright](#2-configure-basedpyright)
+    - [3. Install IPython](#3-install-ipython)
+    - [4. Configure the Python REPL](#4-configure-the-python-repl)
+    - [5. Check Shift+Enter](#5-check-shiftenter)
+    - [6. Test](#6-test)
+  - [Usage](#usage)
+  - [Troubleshooting](#troubleshooting)
+  - [Important: VSCodium vs. VS Code](#important-vscodium-vs-vs-code)
+  - [Further reading](#further-reading)
 
 ## Setup
 
@@ -183,3 +211,11 @@ In particular:
 - The Native Python REPL belongs to the Microsoft Python extension, not Pylance or BasedPyright.
 
 Keep language-server functionality and interactive execution as separate components when configuring your Python environment.
+
+## Further reading
+
+- [BasedPyright on GitHub](https://github.com/DetachHead/basedpyright)
+- [IPython documentation](https://ipython.readthedocs.io/en/stable/)
+- [Python in VS Code](https://code.visualstudio.com/docs/languages/python)
+- [VSCodium](https://vscodium.com/)
+- [Open VSX Registry (extensions for VSCodium)](https://open-vsx.org/)

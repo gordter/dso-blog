@@ -2,6 +2,14 @@
 title: Docusaurus Blog
 sidebar_label: Docusaurus Blog
 sidebar_class_name: sidebar-icon sidebar-icon--dino
+tags:
+  - docusaurus
+  - project
+  - react
+  - i18n
+  - github-actions
+  - ci-cd
+description: Wie ich das Starter-Template der Developer Akademie in diesen Docusaurus-3-Blog mit Wissensdatenbank umgebaut habe, mit eigenem Look, deutscher Übersetzung und CI/CD.
 ---
 
 import Link from '@docusaurus/Link';
@@ -14,6 +22,16 @@ Diese Seite ist mein DevSecOps-Lerntagebuch: ein Docusaurus-3-Projekt auf Basis 
 Starter-Vorlage der Developer Akademie, ausgebaut zu einem persönlichen Blog und einer
 Wissensdatenbank mit eigenem „Cyber-Security“-Look, einer Kurs-Roadmap auf der Startseite
 und einer deutschen Übersetzung.
+
+import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
+
+<GithubLinkAdmonition 
+    link="https://github.com/gordter/dso-blog"
+    title="GitHub-Tipp" 
+    type="tip"
+>
+Schau dir dieses Repository an, um den Code und die Umsetzung zu sehen.
+</GithubLinkAdmonition>
 
 ## Inhaltsverzeichnis
 
@@ -37,16 +55,6 @@ und einer deutschen Übersetzung.
     - [Video](#video)
   - [Hinweis zum KI-Einsatz](#hinweis-zum-ki-einsatz)
   - [Weiterführende Links](#weiterführende-links)
-
-import GithubLinkAdmonition from '@site/src/components/GithubLinkAdmonition';
-
-<GithubLinkAdmonition 
-    link="https://github.com/gordter/dso-blog"
-    title="GitHub-Tipp" 
-    type="tip"
->
-Schau dir dieses Repository an, um den Code und die Umsetzung zu sehen.
-</GithubLinkAdmonition>
 
 ## Schnellstart
 

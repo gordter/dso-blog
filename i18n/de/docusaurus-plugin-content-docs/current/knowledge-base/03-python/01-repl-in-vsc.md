@@ -1,6 +1,18 @@
 ---
 sidebar_class_name: sidebar-icon sidebar-icon--vscode
+sidebar_label: "Python + REPL in VSC"
+tags:
+  - python
+  - vscode
+  - vscodium
+  - repl
+  - ide
+description: Python-Syntaxprüfung, IntelliSense und interaktive Code-Ausführung mit Shift+Enter in VSCodium, mit BasedPyright, IPython und Nifty Python REPL.
 ---
+
+import Link from '@docusaurus/Link';
+
+<Link id="python--repl-in-vsc" />
 
 # Python + REPL in VSC
 
@@ -16,6 +28,22 @@ Diese Anleitung behandelt zwei getrennte Komponenten:
 **REPL** = **R**ead–**E**val–**P**rint **L**oop (Lesen–Auswerten–Ausgeben-Schleife): eine interaktive Eingabe, die deinen Code liest, ausführt, das Ergebnis ausgibt und auf die nächste Eingabe wartet.
 
 :::
+
+## Inhaltsverzeichnis
+
+- [Python + REPL in VSC](#python--repl-in-vsc)
+  - [Inhaltsverzeichnis](#inhaltsverzeichnis)
+  - [Einrichtung](#einrichtung)
+    - [1. Erweiterungen installieren](#1-erweiterungen-installieren)
+    - [2. BasedPyright konfigurieren](#2-basedpyright-konfigurieren)
+    - [3. IPython installieren](#3-ipython-installieren)
+    - [4. Python-REPL konfigurieren](#4-python-repl-konfigurieren)
+    - [5. Shift+Enter prüfen](#5-shiftenter-prüfen)
+    - [6. Testen](#6-testen)
+  - [Verwendung](#verwendung)
+  - [Fehlerbehebung](#fehlerbehebung)
+  - [Wichtig: VSCodium vs. VS Code](#wichtig-vscodium-vs-vs-code)
+  - [Weiterführende Links](#weiterführende-links)
 
 ## Einrichtung
 
@@ -183,3 +211,13 @@ Insbesondere:
 - Die Native Python REPL gehört zur Microsoft-Python-Erweiterung, nicht zu Pylance oder BasedPyright.
 
 Halte Language-Server-Funktionen und interaktive Ausführung bei der Einrichtung deiner Python-Umgebung als getrennte Komponenten.
+
+## Weiterführende Links
+
+Die Links führen überwiegend zu englischsprachigen Seiten.
+
+- [BasedPyright auf GitHub](https://github.com/DetachHead/basedpyright)
+- [IPython-Dokumentation](https://ipython.readthedocs.io/en/stable/)
+- [Python in VS Code](https://code.visualstudio.com/docs/languages/python)
+- [VSCodium](https://vscodium.com/)
+- [Open VSX Registry (Erweiterungen für VSCodium)](https://open-vsx.org/)

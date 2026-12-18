@@ -34,10 +34,12 @@ JavaScript tries hard to make mismatched types work together. Python is also **d
 
 :::
 
-## TOC
+---
+
+## Table of contents
 
 - [JavaScript → Python: The Fundamentals](#javascript--python-the-fundamentals)
-  - [TOC](#toc)
+  - [Table of contents](#table-of-contents)
   - [The key differences at a glance](#the-key-differences-at-a-glance)
   - [Variables](#variables)
     - [No declaration keyword](#no-declaration-keyword)
@@ -89,7 +91,7 @@ JavaScript tries hard to make mismatched types work together. Python is also **d
   - [Functions](#functions)
     - [Defining functions](#defining-functions)
     - [Parameters and default values](#parameters-and-default-values)
-    - [\*args and \*\*kwargs](#args-and-kwargs)
+    - [*args and **kwargs](#args-and-kwargs)
     - [Scoping and closures](#scoping-and-closures)
     - [exec and eval](#exec-and-eval)
   - [Modules](#modules)
@@ -111,8 +113,7 @@ JavaScript tries hard to make mismatched types work together. Python is also **d
     - [Context managers: `with`](#context-managers-with)
     - ["Easier to ask forgiveness than permission"](#easier-to-ask-forgiveness-than-permission)
   - [Cheat sheet](#cheat-sheet)
-
----
+  - [Further reading](#further-reading)
 
 ## The key differences at a glance
 
@@ -2067,10 +2068,8 @@ Exceptions are part of normal control flow in Python: even the iterator behind a
 | Catch | `catch (e) {}` | `except ValueError as e:` |
 | Throw | `throw new Error("x")` | `raise ValueError("x")` |
 
-:::tip[Further reading]
+## Further reading
 
 - [Built-in types](https://docs.python.org/3/library/stdtypes.html) in the official Python documentation
 - [PEP 8: Style Guide for Python Code](https://peps.python.org/pep-0008/)
 - [Format specification mini-language](https://docs.python.org/3/library/string.html#formatspec)
-
-:::

@@ -2,6 +2,12 @@
 title: Checklist
 sidebar_label: Checklist
 sidebar_class_name: sidebar-icon sidebar-icon--check
+tags:
+  - docusaurus
+  - project
+  - checklist
+  - security
+description: "The Developer Akademie checklist for the Docusaurus blog project: required files, configuration, documentation, security notes and testing."
 ---
 
 ## Repository
@@ -97,3 +103,10 @@ Before you submit your project, you should have made sure of and tested the foll
 
 - [x] The application can be built locally and in the CI pipeline.
   - [x] In the project's `package.json` you will find a script that can help you trigger a build locally.
+
+## Further reading
+
+- [Docusaurus Blog: my project documentation](./docusaurus-blog.md)
+- [Developer Akademie starter template](https://github.com/Developer-Akademie-DevSecOpsKurs/dev-blog-template)
+- [GitHub Docs: Ignoring files](https://docs.github.com/en/get-started/git-basics/ignoring-files)
+- [Docusaurus: Deployment](https://docusaurus.io/docs/deployment)
