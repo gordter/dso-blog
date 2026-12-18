@@ -235,10 +235,10 @@ function Feature({label, title, Svg, status, to, description}: FeatureItem) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Slider for the documentation cards                                 */
-/*  Desktop: 3 columns × 2 rows = 6 cards visible, scroll by column.   */
-/*  Cards fill column by column, so the last cards scroll in last.     */
-/*  Tablet: 2 × 2. Phone: one card, swipe.                             */
+/*  Sliders for the documentation cards                                */
+/*  Notes: 3 columns × 2 rows, Projects: 3 columns × 1 row.            */
+/*  Cards fill column by column; scroll by column.                     */
+/*  Tablet: 2 columns. Phone: one card, swipe.                         */
 /* ------------------------------------------------------------------ */
 
 // planned cards go to the end (sort is stable: the rest keeps its order)
@@ -322,30 +322,30 @@ export default function HomepageFeatures(): ReactNode {
   return (
     <section className={styles.features}>
       <div className="container">
-        {/* ---- Notes | Projects, side by side ---- */}
-        <div className={styles.docsGrid}>
-          <div className={styles.docsNotes}>
-            <div className={styles.groupHead}>
-              <Heading as="h2">
-                <Translate id="notes.heading">Notes</Translate>
-              </Heading>
-              <p>
-                <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
-              </p>
-            </div>
-            <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+        {/* ---- Notes: own slider, two rows ---- */}
+        <div className={styles.docsGroup}>
+          <div className={styles.groupHead}>
+            <Heading as="h2">
+              <Translate id="notes.heading">Notes</Translate>
+            </Heading>
+            <p>
+              <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
+            </p>
           </div>
-          <div className={styles.docsProjects}>
-            <div className={styles.groupHead}>
-              <Heading as="h2">
-                <Translate id="projects.heading">Projects</Translate>
-              </Heading>
-              <p>
-                <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
-              </p>
-            </div>
-            <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
+          <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+        </div>
+
+        {/* ---- Projects: own slider, one row ---- */}
+        <div className={styles.docsGroup}>
+          <div className={styles.groupHead}>
+            <Heading as="h2">
+              <Translate id="projects.heading">Projects</Translate>
+            </Heading>
+            <p>
+              <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
+            </p>
           </div>
+          <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
         </div>
 
         {/* ---- Course schedule ---- */}

@@ -42,7 +42,7 @@ Geschrieben für **Flask 3.1** und **Jinja2 3.1**, die aktuellen Versionen. Flas
     - [Jinja2-Syntax](#jinja2-syntax)
     - [Formulare](#formulare)
     - [Sessions und Flash-Nachrichten](#sessions-und-flash-nachrichten)
-    - [Konfiguration und Geheimnisse](#konfiguration-und-geheimnisse)
+    - [Konfiguration und sensible Daten](#konfiguration-und-sensible-daten)
     - [Application Factory und Blueprints](#application-factory-und-blueprints)
     - [Datenbank mit Flask-SQLAlchemy](#datenbank-mit-flask-sqlalchemy)
     - [Fehler-Handler](#fehler-handler)
@@ -111,8 +111,8 @@ Für kleine Apps reicht eine einzelne `app.py`. Für alles Größere nutzt du ei
 
 ```text
 myapp/
-├── .env                    # Geheimnisse, nie committen
-├── .flaskenv               # FLASK_APP, FLASK_DEBUG (keine Geheimnisse)
+├── .env                    # sensible Daten, nie committen
+├── .flaskenv               # FLASK_APP, FLASK_DEBUG (keine sensiblen Daten)
 ├── requirements.txt
 ├── instance/               # lokale Dateien wie die SQLite-Datenbank, nicht committen
 ├── tests/
@@ -337,11 +337,11 @@ In der View: `form = ContactForm()`, dann `if form.validate_on_submit(): …`. N
 
 ### Sessions und Flash-Nachrichten
 
-- `session` speichert kleine Werte für einen Benutzer zwischen Requests, zum Beispiel `session["user_id"] = 1`. Sie ist ein signiertes Cookie: Der Benutzer kann es lesen, aber nicht verändern. Nie Geheimnisse darin speichern.
+- `session` speichert kleine Werte für einen Benutzer zwischen Requests, zum Beispiel `session["user_id"] = 1`. Sie ist ein signiertes Cookie: Der Benutzer kann es lesen, aber nicht verändern. Nie sensible Daten darin speichern.
 - `flash("Gespeichert!")` speichert eine Nachricht für den nächsten Request; das Template zeigt sie mit `get_flashed_messages()`.
 - Beides braucht einen `SECRET_KEY`.
 
-### Konfiguration und Geheimnisse
+### Konfiguration und sensible Daten
 
 Speichere keine Passwörter, Tokens oder den `SECRET_KEY` in deinem Code oder im Git. Lies sie aus Environment-Variablen, zum Beispiel aus einer `.env`-Datei, die in der `.gitignore` steht.
 

@@ -27,7 +27,7 @@ Diese Seite ist ein Gerüst. Ich fülle die Abschnitte nach und nach, während i
 
 :::note[Platzhalter]
 
-Diese Seite enthält keine Geheimnisse: keine Passwörter, keine Superuser-Zugangsdaten und keine Inhalte aus `.env`. In Befehlen ersetzen:
+Diese Seite enthält keine sensiblen Daten: keine Passwörter, keine Superuser-Zugangsdaten und keine Inhalte aus `.env`. In Befehlen ersetzen:
 
 - `<repository-url>`: die URL meines Projekt-Repositorys
 - `<server-ip>`: die öffentliche IP-Adresse der VM

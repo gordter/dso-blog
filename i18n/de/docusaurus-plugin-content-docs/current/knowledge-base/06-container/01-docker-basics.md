@@ -239,7 +239,7 @@ Weitere gängige Optionen:
 
 ### Sicherheit
 
-- **Keine Geheimnisse im Image.** Werte aus `ENV` oder `ARG` und mit `COPY` kopierte Dateien bleiben im Image und in seiner Historie (`docker history`) lesbar, selbst wenn ein späterer Schritt sie löscht. Übergib Geheimnisse zur Laufzeit (`-e`, `--env-file`) oder, wenn der Build sie braucht, als Build-Secrets (`RUN --mount=type=secret`).
+- **Keine sensiblen Daten im Image.** Werte aus `ENV` oder `ARG` und mit `COPY` kopierte Dateien bleiben im Image und in seiner Historie (`docker history`) lesbar, selbst wenn ein späterer Schritt sie löscht. Übergib sensible Daten zur Laufzeit (`-e`, `--env-file`) oder, wenn der Build sie braucht, als Build-Secrets (`RUN --mount=type=secret`).
 - **`.env`, Schlüssel und Zertifikate** per `.dockerignore` ausschließen, damit `COPY . .` sie nicht erfasst.
 - **Nicht als root laufen:** einen Benutzer anlegen und mit `USER` zu ihm wechseln.
 - **Kleine, vertrauenswürdige Basis-Images:** offizielle Images, `-slim`- oder `-alpine`-Varianten, auf eine Version festgelegt (`python:3.13-alpine`, nicht `python:latest`).

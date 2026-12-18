@@ -339,22 +339,14 @@ img.featureSvg {
   }
 }
 
-/* ---------- Notes | Projects ---------- */
-/* Three equal columns: Notes take two, Projects one, so all cards are the same width */
-.docsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 1.5rem;
-  row-gap: 3rem;
-}
-
-.docsNotes {
-  grid-column: span 2;
+/* ---------- Notes, Projects ---------- */
+/* Two blocks below each other, each with its own full-width slider */
+.docsGroup {
   min-width: 0;
 }
 
-.docsProjects {
-  min-width: 0;
+.docsGroup + .docsGroup {
+  margin-top: 3rem;
 }
 
 .groupHead {
@@ -375,20 +367,23 @@ img.featureSvg {
 /* Cards fill column by column; --slider-cols × --slider-rows cards are visible */
 .slider {
   --slider-gap: 1.5rem;
-  --slider-cols: 2;
-  --slider-rows: 2;
+  --slider-cols: 3;
+  --slider-rows: 1;
   /* space around the cards for the hover glow (0 0 24px 2px + 4px lift).
      Never larger than the gap, or the next hidden card would peek in. */
   --shadow-room: var(--slider-gap);
   position: relative;
 }
 
+/* Notes: 3 × 2 cards, Projects: 3 × 1 card */
 .sliderNotes {
-  --slider-cols: 2;
+  --slider-cols: 3;
+  --slider-rows: 2;
 }
 
 .sliderProjects {
-  --slider-cols: 1;
+  --slider-cols: 3;
+  --slider-rows: 1;
 }
 
 .sliderTrack {
@@ -459,19 +454,11 @@ img.featureSvg {
   cursor: default;
 }
 
-/* Tablet: Notes and Projects stacked, 2 cards side by side, arrows centred */
+/* Tablet: 2 cards side by side (Notes still 2 rows), arrows centred */
 @media screen and (max-width: 996px) {
-  .docsGrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .docsNotes {
-    grid-column: auto;
-  }
-
+  .sliderNotes,
   .sliderProjects {
     --slider-cols: 2;
-    --slider-rows: 1;
   }
 
   .sliderNav {

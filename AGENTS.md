@@ -219,6 +219,7 @@ How to link:
 - Each English doc has a German copy at the **same path and file name**, including the number prefix: `docs/X` → `i18n/de/docusaurus-plugin-content-docs/current/X`.
 - Same front matter keys and values for `id`, `sidebar_class_name`, `sidebar_position` and `tags`; translate `title`, `sidebar_label` and `description`.
 - Translate text and code comments; keep code, commands, file names and anchors in code unchanged.
+- Terminology: translate "secrets" (passwords, keys, tokens) as **„sensible Daten“**, never „Geheimnisse“ („Keine sensiblen Daten im Image“).
 - Category labels and generated-index titles go into `i18n/de/docusaurus-plugin-content-docs/current.json` (`sidebar.tutorialSidebar.category.<label>`).
 - UI strings in components use `translate({id, message})`; add the German text to `i18n/de/code.json`.
 - Change both languages in the same commit.
