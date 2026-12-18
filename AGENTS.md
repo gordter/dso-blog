@@ -79,6 +79,7 @@ Prefixes: `add:`, `fix:`, `remove:`, `docs:`, `refactor:`. Agents add their usua
 
 - When you **rename, move or delete** a page, do the same in `i18n/de/…`. Leftover files cause duplicate routes, and a German file with a different name is silently ignored.
 - Do not change an existing page's `id`, file name or `slug` unless asked: it changes the URL.
+- Never give a page the same name as its folder (`baby-tools-world/baby-tools-world.md`), and don't name it `index.md` or `README.md` unless it is meant as the category page: Docusaurus turns such a file into the category's index page, and its URL loses the file name. Use a distinct name such as `vserver/vserver-setup.md`.
 
 ## Docs: front matter
 

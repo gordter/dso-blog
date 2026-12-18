@@ -155,6 +155,12 @@
   "notes.docusaurus.description": {
     "message": "Diese Seite: die Docusaurus-Vorlage, ausgebaut zu meinem Lerntagebuch, mit eigenem Design, Kurs-Roadmap und deutscher Übersetzung."
   },
+  "notes.babyToolsWorld.title": {
+    "message": "Projekt: Baby Tools World"
+  },
+  "notes.babyToolsWorld.description": {
+    "message": "Ein Django-Webshop für Babyprodukte aus dem Kurs der Developer Akademie: neue Features, clean Code und der Betrieb der App in einem Container."
+  },
   "notes.slider.previous": {
     "message": "Vorherige Karten"
   },

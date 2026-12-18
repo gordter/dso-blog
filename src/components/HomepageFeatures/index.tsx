@@ -37,6 +37,7 @@ const Icons = {
   python: imgIcon('/img/docs/python.svg'),
   docusaurus: imgIcon('/img/docs/docusaurus.svg'),
   security: imgIcon('/img/docs/security.svg'),
+  baby: imgIcon('/img/docs/baby.svg'),
 } satisfies Record<string, Icon>;
 
 type CourseModule = {
@@ -117,7 +118,7 @@ const getFeatureList = (): FeatureItem[] => [
     label: 'notes/containers',
     title: translate({id: 'notes.containers.title', message: 'Containers & Docker'}),
     Svg: Icons.docker,
-    status: 'planned',
+    status: 'in progress',
     to: '/docs/category/container',
     description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
   },
@@ -136,6 +137,14 @@ const getFeatureList = (): FeatureItem[] => [
     status: 'done',
     to: '/docs/projects/vserver/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
+  },
+    {
+    label: 'project/baby-tools-world',
+    title: translate({id: 'notes.babyToolsWorld.title', message: 'Project: Baby Tools World'}),
+    Svg: Icons.baby,
+    status: 'in progress',
+    to: '/docs/projects/baby-tools-world/baby-tools-world-project',
+    description: translate({id: 'notes.babyToolsWorld.description', message: 'A Django web shop for baby products from the Developer Akademie course: new features, clean code and running the app in a container.'}),
   },
 ];
 
