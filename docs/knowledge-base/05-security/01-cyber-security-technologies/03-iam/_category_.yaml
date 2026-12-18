@@ -1,0 +1,8 @@
+label: "Identity (IAM)"
+position: 3
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Identity & Access Management (IAM)"
+  slug: /knowledge-base/security/cyber-security-technologies/iam

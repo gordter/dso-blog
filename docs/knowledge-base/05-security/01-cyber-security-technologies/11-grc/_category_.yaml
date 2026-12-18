@@ -1,0 +1,8 @@
+label: "GRC"
+position: 11
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Governance, Risk & Compliance"
+  slug: /knowledge-base/security/cyber-security-technologies/grc

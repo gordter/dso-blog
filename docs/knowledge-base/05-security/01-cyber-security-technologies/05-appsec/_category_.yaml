@@ -1,0 +1,8 @@
+label: "AppSec"
+position: 5
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Application Security"
+  slug: /knowledge-base/security/cyber-security-technologies/appsec

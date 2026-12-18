@@ -1,0 +1,8 @@
+label: "Network & ZTNA"
+position: 1
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Network Security & Zero Trust Access"
+  slug: /knowledge-base/security/cyber-security-technologies/network

@@ -43,6 +43,10 @@
 .title {
   font-size: 1.1rem;
   line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s ease;
   margin: 0 0 0.75rem;
   padding-bottom: 0.65rem;
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
@@ -88,4 +92,79 @@
   .card:hover {
     transform: none;
   }
+}
+
+/* Whole card as a link to the card's category page */
+.cardLink,
+.cardLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:hover .title {
+  color: var(--ifm-color-primary);
+}
+
+/* ---------- Status icons: [x] done, [~] in progress, [ ] planned ---------- */
+.body li.item::before {
+  content: none;
+}
+
+.statusIcon {
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: currentColor;
+  -webkit-mask: var(--status-icon) center / contain no-repeat;
+  mask: var(--status-icon) center / contain no-repeat;
+}
+
+/* GFM adds this class to task lists; the checkbox itself is replaced */
+.body li.item input[type='checkbox'] {
+  display: none;
+}
+
+.statusDone .statusIcon {
+  color: #22c55e;
+  --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");
+}
+
+.statusProgress .statusIcon {
+  color: var(--ifm-color-primary);
+  --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='3'/%3E%3Cpath d='M12 5.5a6.5 6.5 0 0 1 0 13z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+.statusPlanned .statusIcon {
+  color: var(--ifm-color-emphasis-500);
+  --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='3' stroke-dasharray='3.2 3'/%3E%3C/svg%3E");
+}
+
+/* planned topics are greyed out, like planned modules on the homepage */
+.body li.statusPlanned {
+  color: var(--ifm-color-content-secondary);
+}
+
+/* Legend above the grid (a div, not a list, so no Markdown list spacing applies) */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.legendItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 1.2rem;
+}
+
+.legendItem .statusIcon {
+  top: 50%;
+  transform: translateY(-50%);
 }

@@ -1,0 +1,8 @@
+label: "Supply Chain"
+position: 6
+collapsed: true
+className: sidebar-icon sidebar-icon--layers
+link:
+  type: generated-index
+  title: "Software Supply Chain & DevSecOps"
+  slug: /knowledge-base/security/cyber-security-technologies/supply-chain

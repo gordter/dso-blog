@@ -50,3 +50,37 @@
   mask: var(--sidebar-icon) center / contain no-repeat;
   opacity: 0.85;
 }
+
+/* Deep levels (e.g. Cyber Security Technologies → card → page):
+   smaller font, one line, long labels end in "…".
+   The link stays a flex row (icon + label); Docusaurus wraps the label in a <span>. */
+.theme-doc-sidebar-item-category-level-4 > .menu__list-item-collapsible > .menu__link,
+.theme-doc-sidebar-item-link-level-5 > .menu__link {
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.theme-doc-sidebar-item-category-level-4 > .menu__list-item-collapsible > .menu__link {
+  flex: 1;
+}
+
+.theme-doc-sidebar-item-category-level-4 > .menu__list-item-collapsible > .menu__link > span,
+.theme-doc-sidebar-item-link-level-5 > .menu__link > span {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-doc-sidebar-item-category-level-4.sidebar-icon > .menu__list-item-collapsible > .menu__link::before,
+.theme-doc-sidebar-item-link-level-5.sidebar-icon > .menu__link::before {
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.theme-doc-sidebar-item-link-level-5.sidebar-icon > .menu__link::before {
+  opacity: 0.6;
+}
