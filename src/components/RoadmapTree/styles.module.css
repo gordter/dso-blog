@@ -1,5 +1,8 @@
 /* Categories flow in columns; each item is a pill, connected to its parent by a line.
-   The lines are tall pseudo-elements, cut to length by the list's overflow. */
+   Every item draws its own lines (::before vertical, ::after elbow into its pill).
+   Nothing is cut off by overflow: clipping at a column's fractional pixel edge
+   ate the 1px lines. Lines may overlap; they are opaque, so overlaps look the same.
+   Pills sit above all lines (z-index), so a line can run up under its parent pill. */
 .tree {
   --tree-line: var(--cyber-line);
   /* pills sit on a solid surface, lighter than the page */
@@ -19,7 +22,8 @@
 }
 
 :global(html[data-theme='dark']) .tree {
-  --tree-line: rgba(0, 212, 213, 0.35);
+  /* opaque (accent at 35% over the page), so overlapping lines look the same */
+  --tree-line: color-mix(in srgb, #00d4d5 35%, var(--cyber-bg));
   --tree-pill-surface: var(--cyber-bg);
   --tree-pill-bg: rgba(0, 212, 213, 0.05);
   --tree-done: #22c55e;
@@ -32,10 +36,13 @@
 .tree ul {
   margin: 0;
   padding: 0;
-  overflow: hidden;
 }
 
 .tree li {
+  /* vertical middle of the pill: padding top + half the pill height
+     (0.88rem × 1.35 line + 0.5rem padding + 2px border) */
+  --pill-mid: calc(0.45rem + (0.88rem * 1.35 + 0.5rem + 2px) / 2);
+  --elbow: 7px;
   position: relative;
   list-style: none;
   margin: 0;
@@ -55,18 +62,41 @@
   line-height: 1.35;
 }
 
-/* connector: vertical line up to the parent + rounded corner into the pill */
-.tree li:not(.category) > span::before {
+/* Infima's `.markdown li + li` adds a top margin between list items, which
+   would leave gaps in the lines; `ul.tree` outranks it */
+ul.tree li + li {
+  margin-top: 0;
+}
+
+/* vertical line: from under the parent pill (or the previous sibling's line)
+   down to the next sibling */
+.tree li:not(.category)::before {
   content: '';
   position: absolute;
-  z-index: -1;
-  left: calc(-1.1rem - 1px);
-  bottom: 50%;
-  width: 1rem;
-  height: 30rem;
+  top: -1.1rem;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--tree-line);
+}
+
+/* the last item's line stops where its elbow starts */
+.tree li:not(.category):last-child::before {
+  bottom: auto;
+  height: calc(1.1rem + var(--pill-mid) - var(--elbow) + 1px);
+}
+
+/* elbow: rounded corner into the pill */
+.tree li:not(.category)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--pill-mid) - var(--elbow));
+  left: 0;
+  width: 1.1rem;
+  height: calc(var(--elbow) + 1px);
   border-left: 1px solid var(--tree-line);
   border-bottom: 1px solid var(--tree-line);
-  border-radius: 0 0 0 6px;
+  border-bottom-left-radius: var(--elbow);
 }
 
 /* space between the category pill and its first entries;
