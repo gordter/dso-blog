@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0a0;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: #000;
+      }
+
+      .cls-3 {
+        fill: #afec85;
+      }
+
+      .cls-4 {
+        fill: #296d0c;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" width="1080" height="1080"/>
+  <rect class="cls-4" x="208.5" y="217.5" width="221" height="18"/>
+  <rect class="cls-3" x="208.5" y="436.5" width="221" height="18"/>
+  <rect class="cls-2" x="208.5" y="235.5" width="221" height="201"/>
+  <rect class="cls-4" x="429.5" y="436" width="221" height="18"/>
+  <rect class="cls-3" x="429.5" y="760" width="221" height="18"/>
+  <rect class="cls-3" x="319" y="864" width="110.5" height="18"/>
+  <rect class="cls-4" x="319" y="541" width="110.5" height="18"/>
+  <polygon class="cls-2" points="761 559 761 864 650.5 864 650.5 760 429.5 760 429.5 864 319 864 319 559 429.5 559 429.5 454 650.5 454 650.5 559 761 559"/>
+  <rect class="cls-3" x="650.5" y="864" width="110.5" height="18"/>
+  <rect class="cls-4" x="650.5" y="541" width="110.5" height="18"/>
+  <rect class="cls-4" x="650.5" y="218" width="221" height="18"/>
+  <rect class="cls-3" x="650.5" y="437" width="221" height="18"/>
+  <rect class="cls-2" x="650.5" y="236" width="221" height="201"/>
+</svg>

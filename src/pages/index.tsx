@@ -27,13 +27,13 @@ function HomepageHeader() {
           <span className={styles.prompt} aria-hidden="true">
             <span className={styles.promptUser}>gorden</span>
             <span className={styles.promptSep}>@</span>
-            <span className={styles.promptDomain}>da</span>
+            <span className={styles.promptDomain}>dso</span>
             <span className={styles.promptSep}>:</span>
             <span className={styles.promptPath}>~</span>
             <span className={styles.promptSep}>$</span>
           </span>{' '}
           <span className={styles.command}>
-            <Translate id="homepage.hero.tagline">tail -f devsecops-course.log</Translate>
+            <Translate id="homepage.hero.tagline">tail -f progress.log</Translate>
           </span>
         </p>
         <div className={styles.buttons}>

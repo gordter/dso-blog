@@ -39,7 +39,7 @@ const cyberDarkCodeTheme: PrismTheme = {
 
 const config: Config = {
   title: 'Gorden\'s DSO Learning Journal / Blog',
-  tagline: 'tail -f devsecops-course.log',
+  tagline: 'tail -f progress.log',
   favicon: 'img/favicon/favicon.ico',
 
   url: process.env.DEPLOYMENT_URL ?? "https://gordter.github.io",

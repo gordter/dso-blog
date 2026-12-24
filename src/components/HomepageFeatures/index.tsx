@@ -38,6 +38,8 @@ const Icons = {
   docusaurus: imgIcon('/img/docs/docusaurus.svg'),
   security: imgIcon('/img/docs/security.svg'),
   baby: imgIcon('/img/docs/baby.svg'),
+  minecraft: imgIcon('/img/docs/minecraft-server.svg'),
+  wordpress: imgIcon('/img/docs/wordpress.svg'),
 } satisfies Record<string, Icon>;
 
 type CourseModule = {
@@ -52,8 +54,8 @@ type CourseModule = {
 const getCourseSchedule = (): CourseModule[] => [
   {num: 1, title: translate({id: 'course.m01.title', message: 'Welcome'}), duration: translate({id: 'course.duration.1day', message: '1 day'}), Svg: Icons.welcome, status: 'done'},
   {num: 2, title: translate({id: 'course.m02.title', message: 'Practical Motivation'}), duration: translate({id: 'course.duration.5days', message: '5 days'}), Svg: Icons.motivation, status: 'done'},
-  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.py, status: 'in progress'},
-  {num: 4, title: translate({id: 'course.m04.title', message: 'Cloud'}), duration: translate({id: 'course.duration.3weeks', message: '3 weeks'}), Svg: Icons.cloud, status: 'planned'},
+  {num: 3, title: translate({id: 'course.m03.title', message: 'Python Fundamentals'}), duration: translate({id: 'course.duration.2weeks', message: '2 weeks'}), Svg: Icons.py, status: 'done'},
+  {num: 4, title: translate({id: 'course.m04.title', message: 'Cloud'}), duration: translate({id: 'course.duration.3weeks', message: '3 weeks'}), Svg: Icons.cloud, status: 'in progress'},
   {num: 5, title: translate({id: 'course.m05.title', message: 'DevSecOps'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.devsecops, status: 'planned'},
   {num: 6, title: translate({id: 'course.m06.title', message: 'Linux'}), duration: translate({id: 'course.duration.1.5weeks', message: '1.5 weeks'}), Svg: Icons.linux, status: 'planned'},
   {num: 7, title: translate({id: 'course.m07.title', message: 'Python for Penetration Testers'}), duration: translate({id: 'course.duration.3weeks', message: '3 weeks'}), Svg: Icons.pentest, status: 'planned'},
@@ -138,13 +140,29 @@ const getFeatureList = (): FeatureItem[] => [
     to: '/docs/projects/vserver/vserver-setup',
     description: translate({id: 'notes.vserver.description', message: 'My first cloud server from the Developer Akademie course: access, configuration and a first hardening pass.'}),
   },
-    {
+  {
     label: 'project/baby-tools-world',
     title: translate({id: 'notes.babyToolsWorld.title', message: 'Project: Baby Tools World'}),
     Svg: Icons.baby,
-    status: 'in progress',
+    status: 'done',
     to: '/docs/projects/baby-tools-world/baby-tools-world-project',
     description: translate({id: 'notes.babyToolsWorld.description', message: 'A Django web shop for baby products from the Developer Akademie course: new features, clean code and running the app in a container.'}),
+  },
+  {
+    label: 'project/minecraft-server',
+    title: translate({id: 'notes.minecraftServer.title', message: 'Project: Minecraft Server'}),
+    Svg: Icons.minecraft,
+    status: 'in progress',
+    to: '/docs/projects/minecraft-server/minecraft-server-project',
+    description: translate({id: 'notes.minecraftServer.description', message: 'TBD'}),
+  },
+  {
+    label: 'project/wordpress',
+    title: translate({id: 'notes.wordpress.title', message: 'Project: Wordpress'}),
+    Svg: Icons.wordpress,
+    status: 'planned',
+    to: '/docs/projects/wordpress/wordpress-project',
+    description: translate({id: 'notes.wordpress.description', message: 'TBD'}),
   },
 ];
 
@@ -241,10 +259,6 @@ function Feature({label, title, Svg, status, to, description}: FeatureItem) {
 /*  Tablet: 2 columns. Phone: one card, swipe.                         */
 /* ------------------------------------------------------------------ */
 
-// planned cards go to the end (sort is stable: the rest keeps its order)
-const plannedLast = (items: FeatureItem[]): FeatureItem[] =>
-  [...items].sort((a, b) => Number(a.status === 'planned') - Number(b.status === 'planned'));
-
 function FeatureSlider({items, className}: {items: FeatureItem[]; className?: string}) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -315,7 +329,8 @@ export default function HomepageFeatures(): ReactNode {
   const required = schedule.filter((m) => !m.optional);
   const done = required.filter((m) => m.status === 'done').length;
   const percent = Math.round((done / required.length) * 100);
-  const features = getFeatureList();
+  // newest first: the last entry in getFeatureList() comes first
+  const features = getFeatureList().reverse();
   const notes = features.filter((f) => !f.label.startsWith('project/'));
   const projects = features.filter((f) => f.label.startsWith('project/'));
 
@@ -332,7 +347,7 @@ export default function HomepageFeatures(): ReactNode {
               <Translate id="notes.subheading">Knowledge base entries from the course.</Translate>
             </p>
           </div>
-          <FeatureSlider items={plannedLast(notes)} className={styles.sliderNotes} />
+          <FeatureSlider items={notes} className={styles.sliderNotes} />
         </div>
 
         {/* ---- Projects: own slider, one row ---- */}
@@ -345,7 +360,7 @@ export default function HomepageFeatures(): ReactNode {
               <Translate id="projects.subheading">Hands-on projects from the course.</Translate>
             </p>
           </div>
-          <FeatureSlider items={plannedLast(projects)} className={styles.sliderProjects} />
+          <FeatureSlider items={projects} className={styles.sliderProjects} />
         </div>
 
         {/* ---- Course schedule ---- */}
