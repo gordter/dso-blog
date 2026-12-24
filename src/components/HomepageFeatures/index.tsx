@@ -2,6 +2,8 @@ import {useEffect, useRef, useState, type ReactNode} from 'react';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
+import {useAllDocsData} from '@docusaurus/plugin-content-docs/client';
+import {usePluralForm} from '@docusaurus/theme-common';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Heading from '@theme/Heading';
 import styles from './styles.module.css';
@@ -72,6 +74,9 @@ type FeatureItem = {
   Svg: Icon;
   status: Status;
   to?: string;
+  /** Note cards: docs folder (URL path, without number prefixes) whose notes are counted
+      and shown instead of the status badge */
+  docsPath?: string;
   description: string;
 };
 
@@ -82,6 +87,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.tux,
     status: 'in progress',
     to: '/docs/category/linux',
+    docsPath: '/docs/knowledge-base/linux',
     description: translate({id: 'notes.linux.description', message: 'The command line, users and permissions, services and logs: the foundation every hardened system is built on.'}),
   },
   {
@@ -90,6 +96,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.git,
     status: 'in progress',
     to: '/docs/category/git',
+    docsPath: '/docs/knowledge-base/git',
     description: translate({id: 'notes.git.description', message: 'Cloning, branching and the commit lifecycle, as the base for collaboration, code review and traceable changes.'}),
   },
   {
@@ -98,6 +105,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.python,
     status: 'in progress',
     to: '/docs/category/python',
+    docsPath: '/docs/knowledge-base/python',
     description: translate({id: 'notes.python.description', message: 'Python fundamentals for automation and security scripting: syntax, data structures and the standard library, as the base for my own tools.'}),
   },
   {
@@ -106,6 +114,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.devops,
     status: 'in progress',
     to: '/docs/category/devops',
+    docsPath: '/docs/knowledge-base/devops',
     description: translate({id: 'notes.devops.description', message: 'DevOps culture and automated pipelines with GitHub Actions, the place where security checks will run later.'}),
   },
   {
@@ -114,6 +123,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.security,
     status: 'in progress',
     to: '/docs/category/security',
+    docsPath: '/docs/knowledge-base/security',
     description: translate({id: 'notes.security.description', message: 'Network, endpoint and cloud security, identity management and threat monitoring: an overview of the technologies that protect systems and data.'}),
   },
   {
@@ -122,6 +132,7 @@ const getFeatureList = (): FeatureItem[] => [
     Svg: Icons.docker,
     status: 'in progress',
     to: '/docs/category/container',
+    docsPath: '/docs/knowledge-base/container',
     description: translate({id: 'notes.containers.description', message: 'Building images, running containers and understanding how they are isolated, before learning how to lock them down.'}),
   },
   {
@@ -195,6 +206,29 @@ function StatusBadge({status}: {status: Status}) {
   return <span className={clsx(styles.status, statusClass[status])}>{statusLabel(status)}</span>;
 }
 
+/** Counts the notes (doc pages) below a docs folder, in the current language. */
+function useNoteCount(docsPath: string | undefined): number | undefined {
+  const allDocs = useAllDocsData();
+  const base = useBaseUrl(docsPath ?? '/').replace(/\/$/, '');
+  if (!docsPath) return undefined;
+  const version = allDocs.default?.versions.find((v) => v.isLast) ?? allDocs.default?.versions[0];
+  return (version?.docs ?? []).filter(
+    (doc) => !doc.unlisted && (doc.path === base || doc.path.startsWith(`${base}/`)),
+  ).length;
+}
+
+function NoteCountBadge({count}: {count: number}) {
+  const {selectMessage} = usePluralForm();
+  return (
+    <span className={clsx(styles.status, styles.statusCount)}>
+      {selectMessage(
+        count,
+        translate({id: 'notes.count', message: 'One note|{count} notes'}, {count}),
+      )}
+    </span>
+  );
+}
+
 function ScheduleCard({num, title, duration, Svg, status, optional}: CourseModule) {
   return (
     <div className={clsx('col col--3', styles.col, styles.scheduleCol)}>
@@ -224,12 +258,13 @@ function ScheduleCard({num, title, duration, Svg, status, optional}: CourseModul
   );
 }
 
-function Feature({label, title, Svg, status, to, description}: FeatureItem) {
+function Feature({label, title, Svg, status, to, docsPath, description}: FeatureItem) {
+  const noteCount = useNoteCount(docsPath);
   const body = (
     <>
       <div className={styles.cardHead}>
         <Svg className={styles.featureSvg} aria-hidden="true" />
-        <StatusBadge status={status} />
+        {noteCount === undefined ? <StatusBadge status={status} /> : <NoteCountBadge count={noteCount} />}
       </div>
       <span className={styles.module}>{label}</span>
       <Heading as="h3">{title}</Heading>
