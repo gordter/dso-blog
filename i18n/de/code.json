@@ -12,7 +12,7 @@
     "message": "Dokumentation & Blog"
   },
   "homepage.hero.tagline": {
-    "message": "tail -f devsecops-course.log"
+    "message": "tail -f progress.log"
   },
   "homepage.hero.button": {
     "message": "Zu meinen Projekten"

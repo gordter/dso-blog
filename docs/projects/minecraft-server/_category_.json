@@ -1,0 +1,9 @@
+{
+  "label": "Minecraft-Server",
+  "position": 4,
+  "link": {
+    "type": "generated-index",
+    "description": "TBD"
+  },
+  "className": "sidebar-icon sidebar-icon--minecraft"
+}
